@@ -1,0 +1,467 @@
+@layer reset, tokens, primary, utilities, components, demos;
+
+@layer demos {
+  .heritage-chrono {
+    position: relative;
+    background-color: var(--surface-inverse);
+    color: var(--text-inverse);
+  }
+  .heritage-chrono-track {
+    position: relative;
+    block-size: 400dvh;
+  }
+  .heritage-chrono-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: clamp(0.65rem, 1.8dvh, 1.25rem);
+    padding-block-start: clamp(4.5rem, 7.5dvh, 5.5rem);
+    padding-block-end: clamp(0.75rem, 2dvh, 1.35rem);
+    overflow-inline: clip;
+    overflow-block: clip;
+  }
+
+  /* Ambient automotive cockpit studio lighting & faint watermark year */
+  .heritage-chrono-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        ellipse 62% 48% at 50% 102%,
+        color-mix(in srgb, var(--primitive-yellow) 16%, transparent) 0%,
+        color-mix(in srgb, var(--primitive-yellow) 4%, transparent) 44%,
+        transparent 74%
+      ),
+      radial-gradient(
+        circle at 78% 36%,
+        color-mix(in srgb, var(--primitive-white) 5%, transparent) 0%,
+        transparent 52%
+      );
+  }
+  .heritage-chrono-watermark {
+    position: absolute;
+    inset-block-start: 46%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(7rem, 26vw, 22rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--primitive-white) 4%, transparent);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    transition-property: opacity, transform;
+    transition-duration: 0.55s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 1. Top Cockpit Header Bar */
+  .heritage-chrono-topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block-end: clamp(0.45rem, 1dvh, 0.75rem);
+    border-block-end: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 12%, transparent);
+  }
+  .heritage-chrono-main-title {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    color: var(--text-inverse);
+    font-size: clamp(0.95rem, calc(0.84rem + 0.55vw), 1.35rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: var(--tracking-tight);
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .heritage-chrono-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    background-color: var(--action-primary);
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    transform: translateY(-0.08em);
+  }
+  .heritage-chrono-top-actions {
+    display: none;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .heritage-chrono-signature {
+    display: block;
+    inline-size: clamp(6.5rem, 10vw, 8.75rem);
+    block-size: auto;
+    opacity: 0.78;
+  }
+
+  /* 2. Central Museum Exhibition Stage */
+  .heritage-chrono-stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: start;
+    gap: clamp(0.9rem, 2.2dvh, 1.65rem);
+    min-block-size: 0;
+  }
+  .heritage-chrono-plates {
+    order: -1;
+    display: grid;
+    align-items: center;
+  }
+  .heritage-chrono-plate {
+    grid-area: 1 / 1;
+    display: block;
+    margin-block: 0;
+    margin-inline: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.65rem) scale(0.985);
+    pointer-events: none;
+    transition-property: opacity, transform, visibility;
+    transition-duration: 0.55s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .heritage-chrono-plate.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .heritage-chrono-frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    max-block-size: 24dvh;
+    inline-size: 100%;
+    background-color: color-mix(in srgb, var(--primitive-white) 5%, var(--surface-inverse));
+    border-block: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 16%, transparent);
+    border-inline: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 16%, transparent);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+    overflow-inline: clip;
+    overflow-block: clip;
+    box-shadow: 0 1.25rem 3rem color-mix(in srgb, var(--primitive-carbon) 55%, transparent);
+  }
+  .heritage-chrono-frame img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transform: scale(1.06);
+    transition-property: transform;
+    transition-duration: 0.85s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .heritage-chrono-plate.is-active .heritage-chrono-frame img {
+    transform: scale(1);
+  }
+  .heritage-chrono-frame--contain {
+    background-color: var(--primitive-white);
+    padding-block: 0.35rem;
+    padding-inline: 0.35rem;
+  }
+  .heritage-chrono-frame--contain img {
+    object-fit: contain;
+    transform: scale(1.03);
+  }
+
+  /* Editorial Story Column (Ultra-Clean — Direct on Cockpit Canvas) */
+  .heritage-chrono-stories {
+    display: grid;
+    align-items: start;
+  }
+  .heritage-chrono-story {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: clamp(0.35rem, 1dvh, 0.75rem);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.85rem);
+    pointer-events: none;
+    transition-property: opacity, transform, visibility;
+    transition-duration: 0.5s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .heritage-chrono-story.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .heritage-chrono-period {
+    color: var(--action-primary);
+    letter-spacing: var(--tracking-wide);
+    font-weight: 800;
+  }
+  .heritage-chrono-title {
+    font-size: clamp(1.25rem, calc(0.95rem + 1.5vw), 2.35rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-inverse);
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .heritage-chrono-body {
+    color: var(--text-inverse-secondary);
+    font-size: clamp(0.86rem, calc(0.8rem + 0.32vw), 1.05rem);
+    line-height: 1.55;
+    max-inline-size: 52ch;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  /* 3. Semicircle Automotive Tachometer Dial (Bottom of Cockpit) */
+  .heritage-chrono-dial-wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+  }
+  .heritage-chrono-dial {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 58rem;
+  }
+  .heritage-chrono-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: clamp(7.25rem, 19dvh, 13.5rem);
+    overflow: visible;
+  }
+  .chrono-arc-track {
+    fill: none;
+    stroke: color-mix(in srgb, var(--primitive-white) 16%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .chrono-arc-fill {
+    fill: none;
+    stroke: var(--action-primary);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 0.45rem color-mix(in srgb, var(--primitive-yellow) 75%, transparent));
+  }
+  .chrono-tick {
+    stroke: color-mix(in srgb, var(--primitive-white) 26%, transparent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    transition-property: stroke, stroke-width, opacity;
+    transition-duration: 0.22s;
+  }
+  .chrono-tick--mid {
+    stroke: color-mix(in srgb, var(--primitive-white) 42%, transparent);
+    stroke-width: 2;
+  }
+  .chrono-tick--major {
+    stroke: color-mix(in srgb, var(--primitive-white) 72%, transparent);
+    stroke-width: 2.8;
+  }
+  .chrono-tick.is-lit {
+    stroke: var(--action-primary);
+  }
+  .chrono-tick.is-needle {
+    stroke: var(--action-primary);
+    stroke-width: 4.5;
+    filter: drop-shadow(0 0 0.5rem var(--primitive-yellow));
+  }
+  .chrono-dial-year {
+    font-family: var(--type-label-family);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    fill: color-mix(in srgb, var(--primitive-white) 46%, transparent);
+    transition-property: fill;
+    transition-duration: 0.25s;
+  }
+  .chrono-dial-stop.is-passed .chrono-dial-year {
+    fill: color-mix(in srgb, var(--primitive-white) 78%, transparent);
+  }
+  .chrono-dial-stop.is-active .chrono-dial-year {
+    fill: var(--action-primary);
+    font-weight: 900;
+  }
+
+  /* Center Odometer Year & Cockpit Arrows */
+  .heritage-chrono-readout {
+    position: absolute;
+    inset-block-end: 0.1rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2.5vw, 1.75rem);
+  }
+  .heritage-chrono-odometer {
+    display: grid;
+    justify-items: center;
+    gap: 0.05rem;
+  }
+  .heritage-chrono-year-big {
+    font-size: clamp(1.75rem, calc(1.1rem + 2.6vw), 3.35rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: var(--tracking-tight);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-inverse);
+  }
+  .heritage-chrono-step-count {
+    color: color-mix(in srgb, var(--primitive-white) 52%, transparent);
+    letter-spacing: var(--tracking-wide);
+    font-variant-numeric: tabular-nums;
+  }
+  .heritage-chrono-step-count strong {
+    color: var(--action-primary);
+    font-weight: 800;
+  }
+  .chrono-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding-block: 0;
+    padding-inline: 0;
+    background-color: transparent;
+    color: color-mix(in srgb, var(--primitive-white) 72%, transparent);
+    border-block: none;
+    border-inline: none;
+    cursor: pointer;
+    transition-property: color, transform, opacity;
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .chrono-nav-btn:hover:not(:disabled) {
+    color: var(--action-primary);
+    transform: scale(1.15);
+  }
+  .chrono-nav-btn:disabled {
+    opacity: 0.22;
+    cursor: default;
+  }
+
+  /* Compact Accessible Year Jump Bar */
+  .heritage-chrono-jumpbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .chrono-jump-btn {
+    padding-block: 0.2rem;
+    padding-inline: 0.55rem;
+    background-color: transparent;
+    color: color-mix(in srgb, var(--primitive-white) 56%, transparent);
+    border-block: var(--border-width-subtle) solid transparent;
+    border-inline: var(--border-width-subtle) solid transparent;
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    cursor: pointer;
+    transition-property: background-color, color, border-color;
+    transition-duration: 0.25s;
+  }
+  .chrono-jump-btn:hover {
+    color: var(--text-inverse);
+  }
+  .chrono-jump-btn.is-active {
+    background-color: var(--action-primary);
+    color: var(--action-primary-text);
+    border-block-color: var(--action-primary);
+    border-inline-color: var(--action-primary);
+  }
+
+  /* Founder Philosophy Quote (Dedicated /history page) */
+  .heritage-chrono-manifesto {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-block-start: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 12%, transparent);
+  }
+  .heritage-chrono-quote {
+    max-inline-size: 56ch;
+    margin-block: 0;
+    margin-inline: auto;
+    text-align: center;
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .heritage-chrono-quote p {
+    font-size: clamp(1.15rem, calc(0.95rem + 0.9vw), 1.65rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-inverse);
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .heritage-chrono-quote footer {
+    color: var(--action-primary);
+    font-weight: 600;
+  }
+
+  /* Desktop Cockpit Layout (>= 56rem) */
+  @media (width >= 56rem) {
+    .heritage-chrono-track {
+      block-size: 460dvh;
+    }
+    .heritage-chrono-top-actions {
+      display: inline-flex;
+    }
+    .heritage-chrono-stage {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+    }
+    .heritage-chrono-plates {
+      order: 0;
+    }
+    .heritage-chrono-stories {
+      align-items: center;
+    }
+    .heritage-chrono-frame {
+      max-block-size: 42dvh;
+    }
+    .heritage-chrono-svg {
+      max-block-size: clamp(10.5rem, 23dvh, 14.25rem);
+    }
+    .chrono-nav-btn {
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .heritage-chrono-plate,
+    .heritage-chrono-story,
+    .heritage-chrono-frame img,
+    .chrono-tick {
+      transition-duration: 0.01s;
+    }
+  }
+}

@@ -1,19 +1,33 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import type { Locale } from '@/lib/content';
 import { publicContent, type PublicPage } from '@/lib/content';
 import { pageRoute, translatedRoutes, markdownPath } from '../../config/route-policy.mjs';
 import type { JsonLd, Breadcrumb } from '@/lib/seo/schema';
+import { BOOKING_URL } from '@/data/brand-showcase';
+import signatureSrc from '@/assets/brand/keraboss-sign.png';
 import '@/styles/pages/public.css';
 
 interface Props {
   page: PublicPage;
   structuredData?: JsonLd[];
+  overlayHeader?: boolean;
+  smoothScroll?: boolean;
+  motion?: boolean;
 }
-const { page, structuredData = [] } = Astro.props;
+const {
+  page,
+  structuredData = [],
+  overlayHeader = false,
+  smoothScroll = true,
+  motion = true,
+} = Astro.props;
 const locale = page.data.locale as Locale;
 const en = locale === 'en';
 const { company } = await publicContent();
+const signature = await getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 90 });
+
 const nav = en
   ? {
       model: 'Super K',
@@ -55,6 +69,8 @@ if (page.data.key !== 'home') crumbs.push({ name: page.data.heading, path: route
   breadcrumbs={crumbs}
   markdownPath={markdownPath(route.path)}
   structuredData={structuredData}
+  smoothScroll={smoothScroll}
+  motion={motion}
   image={{
     src: '/social/super-k.jpg',
     alt: en
@@ -65,43 +81,180 @@ if (page.data.key !== 'home') crumbs.push({ name: page.data.heading, path: route
     type: 'image/jpeg',
   }}
 >
-  <header class="site-header container-wide">
-    <a
-      class="site-brand type-h5"
-      href={pageRoute('home', locale).path}
-      aria-label={en ? 'Keraboss home' : 'Keraboss αρχική'}
-    >
-      KERABOSS
-    </a>
-    <nav aria-label={en ? 'Main navigation' : 'Κύρια πλοήγηση'}>
-      <ul class="nav-list">
-        {['model', 'specs', 'configurator', 'contact'].map((key) => (
-          <li>
-            <a
-              class="nav-link"
-              href={pageRoute(key, locale).path}
-              aria-current={page.data.key === key ? 'page' : undefined}
-            >
-              {nav[key as keyof typeof nav]}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <nav class="cluster" aria-label={en ? 'Language' : 'Γλώσσα'}>
-      {translatedRoutes(page.data.key).map((entry) => (
+  <header
+    class:list={['site-header', overlayHeader && 'site-header--overlay']}
+    data-site-header
+    data-header-solid={overlayHeader ? 'false' : 'true'}
+    data-header-scrolled="false"
+    data-menu-open="false"
+  >
+    <div class="site-header-shell">
+      <div class="site-header-inner container-wide">
         <a
-          class="nav-link"
-          href={entry.path}
-          lang={entry.locale}
-          hreflang={entry.locale}
-          aria-current={entry.locale === locale ? 'true' : undefined}
+          class="site-brand"
+          href={pageRoute('home', locale).path}
+          aria-label={en ? 'Keraboss home' : 'Keraboss αρχική'}
         >
-          {entry.locale === 'el' ? 'Ελληνικά' : 'English'}
+          <span class="site-brand-logo" aria-hidden="true"></span>
+          <span class="site-brand-word type-label type-label-wide">KERABOSS</span>
         </a>
-      ))}
-    </nav>
+
+        <nav class="site-nav-primary" aria-label={en ? 'Main navigation' : 'Κύρια πλοήγηση'}>
+          <ul class="nav-list site-nav-list">
+            {['model', 'specs', 'configurator', 'history', 'rentals', 'contact'].map((key) => (
+              <li>
+                <a
+                  class="nav-link site-nav-link"
+                  href={pageRoute(key, locale).path}
+                  aria-current={page.data.key === key ? 'page' : undefined}
+                >
+                  {key === 'rentals' ? 'Rent a Car' : nav[key as keyof typeof nav]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="site-nav-meta cluster">
+          <nav class="site-lang-switcher" aria-label={en ? 'Language' : 'Γλώσσα'}>
+            {translatedRoutes(page.data.key).map((entry) => (
+              <a
+                class:list={['site-flag-btn', entry.locale === locale && 'is-active']}
+                href={entry.path}
+                lang={entry.locale}
+                hreflang={entry.locale}
+                aria-current={entry.locale === locale ? 'true' : undefined}
+                aria-label={entry.locale === 'el' ? 'Ελληνικά' : 'English'}
+                title={entry.locale === 'el' ? 'Ελληνικά' : 'English'}
+              >
+                <span class="site-flag-icon" aria-hidden="true">
+                  {entry.locale === 'el' ? (
+                    <svg viewBox="0 0 27 18" width="22" height="15">
+                      <rect width="27" height="18" fill="#0D5EAF" />
+                      <rect y="2" width="27" height="2" fill="#FFFFFF" />
+                      <rect y="6" width="27" height="2" fill="#FFFFFF" />
+                      <rect y="10" width="27" height="2" fill="#FFFFFF" />
+                      <rect y="14" width="27" height="2" fill="#FFFFFF" />
+                      <rect width="10" height="10" fill="#0D5EAF" />
+                      <rect x="4" width="2" height="10" fill="#FFFFFF" />
+                      <rect y="4" width="10" height="2" fill="#FFFFFF" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 27 18" width="22" height="15">
+                      <rect width="27" height="18" fill="#012169" />
+                      <path d="M0 0L27 18M27 0L0 18" stroke="#FFFFFF" stroke-width="3.6" />
+                      <path d="M0 0L27 18M27 0L0 18" stroke="#C8102E" stroke-width="1.6" />
+                      <path d="M13.5 0V18M0 9H27" stroke="#FFFFFF" stroke-width="5.2" />
+                      <path d="M13.5 0V18M0 9H27" stroke="#C8102E" stroke-width="3" />
+                    </svg>
+                  )}
+                </span>
+              </a>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            class="site-menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label={en ? 'Toggle navigation menu' : 'Άνοιγμα μενού πλοήγησης'}
+          >
+            <span class="site-menu-bars" aria-hidden="true">
+              <span class="site-menu-bar site-menu-bar--top"></span>
+              <span class="site-menu-bar site-menu-bar--bot"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" aria-hidden="true">
+        <span class="scroll-progress-bar" data-scroll-progress></span>
+      </div>
+    </div>
   </header>
+
+  <div
+    id="mobile-nav-drawer"
+    class="mobile-drawer"
+    data-mobile-drawer
+    data-open="false"
+    aria-hidden="true"
+  >
+    <div class="mobile-drawer-inner container-wide">
+      <nav class="mobile-drawer-nav" aria-label={en ? 'Mobile navigation' : 'Πλοήγηση κινητού'}>
+        <ul class="mobile-drawer-list">
+          {['model', 'specs', 'history', 'media', 'rentals', 'contact'].map((key) => (
+            <li class="mobile-drawer-item">
+              <a
+                class="mobile-drawer-link"
+                href={pageRoute(key, locale).path}
+                aria-current={page.data.key === key ? 'page' : undefined}
+              >
+                <span class="type-h3">
+                  {key === 'rentals' ? 'Rent a Car' : nav[key as keyof typeof nav]}
+                </span>
+                <svg
+                  class="mobile-drawer-chevron"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer stack">
+        <div class="mobile-drawer-actions">
+          <a
+            class="button mobile-drawer-cta"
+            href={pageRoute('configurator', locale).path}
+            data-cta="drawer-configurator"
+          >
+            {en ? 'Configure your Super K' : 'Διαμόρφωσε το Super K'}
+          </a>
+          <a
+            class="button button--outline mobile-drawer-cta mobile-drawer-booking"
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="drawer-booking"
+          >
+            <span>{en ? 'Book a ride online' : 'Κρατήσεις ενοικίασης'}</span>
+            <svg
+              class="site-ext-arrow"
+              viewBox="0 0 16 16"
+              width="13"
+              height="13"
+              aria-hidden="true"
+            >
+              <path
+                d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+        <div class="mobile-drawer-meta cluster cluster--between type-caption">
+          <a href={`tel:${company.telephone}`}>{company.telephone}</a>
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+        </div>
+      </div>
+    </div>
+  </div>
   {crumbs.length > 1 && (
     <nav
       class="container-wide breadcrumbs type-caption"
@@ -121,39 +274,202 @@ if (page.data.key !== 'home') crumbs.push({ name: page.data.heading, path: route
     </nav>
   )}
   <slot />
-  <footer class="section surface-inverse">
-    <div class="container-wide stack stack--loose">
-      <div class="cluster cluster--between">
-        <p class="type-h3">KERABOSS</p>
-        <a href={`mailto:${company.email}`} data-cta="footer-email">
-          {company.email}
-        </a>
-        <a href={`tel:${company.telephone}`} data-cta="footer-phone">
-          {company.telephone}
-        </a>
-      </div>
-      <nav aria-label={en ? 'Explore Keraboss' : 'Περισσότερα για την Keraboss'}>
-        <ul class="site-footer-links">
-          {Object.entries(nav).map(([key, label]) => (
-            <li>
-              <a href={pageRoute(key, locale).path}>{label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <ul class="site-footer-links">
-        {company.social.map((profile) => (
-          <li>
-            <a href={profile.url} rel="me">
-              {profile.name} · {profile.handle}
+  <footer class="site-footer surface-inverse">
+    <div class="site-footer-accent" aria-hidden="true"></div>
+    <div class="container-wide site-footer-grid">
+      <div class="site-footer-brand stack">
+        <div class="site-footer-brand-row cluster">
+          <img
+            class="site-footer-logo"
+            src="/brand/keraboss-logo.png"
+            width="153"
+            height="188"
+            alt="KERABOSS SUPER K"
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="type-label type-label-wide site-footer-eyebrow">KERABOSS CARS MANUFACTURING</p>
+        </div>
+        <p class="type-lead site-footer-tagline">
+          {en
+            ? 'Hand-built Greek passenger vehicles. Crafted in Athens.'
+            : 'Χειροποίητα ελληνικά επιβατικά αυτοκίνητα. Κατασκευασμένα στην Αθήνα.'}
+        </p>
+        <img
+          class="site-footer-signature"
+          src={signature.src}
+          width={signature.attributes.width}
+          height={signature.attributes.height}
+          alt={en ? 'Signature of Pavlos Keraboss' : 'Υπογραφή Παύλου Κεραμπός'}
+          loading="lazy"
+          decoding="async"
+        />
+        <address class="site-footer-contact stack stack--tight type-caption">
+          <span>
+            {company.streetAddress[locale]}, {company.postalCode} {company.addressLocality[locale]}
+          </span>
+          <span class="cluster">
+            <a href={`mailto:${company.email}`} data-cta="footer-email">
+              {company.email}
             </a>
-          </li>
-        ))}
-      </ul>
+            <a href={`tel:${company.telephone}`} data-cta="footer-phone">
+              {company.telephone}
+            </a>
+          </span>
+        </address>
+      </div>
+      <div class="site-footer-columns">
+        <nav
+          class="stack stack--tight"
+          aria-label={en ? 'Explore Keraboss' : 'Περισσότερα για την Keraboss'}
+        >
+          <p class="type-label type-label-wide site-footer-col-title">
+            {en ? 'Explore' : 'Εξερεύνηση'}
+          </p>
+          <ul class="site-footer-links">
+            {['model', 'specs', 'configurator', 'history', 'rentals'].map((key) => (
+              <li>
+                <a href={pageRoute(key, locale).path}>{nav[key as keyof typeof nav]}</a>
+              </li>
+            ))}
+            <li>
+              <a
+                class="site-footer-ext"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="footer-booking"
+              >
+                <span>{en ? 'Book a Keraboss' : 'Κρατήσεις Ενοικίασης'}</span>
+                <svg
+                  class="site-ext-arrow"
+                  viewBox="0 0 16 16"
+                  width="13"
+                  height="13"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <nav class="stack stack--tight" aria-label={en ? 'Information' : 'Πληροφορίες'}>
+          <p class="type-label type-label-wide site-footer-col-title">
+            {en ? 'Information' : 'Πληροφορίες'}
+          </p>
+          <ul class="site-footer-links">
+            {['faq', 'press', 'media', 'contact'].map((key) => (
+              <li>
+                <a href={pageRoute(key, locale).path}>{nav[key as keyof typeof nav]}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="stack stack--tight">
+          <p class="type-label type-label-wide site-footer-col-title">
+            {en ? 'Follow' : 'Κοινότητα'}
+          </p>
+          <ul class="site-footer-links site-footer-social">
+            {company.social.map((profile) => {
+              const lower = profile.name.toLowerCase();
+              return (
+                <li>
+                  <a
+                    class="site-social-link"
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                  >
+                    <span class="site-social-icon" aria-hidden="true">
+                      {lower.includes('instagram') && (
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                          <circle cx="12" cy="12" r="4.2" />
+                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                      )}
+                      {lower.includes('tiktok') && (
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                          <path d="M16.6 5.8A4.8 4.8 0 0 1 15.4 3h-3.1v12.4a2.6 2.6 0 1 1-1.9-2.5V9.7a5.7 5.7 0 1 0 5 5.7V9.1a7.8 7.8 0 0 0 4.6 1.5V7.5a4.8 4.8 0 0 1-3.4-1.7Z" />
+                        </svg>
+                      )}
+                      {lower.includes('facebook') && (
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                          <path d="M13.5 21v-7.7h2.6l.4-3h-3V8.4c0-.9.3-1.5 1.5-1.5h1.6V4.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3Z" />
+                        </svg>
+                      )}
+                    </span>
+                    <span class="site-social-text">
+                      <span class="site-social-name">{profile.name}</span>
+                      <span class="site-social-handle type-caption">{profile.handle}</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer-wordmark-wrap" aria-hidden="true">
+      <p class="site-footer-wordmark" data-footer-wordmark>
+        KERABOSS
+      </p>
+    </div>
+    <div class="site-footer-bottom">
+      <div class="container-wide site-footer-bottom-inner type-caption">
+        <p class="site-footer-copy">© 2026 Keraboss Cars Manufacturing</p>
+        <p class="site-footer-credit">
+          <span>{en ? 'Crafted by ' : 'Δημιουργήθηκε από την '}</span>
+          <a
+            class="site-renvel-link"
+            href="https://renvel.studio"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Renvel</span>
+            <svg
+              class="site-ext-arrow"
+              viewBox="0 0 16 16"
+              width="12"
+              height="12"
+              aria-hidden="true"
+            >
+              <path
+                d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </p>
+      </div>
     </div>
   </footer>
   <script>
     import { mountCtaTracking } from '@/scripts/analytics';
+    import { mountHeaderUi } from '@/scripts/header-ui';
     mountCtaTracking();
+    mountHeaderUi();
   </script>
 </BaseLayout>

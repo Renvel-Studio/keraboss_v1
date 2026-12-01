@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, writeFile, access, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { loadEnv } from 'vite';
 import sharp from 'sharp';
@@ -55,7 +56,7 @@ for (const route of routes) {
   assert.equal(new URL(html.meta('og:image')).origin, settings.origin);
   await exists(html.meta('og:image'));
   const image = await sharp(
-    new URL(`dist/${pathFile(html.meta('og:image'))}`, root).pathname,
+    fileURLToPath(new URL(`dist/${pathFile(html.meta('og:image'))}`, root)),
   ).metadata();
   assert.equal(image.width, Number(html.meta('og:image:width')));
   assert.equal(image.height, Number(html.meta('og:image:height')));

@@ -1,16 +1,42 @@
 import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export function mountSmoothScroll(): () => void {
-  const lenis = new Lenis({ autoRaf: false, anchors: true });
-  const update = () => ScrollTrigger.update();
-  const tick = (seconds: number) => lenis.raf(seconds * 1000);
-  lenis.on('scroll', update);
-  gsap.ticker.add(tick);
+export interface SmoothScrollState {
+  scroll: number;
+  limit: number;
+  velocity: number;
+  progress: number;
+}
+
+export function mountSmoothScroll(onScroll?: (state: SmoothScrollState) => void): () => void {
+  const lenis = new Lenis({
+    lerp: 0.085,
+    wheelMultiplier: 0.92,
+    touchMultiplier: 1.15,
+    smoothWheel: true,
+    anchors: true,
+  });
+
+  const handleScroll = (instance: Lenis) => {
+    onScroll?.({
+      scroll: instance.scroll,
+      limit: instance.limit,
+      velocity: instance.velocity,
+      progress: instance.progress,
+    });
+  };
+
+  lenis.on('scroll', handleScroll);
+
+  let frame = 0;
+  const raf = (time: number) => {
+    lenis.raf(time);
+    frame = window.requestAnimationFrame(raf);
+  };
+  frame = window.requestAnimationFrame(raf);
+
   return () => {
-    gsap.ticker.remove(tick);
-    lenis.off('scroll', update);
+    window.cancelAnimationFrame(frame);
+    lenis.off('scroll', handleScroll);
     lenis.destroy();
   };
 }

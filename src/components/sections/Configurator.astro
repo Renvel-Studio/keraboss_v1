@@ -1,79 +1,353 @@
 ---
+import { getImage } from 'astro:assets';
 import { publicContent, type Locale } from '@/lib/content';
-import { pageRoute } from '../../../config/route-policy.mjs';
+import { EDITION_PRICING } from '@/data/brand-showcase';
+import gallerySummerFrontSrc from '@/assets/brand/gallery-summer-front.avif';
+import gallerySemiOpenSrc from '@/assets/brand/gallery-semi-open.avif';
+import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
+
 const { locale } = Astro.props as { locale: Locale };
-const { paints } = await publicContent();
+const { paints, company } = await publicContent();
 const en = locale === 'en';
+
+const [summerPhoto, mediumPhoto, longPhoto] = await Promise.all([
+  getImage({ src: gallerySummerFrontSrc, width: 1440, format: 'webp', quality: 86 }),
+  getImage({ src: gallerySemiOpenSrc, width: 1440, format: 'webp', quality: 86 }),
+  getImage({ src: gallery365FrontSrc, width: 1440, format: 'webp', quality: 86 }),
+]);
+
+const editionPhotos = {
+  'summer-edition': {
+    image: summerPhoto,
+    alt: en
+      ? 'Keraboss Super K Summer Edition in open-air Highway Yellow configuration.'
+      : 'Keraboss Super K Summer Edition σε ανοιχτή διαμόρφωση Highway Yellow.',
+  },
+  '365-medium-cabin': {
+    image: mediumPhoto,
+    alt: en
+      ? 'Keraboss Super K 365 Medium Cabin in modular open-cabrio stage.'
+      : 'Keraboss Super K 365 Medium Cabin σε ενδιάμεσο modular στάδιο.',
+  },
+  '365-long-cabin': {
+    image: longPhoto,
+    alt: en
+      ? 'Keraboss Super K 365 Long Cabin with rigid roof and full doors.'
+      : 'Keraboss Super K 365 Long Cabin με σταθερή οροφή και ολόκληρες πόρτες.',
+  },
+};
+
+const swatchTokens: Record<string, string> = {
+  'highway-yellow': 'yellow',
+  'timeless-black': 'black',
+  'desert-storm': 'desert',
+  'olympic-white': 'white',
+};
+
+const initialEdition = EDITION_PRICING[0]!;
+const initialPaint = paints[0]!;
+const initialSubject = encodeURIComponent(
+  en
+    ? `Keraboss Super K Inquiry — ${initialEdition.name} (${initialPaint.data.label.en})`
+    : `Αίτημα Προσφοράς Keraboss Super K — ${initialEdition.name} (${initialPaint.data.label.el})`,
+);
+const initialBody = encodeURIComponent(
+  en
+    ? `Hello Keraboss team,\n\nI am interested in ordering / viewing the following Super K specification:\n- Edition: ${initialEdition.name} (${initialEdition.price.en})\n- Exterior colour: ${initialPaint.data.label.en}\n\nPlease let me know about availability and arranging a personal viewing in Athens.`
+    : `Γεια σας,\n\nΕνδιαφέρομαι για προσφορά / παρουσίαση του παρακάτω Keraboss Super K:\n- Έκδοση: ${initialEdition.name} (${initialEdition.price.el})\n- Χρώμα αμαξώματος: ${initialPaint.data.label.el}\n\nΠαρακαλώ ενημερώστε με για διαθεσιμότητα και ραντεβού παρουσίασης στην Αθήνα.`,
+);
 ---
 
-<form
-  class="stack stack--loose configurator"
-  method="get"
-  action={pageRoute('contact', locale).path}
-  data-configurator
+<div
+  class="atelier-shell stack stack--loose"
+  data-atelier
+  data-email={company.email}
+  data-locale={locale}
 >
-  <fieldset class="choice-group">
-    <legend class="type-h4">{en ? 'Colour preference' : 'Προτίμηση χρώματος'}</legend>
-    <div class="choice-options">
-      {paints.map(({ id, data }, index) => (
-        <label class="choice">
-          <input type="radio" name="color" value={id} checked={index === 0} />
-          <span class="choice-label">
-            <span>{data.label[locale]}</span>
-            <span class="choice-check" aria-hidden="true">
-              ✓
-            </span>
-          </span>
-        </label>
-      ))}
+  <!-- 1. Full-Width Editorial Visual Stage (Real Photography per Edition) -->
+  <div class="atelier-stage-wrap">
+    <div class="atelier-stage">
+      {EDITION_PRICING.map((edition, idx) => {
+        const media = editionPhotos[edition.id];
+        return (
+          <img
+            class:list={['atelier-stage-photo', idx === 0 && 'is-active']}
+            data-atelier-photo={edition.id}
+            src={media.image.src}
+            width={media.image.attributes.width}
+            height={media.image.attributes.height}
+            alt={media.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        );
+      })}
+      <div class="atelier-stage-overlay" aria-hidden="true"></div>
+      <div class="atelier-stage-tag">
+        <span class="type-micro atelier-stage-eyebrow" data-atelier-eyebrow>
+          {initialEdition.eyebrow[locale]}
+        </span>
+        <strong class="type-h5 atelier-stage-name" data-atelier-stage-name>
+          {initialEdition.name}
+        </strong>
+      </div>
     </div>
-  </fieldset>
-  <fieldset class="choice-group">
-    <legend class="type-h4">{en ? 'Roof preference' : 'Προτίμηση οροφής'}</legend>
-    <div class="choice-options">
-      {[
-        { id: 'hard-top', name: 'Hard Top' },
-        { id: 'soft-top', name: 'Soft Top' },
-        { id: 'unsure', name: en ? 'Discuss the options' : 'Θέλω να συζητήσουμε' },
-      ].map(({ id, name }, index) => (
-        <label class="choice">
-          <input type="radio" name="roof" value={id} checked={index === 2} />
-          <span class="choice-label">
-            <span>{name}</span>
-            <span class="choice-check" aria-hidden="true">
-              ✓
+
+    <!-- 2. Sleek Architectural Edition & Colour Selector Bar -->
+    <div class="atelier-controls">
+      <div
+        class="atelier-editions-bar"
+        role="group"
+        aria-label={en ? 'Choose Super K edition' : 'Επιλογή έκδοσης Super K'}
+      >
+        {EDITION_PRICING.map((edition, idx) => (
+          <button
+            type="button"
+            class:list={['atelier-edition-tab', idx === 0 && 'is-active']}
+            data-atelier-edition={edition.id}
+            data-edition-name={edition.name}
+            data-edition-eyebrow={edition.eyebrow[locale]}
+            data-edition-price={edition.price[locale]}
+            data-edition-summary={edition.summary[locale]}
+            data-edition-includes={edition.includes[locale].join(' · ')}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span class="atelier-tab-name type-caption">
+              {edition.name.replace('KERABOSS ', '')}
             </span>
-          </span>
-        </label>
-      ))}
+            <strong class="atelier-tab-price type-micro">{edition.price[locale]}</strong>
+          </button>
+        ))}
+      </div>
+
+      <div class="atelier-palette-bar">
+        <span class="type-micro text-secondary atelier-palette-label">
+          {en ? 'Exterior finish:' : 'Χρώμα:'}{' '}
+          <strong class="atelier-palette-current" data-atelier-color-label>
+            {initialPaint.data.label[locale]}
+          </strong>
+        </span>
+        <div
+          class="atelier-swatches"
+          role="group"
+          aria-label={en ? 'Choose exterior colour' : 'Επιλογή χρώματος αμαξώματος'}
+        >
+          {paints.map(({ id, data }, idx) => (
+            <button
+              type="button"
+              class:list={['atelier-swatch-btn', idx === 0 && 'is-active']}
+              data-atelier-color={id}
+              data-color-label={data.label[locale]}
+              data-color-token={swatchTokens[id] ?? 'yellow'}
+              aria-label={data.label[locale]}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              title={data.label[locale]}
+            >
+              <span
+                class:list={[
+                  'config-swatch-dot',
+                  `config-swatch-dot--${swatchTokens[id] ?? 'yellow'}`,
+                ]}
+                aria-hidden="true"
+              ></span>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
-  </fieldset>
-  <p class="type-caption text-secondary">
-    {en
-      ? 'Published colour names only. The photograph is not a colour simulation. Roof compatibility and the final specification are confirmed by Keraboss.'
-      : 'Δημοσιευμένες ονομασίες χρωμάτων. Η φωτογραφία δεν αποτελεί προσομοίωση βαφής. Η συμβατότητα οροφής και η τελική διαμόρφωση επιβεβαιώνονται από την Keraboss.'}
-  </p>
-  <p class="type-label" data-config-summary role="status">
-    {en
-      ? 'Choose your preferences and continue to contact.'
-      : 'Επίλεξε τις προτιμήσεις σου και συνέχισε στην επικοινωνία.'}
-  </p>
-  <input type="hidden" name="intent" value="quote" />
-  <button class="button" type="submit" data-cta="configurator-to-contact">
-    {en ? 'Discuss this configuration' : 'Συζήτησε αυτή τη διαμόρφωση'}
-  </button>
-</form>
+  </div>
+
+  <!-- 3. Dark Carbon Bespoke Build Specification Sheet (Direct Factory Commission) -->
+  <section class="atelier-build-sheet" aria-labelledby="atelier-sheet-heading" data-reveal>
+    <div class="atelier-sheet-spec stack">
+      <p class="type-micro type-label-wide booking-redirect-eyebrow">
+        {en ? 'BESPOKE BUILD SHEET · ATHENS FACTORY' : 'ΔΕΛΤΙΟ ΚΑΤΑΣΚΕΥΗΣ · ΕΡΓΟΣΤΑΣΙΟ ΑΘΗΝΑΣ'}
+      </p>
+      <div class="atelier-sheet-head">
+        <h2 id="atelier-sheet-heading" class="type-h3" data-atelier-sheet-title>
+          {initialEdition.name}
+        </h2>
+        <span class="atelier-sheet-price type-h4" data-atelier-sheet-price>
+          {initialEdition.price[locale]}
+        </span>
+      </div>
+      <p class="type-body booking-redirect-copy" data-atelier-sheet-summary>
+        {initialEdition.summary[locale]}
+      </p>
+
+      <dl class="atelier-spec-rows">
+        <div class="atelier-spec-row">
+          <dt class="type-micro atelier-spec-key">{en ? 'INCLUDED PACKAGE' : 'ΠΕΡΙΛΑΜΒΑΝΕΙ'}</dt>
+          <dd class="type-caption" data-atelier-sheet-includes>
+            {initialEdition.includes[locale].join(' · ')}
+          </dd>
+        </div>
+        <div class="atelier-spec-row">
+          <dt class="type-micro atelier-spec-key">{en ? 'EXTERIOR COLOUR' : 'ΧΡΩΜΑ ΑΜΑΞΩΜΑΤΟΣ'}</dt>
+          <dd class="type-caption atelier-spec-color-val">
+            <span
+              class="config-swatch-dot config-swatch-dot--yellow"
+              data-atelier-sheet-dot
+              aria-hidden="true"
+            ></span>
+            <span data-atelier-sheet-color>{initialPaint.data.label[locale]}</span>
+          </dd>
+        </div>
+        <div class="atelier-spec-row">
+          <dt class="type-micro atelier-spec-key">{en ? 'MODULARITY' : 'MODULAR ΣΥΜΒΑΤΟΤΗΤΑ'}</dt>
+          <dd class="type-caption">
+            {en
+              ? 'Every future roof, cabin & door accessory fits every Super K. Seat upholstery custom-confirmed with Keraboss.'
+              : 'Κάθε μελλοντικό αξεσουάρ (οροφή, καμπίνα, πόρτες) ταιριάζει σε όλα τα Super K. Επένδυση καθισμάτων κατόπιν επιλογής.'}
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="atelier-sheet-actions stack">
+      <p class="type-caption booking-redirect-copy">
+        {en
+          ? 'Every Keraboss Super K is hand-built to order in limited runs at our Athens workshop (19 Vrilissou St.). Send your specification directly or call us to arrange a private viewing.'
+          : 'Κάθε Keraboss Super K κατασκευάζεται χειροποίητα κατόπιν παραγγελίας σε μικρή σειρά στην Αθήνα (Βριλησσού 19). Στείλε μας την επιλογή σου ή κάλεσέ μας για προσωπική παρουσίαση.'}
+      </p>
+      <div class="atelier-cta-stack">
+        <a
+          class="button subpage-pill-btn atelier-primary-cta booking-btn-inline"
+          href={`mailto:${company.email}?subject=${initialSubject}&body=${initialBody}`}
+          data-atelier-mailto
+          data-cta="atelier-email-quote"
+        >
+          <span>{en ? 'Request quote for this build' : 'Αποστολή αιτήματος προσφοράς'}</span>
+          <svg
+            class="btn-ext-arrow"
+            viewBox="0 0 16 16"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+          </svg>
+        </a>
+        <a
+          class="button button--outline subpage-pill-btn atelier-secondary-cta"
+          href={`tel:${company.telephone}`}
+          data-cta="atelier-call-factory"
+        >
+          {en
+            ? `Call factory · ${company.telephone}`
+            : `Κάλεσε το εργοστάσιο · ${company.telephone}`}
+        </a>
+      </div>
+      <p class="type-micro atelier-vat-note">
+        {en
+          ? 'Published prices exclude VAT. Final equipment and delivery schedule are confirmed directly with Keraboss Cars Manufacturing.'
+          : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Ο τελικός εξοπλισμός και ο χρόνος παράδοσης επιβεβαιώνονται απευθείας με την Keraboss.'}
+      </p>
+    </div>
+  </section>
+</div>
+
 <script>
-  document.querySelectorAll<HTMLFormElement>('[data-configurator]').forEach((form) => {
-    const output = form.querySelector('[data-config-summary]');
-    const update = () => {
-      const selected = Array.from(form.querySelectorAll<HTMLInputElement>('input:checked')).map(
-        (input) => input.nextElementSibling?.textContent?.replace('✓', '').trim(),
-      );
-      if (output)
-        output.textContent = `${document.documentElement.lang === 'en' ? 'Your selection' : 'Η επιλογή σου'}: ${selected.join(' · ')} ✓`;
+  document.querySelectorAll<HTMLElement>('[data-atelier]').forEach((root) => {
+    const email = root.dataset.email ?? 'info@keraboss.com';
+    const en = root.dataset.locale === 'en';
+    const editionBtns = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-atelier-edition]'),
+    );
+    const colorBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-atelier-color]'));
+    const photos = Array.from(root.querySelectorAll<HTMLElement>('[data-atelier-photo]'));
+
+    const stageEyebrow = root.querySelector<HTMLElement>('[data-atelier-eyebrow]');
+    const stageName = root.querySelector<HTMLElement>('[data-atelier-stage-name]');
+    const colorLabel = root.querySelector<HTMLElement>('[data-atelier-color-label]');
+    const sheetTitle = root.querySelector<HTMLElement>('[data-atelier-sheet-title]');
+    const sheetPrice = root.querySelector<HTMLElement>('[data-atelier-sheet-price]');
+    const sheetSummary = root.querySelector<HTMLElement>('[data-atelier-sheet-summary]');
+    const sheetIncludes = root.querySelector<HTMLElement>('[data-atelier-sheet-includes]');
+    const sheetColor = root.querySelector<HTMLElement>('[data-atelier-sheet-color]');
+    const sheetDot = root.querySelector<HTMLElement>('[data-atelier-sheet-dot]');
+    const mailtoLink = root.querySelector<HTMLAnchorElement>('[data-atelier-mailto]');
+
+    let activeEdition = editionBtns[0]!;
+    let activeColor = colorBtns[0]!;
+
+    const params = new URLSearchParams(window.location.search);
+    const presetEdition = params.get('edition');
+    if (presetEdition) {
+      const match = editionBtns.find((b) => b.dataset.atelierEdition === presetEdition);
+      if (match) activeEdition = match;
+    }
+
+    const sync = () => {
+      const edId = activeEdition.dataset.atelierEdition ?? '';
+      const edName = activeEdition.dataset.editionName ?? '';
+      const edEyebrow = activeEdition.dataset.editionEyebrow ?? '';
+      const edPrice = activeEdition.dataset.editionPrice ?? '';
+      const edSummary = activeEdition.dataset.editionSummary ?? '';
+      const edIncludes = activeEdition.dataset.editionIncludes ?? '';
+
+      const colLabel = activeColor.dataset.colorLabel ?? '';
+      const colToken = activeColor.dataset.colorToken ?? 'yellow';
+
+      editionBtns.forEach((btn) => {
+        const active = btn === activeEdition;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      colorBtns.forEach((btn) => {
+        const active = btn === activeColor;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      photos.forEach((img) => img.classList.toggle('is-active', img.dataset.atelierPhoto === edId));
+
+      if (stageEyebrow) stageEyebrow.textContent = edEyebrow;
+      if (stageName) stageName.textContent = edName;
+      if (colorLabel) colorLabel.textContent = colLabel;
+      if (sheetTitle) sheetTitle.textContent = edName;
+      if (sheetPrice) sheetPrice.textContent = edPrice;
+      if (sheetSummary) sheetSummary.textContent = edSummary;
+      if (sheetIncludes) sheetIncludes.textContent = edIncludes;
+      if (sheetColor) sheetColor.textContent = colLabel;
+      if (sheetDot) {
+        sheetDot.className = `config-swatch-dot config-swatch-dot--${colToken}`;
+      }
+
+      if (mailtoLink) {
+        const subject = encodeURIComponent(
+          en
+            ? `Keraboss Super K Inquiry — ${edName} (${colLabel})`
+            : `Αίτημα Προσφοράς Keraboss Super K — ${edName} (${colLabel})`,
+        );
+        const body = encodeURIComponent(
+          en
+            ? `Hello Keraboss team,\n\nI am interested in ordering / viewing the following Super K specification:\n- Edition: ${edName} (${edPrice})\n- Exterior colour: ${colLabel}\n\nPlease let me know about availability and arranging a personal viewing in Athens.`
+            : `Γεια σας,\n\nΕνδιαφέρομαι για προσφορά / παρουσίαση του παρακάτω Keraboss Super K:\n- Έκδοση: ${edName} (${edPrice})\n- Χρώμα αμαξώματος: ${colLabel}\n\nΠαρακαλώ ενημερώστε με για διαθεσιμότητα και ραντεβού παρουσίασης στην Αθήνα.`,
+        );
+        mailtoLink.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      }
     };
-    form.addEventListener('change', update);
-    update();
+
+    editionBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        activeEdition = btn;
+        sync();
+      }),
+    );
+    colorBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        activeColor = btn;
+        sync();
+      }),
+    );
+
+    sync();
   });
 </script>

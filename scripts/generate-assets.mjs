@@ -1,4 +1,5 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const source = new URL('../src/assets/icons/lucide/', import.meta.url);
@@ -29,6 +30,6 @@ for (const size of [192, 512]) {
   await sharp(favicon)
     .resize(size, size)
     .png()
-    .toFile(new URL(`../public/icons/icon-${size}.png`, import.meta.url).pathname);
+    .toFile(fileURLToPath(new URL(`../public/icons/icon-${size}.png`, import.meta.url)));
 }
 console.log(`Generated ${names.length} Lucide symbols and manifest icons.`);

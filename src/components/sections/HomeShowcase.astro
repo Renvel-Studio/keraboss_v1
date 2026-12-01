@@ -1,0 +1,648 @@
+---
+import { getImage } from 'astro:assets';
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import CarMedia from '@/components/ui/reusable/CarMedia.astro';
+import HeritageChronograph from './HeritageChronograph.astro';
+import { publicContent, localizedValue, type PublicPage } from '@/lib/content';
+import { BOOKING_URL, EDITION_PRICING, STARTING_PRICE } from '@/data/brand-showcase';
+import { pageRoute } from '../../../config/route-policy.mjs';
+import studioYellowSrc from '@/assets/brand/studio-yellow.png';
+import studioBlackSrc from '@/assets/brand/studio-black.png';
+import studioDesertSrc from '@/assets/brand/studio-desert.png';
+import studioWhiteSrc from '@/assets/brand/studio-white.png';
+import editionSummerSrc from '@/assets/brand/edition-summer.jpg';
+import editionMediumSrc from '@/assets/brand/edition-365-medium.jpg';
+import editionLongSrc from '@/assets/brand/edition-365-long.jpg';
+import closingActionSrc from '@/assets/brand/closing-summer-yellow.avif';
+import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
+import '@/styles/pages/home.css';
+
+interface Props {
+  page: PublicPage;
+}
+const { page } = Astro.props;
+const { locale, heading, intro } = page.data;
+const en = locale === 'en';
+const data = await publicContent();
+
+const [
+  studioYellow,
+  studioBlack,
+  studioDesert,
+  studioWhite,
+  editionSummer,
+  editionMedium,
+  editionLong,
+  closingAction,
+  nafplioBourtzi,
+] = await Promise.all([
+  getImage({ src: studioYellowSrc, width: 1000, format: 'webp', quality: 86 }),
+  getImage({ src: studioBlackSrc, width: 1000, format: 'webp', quality: 86 }),
+  getImage({ src: studioDesertSrc, width: 1000, format: 'webp', quality: 86 }),
+  getImage({ src: studioWhiteSrc, width: 1000, format: 'webp', quality: 86 }),
+  getImage({ src: editionSummerSrc, width: 960, format: 'webp', quality: 84 }),
+  getImage({ src: editionMediumSrc, width: 960, format: 'webp', quality: 84 }),
+  getImage({ src: editionLongSrc, width: 960, format: 'webp', quality: 84 }),
+  getImage({ src: closingActionSrc, width: 1920, format: 'webp', quality: 84 }),
+  getImage({ src: nafplioBourtziSrc, width: 960, format: 'webp', quality: 84 }),
+]);
+
+const editionMedia = {
+  'summer-edition': {
+    image: editionSummer,
+    alt: en
+      ? 'Keraboss Super K Summer Edition in Timeless Black open-air configuration.'
+      : 'Keraboss Super K Summer Edition σε Timeless Black, ανοιχτή διαμόρφωση.',
+  },
+  '365-medium-cabin': {
+    image: editionMedium,
+    alt: en
+      ? 'Keraboss Super K 365 in Desert Storm side profile with full doors.'
+      : 'Keraboss Super K 365 σε Desert Storm, πλαϊνό προφίλ με ολόκληρες πόρτες.',
+  },
+  '365-long-cabin': {
+    image: editionLong,
+    alt: en
+      ? 'Keraboss Super K 365 Long Cabin in Highway Yellow at golden hour.'
+      : 'Keraboss Super K 365 Long Cabin σε Highway Yellow στο απογευματινό φως.',
+  },
+};
+
+const studioPaints = [
+  {
+    id: 'highway-yellow',
+    label: 'Highway Yellow',
+    token: 'yellow',
+    image: studioYellow,
+    alt: en
+      ? 'Keraboss Super K in Highway Yellow studio three-quarter view.'
+      : 'Keraboss Super K σε Highway Yellow, studio λήψη τριών τετάρτων.',
+  },
+  {
+    id: 'timeless-black',
+    label: 'Timeless Black',
+    token: 'black',
+    image: studioBlack,
+    alt: en
+      ? 'Keraboss Super K in Timeless Black studio three-quarter view.'
+      : 'Keraboss Super K σε Timeless Black, studio λήψη τριών τετάρτων.',
+  },
+  {
+    id: 'desert-storm',
+    label: 'Desert Storm',
+    token: 'desert',
+    image: studioDesert,
+    alt: en
+      ? 'Keraboss Super K in Desert Storm studio three-quarter view.'
+      : 'Keraboss Super K σε Desert Storm, studio λήψη τριών τετάρτων.',
+  },
+  {
+    id: 'olympic-white',
+    label: 'Olympic White',
+    token: 'white',
+    image: studioWhite,
+    alt: en
+      ? 'Keraboss Super K in Olympic White studio three-quarter view.'
+      : 'Keraboss Super K σε Olympic White, studio λήψη τριών τετάρτων.',
+  },
+];
+
+const assemblySteps = en
+  ? [
+      {
+        index: '01',
+        kicker: 'GALVANIZED FRAME · 3.375 MM',
+        title: 'Galvanized Chassis & Fiberglass Body',
+        body: 'Hand-built limited-production architecture pairing a galvanized frame with a fiberglass body crafted in Greece.',
+      },
+      {
+        index: '02',
+        kicker: '5-SPEED AUTO & SEQUENTIAL',
+        title: 'Mitsubishi 1000 cm³ · 72 HP',
+        body: 'Petrol powertrain paired with a 5-speed automatic & sequential transmission plus ESP, ABS, HAS and ASC.',
+      },
+      {
+        index: '03',
+        kicker: 'SHORT OR LONG GEOMETRY',
+        title: 'Modular Cabin & Full Doors',
+        body: 'Configure Short or Long cabin geometry with removable full doors and custom seat upholstery.',
+      },
+      {
+        index: '04',
+        kicker: 'SOFT TOP OR HARD TOP',
+        title: 'Open-Air to 365 Roof System',
+        body: 'Switch seamlessly between open summer character and Soft Top or Hard Top every-season enclosure.',
+      },
+    ]
+  : [
+      {
+        index: '01',
+        kicker: 'ΓΑΛΒΑΝΙΣΜΕΝΟ ΠΛΑΙΣΙΟ · 3.375 MM',
+        title: 'Γαλβανισμένο Πλαίσιο & Fiberglass',
+        body: 'Χειροποίητη κατασκευή μικρής σειράς με γαλβανισμένο πλαίσιο και πολυεστερικό αμάξωμα στην Ελλάδα.',
+      },
+      {
+        index: '02',
+        kicker: 'ΑΥΤΟΜΑΤΟ & ΣΕΙΡΙΑΚΟ 5 ΣΧΕΣΕΩΝ',
+        title: 'Κινητήρας Mitsubishi 1000 cm³ · 72 HP',
+        body: 'Κινητήρας βενζίνης με αυτόματο και σειριακό κιβώτιο 5 σχέσεων και συστήματα ESP, ABS, HAS, ASC.',
+      },
+      {
+        index: '03',
+        kicker: 'ΚΑΜΠΙΝΑ SHORT Ή LONG',
+        title: 'Modular Καμπίνα & Πόρτες',
+        body: 'Επιλογή καμπίνας Short ή Long, ολόκληρες πόρτες και εξατομικευμένη επένδυση καθισμάτων.',
+      },
+      {
+        index: '04',
+        kicker: 'SOFT TOP Ή HARD TOP',
+        title: 'Οροφή από Open-Air σε 365',
+        body: 'Από καλοκαιρινή ελευθερία σε Soft Top ή Hard Top για χρήση κάθε εποχή του χρόνου.',
+      },
+    ];
+
+const keySpecIds = ['seats', 'engine-power', 'transmission', 'length'];
+const keySpecs = keySpecIds
+  .map((id) => data.specifications.find((s) => s.id === id))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+const identityClaim = data.claims.find((c) => c.id === 'identity')!.data.text[locale];
+const statementSecondaryText = en
+  ? 'Built in limited runs in Athens — open-air by nature, modular for every season.'
+  : 'Κατασκευάζεται σε μικρή σειρά στην Αθήνα — ανοιχτό στη φύση του, modular για κάθε εποχή.';
+const statementWords = [
+  ...identityClaim.split(/\s+/).map((word) => ({ word, primary: true })),
+  ...statementSecondaryText.split(/\s+/).map((word) => ({ word, primary: false })),
+];
+---
+
+<PublicLayout page={page} overlayHeader smoothScroll motion>
+  <main id="main-content" tabindex="-1" class="home-main">
+    <!-- 1. Full-Bleed Autoplay Video Hero (Meyers Manx 2.0 + kinetic entrance & scroll depth) -->
+    <section class="home-hero" data-home-hero aria-labelledby="home-hero-title">
+      <div class="home-hero-media" data-hero-media>
+        <div class="home-hero-poster">
+          <CarMedia
+            eager
+            ratio="cinematic"
+            sizes="100vw"
+            alt={
+              en
+                ? 'Yellow Keraboss Super K beside the sea in Varkiza, Greece.'
+                : 'Κίτρινο Keraboss Super K δίπλα στη θάλασσα στη Βάρκιζα.'
+            }
+          />
+        </div>
+        <video
+          class="home-hero-video"
+          data-hero-video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="/videos/super-k-hero.webm" type="video/webm" />
+        </video>
+        <div class="home-hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="home-hero-overlay container-wide" data-hero-overlay>
+        <div class="home-hero-copy stack stack--tight">
+          <div class="hero-mask">
+            <p class="type-label type-label-wide home-hero-eyebrow" data-hero-line>
+              {en
+                ? 'KERABOSS CARS MANUFACTURING · HAND-BUILT IN GREECE'
+                : 'KERABOSS CARS MANUFACTURING · ΧΕΙΡΟΠΟΙΗΤΟ ΣΤΗΝ ΕΛΛΑΔΑ'}
+            </p>
+          </div>
+          <div class="hero-mask">
+            <h1 id="home-hero-title" class="home-hero-title" lang="en" data-hero-line>
+              {heading}
+            </h1>
+          </div>
+          <div class="hero-mask">
+            <p class="type-lead home-hero-lead" data-hero-line>
+              {intro}
+            </p>
+          </div>
+        </div>
+        <div class="home-hero-controls cluster">
+          <button
+            type="button"
+            class="home-video-toggle type-micro"
+            data-hero-video-toggle
+            aria-pressed="false"
+            aria-label={en ? 'Pause background video' : 'Παύση βίντεο φόντου'}
+          >
+            <span data-hero-video-label>{en ? 'Pause reel' : 'Παύση βίντεο'}</span>
+          </button>
+          <a href="#statement" class="home-scroll-cue type-micro">
+            <span>{en ? 'Scroll to explore' : 'Σκρόλαρε για εξερεύνηση'}</span>
+            <span class="home-scroll-line" data-hero-line-bar aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Editorial Statement (word-by-word scrubbed illumination) -->
+    <section id="statement" class="home-statement container-wide">
+      <p class="home-eyebrow type-label type-label-wide" data-reveal>
+        <span class="home-eyebrow-dot" aria-hidden="true"></span>
+        <span>KERABOSS SUPER K · {STARTING_PRICE[locale].toUpperCase()}</span>
+      </p>
+      <p class="home-statement-text" data-statement-reveal>
+        {statementWords.map(({ word, primary }, idx) => (
+          <>
+            <span
+              class:list={[
+                'statement-word',
+                primary ? 'statement-word--primary' : 'statement-word--secondary',
+              ]}
+            >
+              {word}
+            </span>
+            {idx < statementWords.length - 1 ? ' ' : ''}
+          </>
+        ))}
+      </p>
+    </section>
+
+    <!-- 3. Velocity-Reactive Highway-Yellow Marquee Strip (original unmodified Keraboss logo) -->
+    <div class="home-marquee" aria-label={en ? 'Keraboss highlights' : 'Χαρακτηριστικά Keraboss'}>
+      <div class="home-marquee-track" data-velocity-marquee>
+        {[0, 1].map((dup) => (
+          <div class="home-marquee-group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {[
+              'KERABOSS SUPER K',
+              en ? 'HAND-BUILT IN GREECE' : 'ΧΕΙΡΟΠΟΙΗΤΟ ΣΤΗΝ ΕΛΛΑΔΑ',
+              STARTING_PRICE[locale].toUpperCase(),
+              'M1 PASSENGER · 1975–TODAY',
+              '365 MODULAR',
+            ].map((item) => (
+              <span class="home-marquee-item">
+                <span class="home-marquee-logo" aria-hidden="true"></span>
+                <span>{item}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- 4. Sticky Scrollytelling Studio Showcase (Desktop Left-Sticky + Mobile Top-Sticky) -->
+    <section
+      id="anatomy"
+      class="home-assembly"
+      data-assembly-stage
+      data-assembly-mode="studio"
+      data-active-step="0"
+      aria-labelledby="anatomy-heading"
+    >
+      <div class="container-wide home-assembly-inner">
+        <div class="home-assembly-header cluster cluster--between">
+          <h2 id="anatomy-heading" class="type-h3">
+            {en ? 'Built piece by piece.' : 'Σχεδιασμένο κομμάτι κομμάτι.'}
+          </h2>
+          <p class="type-caption text-secondary home-assembly-hint">
+            {en
+              ? 'Scroll to explore every part of the Super K.'
+              : 'Σκρόλαρε για να ανακαλύψεις κάθε στοιχείο του Super K.'}
+          </p>
+        </div>
+
+        <div class="home-assembly-grid">
+          <div class="home-studio-sticky" data-studio-sticky>
+            <div class="home-studio-stage" data-studio-stage>
+              <div class="home-studio-blueprint-grid" aria-hidden="true"></div>
+
+              <div class="home-studio-viewport">
+                <div class="home-studio-camera" data-studio-camera data-active-step="0">
+                  {studioPaints.map((paint, index) => (
+                    <img
+                      class:list={['home-studio-car', index === 0 && 'is-active']}
+                      data-studio-car={paint.id}
+                      src={paint.image.src}
+                      width={paint.image.attributes.width}
+                      height={paint.image.attributes.height}
+                      alt={paint.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <!-- Compact 4-Color Studio Switcher + Step Progress Bar -->
+              <div class="home-studio-footer">
+                <span class="home-paint-active-name type-micro" data-paint-active-name>
+                  {studioPaints[0]!.label}
+                </span>
+                <div
+                  class="home-paint-bar"
+                  role="group"
+                  aria-label={
+                    en ? 'Published Super K colour finishes' : 'Δημοσιευμένα χρώματα Super K'
+                  }
+                >
+                  {studioPaints.map((paint, index) => (
+                    <button
+                      type="button"
+                      class:list={['home-paint-pill', index === 0 && 'is-active']}
+                      data-paint-trigger={paint.id}
+                      data-paint-label={paint.label}
+                      aria-label={paint.label}
+                      aria-pressed={index === 0 ? 'true' : 'false'}
+                    >
+                      <span
+                        class:list={['home-paint-swatch', `home-paint-swatch--${paint.token}`]}
+                        aria-hidden="true"
+                      ></span>
+                      <span class="home-paint-label type-caption">{paint.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="home-studio-progress" aria-hidden="true">
+                <span class="home-studio-progress-fill" data-assembly-progress></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-assembly-steps-wrap">
+            <ol class="home-assembly-steps">
+              {assemblySteps.map((step, idx) => (
+                <li
+                  class:list={['home-assembly-step', idx === 0 && 'is-active']}
+                  data-assembly-step={idx}
+                >
+                  <button
+                    type="button"
+                    class="home-assembly-step-btn"
+                    data-step-trigger={idx}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="home-step-top">
+                      <span class="home-step-num type-label">{step.index}</span>
+                      <span class="home-step-kicker type-micro">{step.kicker}</span>
+                    </span>
+                    <span class="stack stack--tight home-step-text">
+                      <span class="home-step-title type-h5">{step.title}</span>
+                      <span class="type-body text-secondary">{step.body}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 4-Column Key Specs Strip (Meyers Manx 2.0 + counter roll-up) -->
+    <section
+      class="home-specs-strip"
+      data-specs-strip
+      aria-label={en ? 'Key specifications at a glance' : 'Βασικά χαρακτηριστικά με μια ματιά'}
+    >
+      <div class="container-wide home-specs-inner">
+        <dl class="home-specs-grid">
+          {keySpecs.map(({ data: spec }) => {
+            const numeric = typeof spec.value === 'number' ? spec.value : null;
+            return (
+              <div class="home-spec-cell" data-spec-cell>
+                <span class="home-spec-bar" data-spec-bar aria-hidden="true" />
+                <dt class="type-micro type-label-wide text-secondary">{spec.label[locale]}</dt>
+                <dd class="type-h5 home-spec-val">
+                  {numeric !== null ? (
+                    <>
+                      <span
+                        data-counter-target={String(numeric)}
+                        data-counter-locale={locale === 'el' ? 'el-GR' : 'en-GB'}
+                      >
+                        {localizedValue(spec.value, locale)}
+                      </span>
+                      {spec.unit ? ` ${spec.unit}` : ''}
+                    </>
+                  ) : (
+                    <>
+                      {localizedValue(spec.value, locale)}
+                      {spec.unit ? ` ${spec.unit}` : ''}
+                    </>
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+        <div class="home-specs-footer cluster cluster--between">
+          <p class="type-caption text-secondary">
+            {en
+              ? 'Published Keraboss specifications. Confirm final equipment directly with the manufacturer.'
+              : 'Δημοσιευμένα στοιχεία της Keraboss. Επιβεβαίωσε τον τελικό εξοπλισμό απευθείας με την εταιρεία.'}
+          </p>
+          <a
+            class="home-inline-link type-label type-label-wide"
+            href={pageRoute('specs', locale).path}
+            data-cta="home-specs-all"
+          >
+            {en ? 'All technical specifications →' : 'Όλα τα τεχνικά χαρακτηριστικά →'}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Modular Editions & Official Pricing Showcase (curtain clip-path reveals) -->
+    <section class="home-editions container-wide" aria-labelledby="editions-heading" data-reveal>
+      <div class="home-editions-head cluster cluster--between">
+        <div class="stack stack--tight">
+          <p class="home-eyebrow type-label type-label-wide">
+            <span class="home-eyebrow-dot" aria-hidden="true"></span>
+            <span>{en ? 'ONE PLATFORM · THREE EDITIONS' : 'ΜΙΑ ΠΛΑΤΦΟΡΜΑ · ΤΡΕΙΣ ΕΚΔΟΣΕΙΣ'}</span>
+          </p>
+          <h2 id="editions-heading" class="type-h2">
+            {en ? 'Editions shaped around your seasons.' : 'Εκδόσεις & τιμές για κάθε εποχή.'}
+          </h2>
+        </div>
+        <a
+          class="button button--outline home-pill-btn"
+          href={pageRoute('model', locale).path}
+          data-cta="home-to-model"
+          data-magnetic
+        >
+          {en ? 'Explore Super K' : 'Γνώρισε το Super K'}
+        </a>
+      </div>
+
+      <div class="home-editions-grid">
+        {EDITION_PRICING.map((edition) => {
+          const media = editionMedia[edition.id];
+          return (
+            <article class="home-edition-card" data-reveal>
+              <div class="home-edition-media" data-curtain-reveal>
+                <img
+                  src={media.image.src}
+                  width={media.image.attributes.width}
+                  height={media.image.attributes.height}
+                  alt={media.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="home-edition-body stack stack--tight">
+                <div class="cluster cluster--between">
+                  <p class="type-micro type-label-wide text-secondary">{edition.eyebrow[locale]}</p>
+                  <p class="edition-price-tag type-caption">{edition.price[locale]}</p>
+                </div>
+                <h3 class="type-h5">{edition.name}</h3>
+                <p class="type-body text-secondary">{edition.summary[locale]}</p>
+                <ul class="edition-includes type-caption text-secondary">
+                  {edition.includes[locale].map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <a
+                  class="home-inline-link type-micro type-label-wide home-edition-link"
+                  href={`${pageRoute('configurator', locale).path}?edition=${edition.id}`}
+                  data-cta={`home-edition-${edition.id}`}
+                >
+                  {en ? 'Configure this edition →' : 'Διαμόρφωσε αυτή την έκδοση →'}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 7. Cockpit Chronograph Heritage Timeline (1966 – Today) -->
+    <HeritageChronograph locale={locale} variant="home" />
+
+    <!-- 8. Rent a Keraboss & Direct Online Booking Redirect Band -->
+    <section class="home-booking-band container-wide" aria-labelledby="booking-heading" data-reveal>
+      <div class="booking-redirect-card">
+        <div class="stack">
+          <p class="type-label type-label-wide booking-redirect-eyebrow">
+            {en ? 'RENT A KERABOSS · ATHENS & RIVIERA' : 'ΕΝΟΙΚΙΑΣΗ KERABOSS · ΑΘΗΝΑ & ΡΙΒΙΕΡΑ'}
+          </p>
+          <h2 id="booking-heading" class="type-h2">
+            {en
+              ? 'Book your ride beyond the ordinary.'
+              : 'Κάνε κράτηση για μια βόλτα πέρα από τα συνηθισμένα.'}
+          </h2>
+          <p class="type-body reading booking-redirect-copy">
+            {en
+              ? 'Daily or weekend escapes from the heart of Athens to the Riviera — with instant online booking.'
+              : 'Ημερήσιες ή διήμερες αποδράσεις από την Αθήνα έως τη Ριβιέρα και το Σούνιο — με άμεση online κράτηση.'}
+          </p>
+          <div class="cluster">
+            <a
+              class="button home-pill-btn home-pill-btn--lg booking-btn-inline"
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="home-booking-redirect"
+              data-magnetic
+            >
+              <span>{en ? 'Book online now' : 'Κάνε κράτηση online'}</span>
+              <svg
+                class="btn-ext-arrow"
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+              </svg>
+            </a>
+            <a
+              class="button button--outline home-pill-btn home-pill-btn--lg home-booking-secondary"
+              href={pageRoute('rentals', locale).path}
+              data-cta="home-to-rentals"
+              data-magnetic
+            >
+              {en ? 'Rentals & professionals' : 'Πληροφορίες & επαγγελματίες'}
+            </a>
+          </div>
+        </div>
+        <div class="booking-redirect-media" data-curtain-reveal>
+          <img
+            src={nafplioBourtzi.src}
+            width={nafplioBourtzi.attributes.width}
+            height={nafplioBourtzi.attributes.height}
+            alt={
+              en
+                ? 'Highway Yellow Keraboss Super K facing the Bourtzi fortress and sea in Nafplio.'
+                : 'Κίτρινο Keraboss Super K μπροστά στη θάλασσα και το Μπούρτζι στο Ναύπλιο.'
+            }
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Mid-Page Conversion Band (Meyers Manx 2.0 exact split) -->
+    <section class="home-cta-band container-wide" aria-labelledby="cta-band-heading" data-reveal>
+      <div class="home-cta-inner">
+        <div class="stack stack--tight">
+          <p class="type-micro type-label-wide text-secondary">
+            {en
+              ? `BUILD TO ORDER · ${STARTING_PRICE.en.toUpperCase()}`
+              : `ΚΑΤΑΣΚΕΥΗ ΚΑΤΟΠΙΝ ΠΑΡΑΓΓΕΛΙΑΣ · ${STARTING_PRICE.el.toUpperCase()}`}
+          </p>
+          <h2 id="cta-band-heading" class="type-h2">
+            {en ? 'Configure your Keraboss Super K.' : 'Διαμόρφωσε το δικό σου Keraboss Super K.'}
+          </h2>
+        </div>
+        <div class="cluster">
+          <a
+            class="button home-pill-btn home-pill-btn--lg"
+            href={pageRoute('configurator', locale).path}
+            data-cta="home-to-configurator"
+            data-magnetic
+          >
+            {en ? 'Build your Super K' : 'Διαμόρφωση Super K'}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Closing Full-Bleed Action Climax (Meyers Manx 2.0 finale) -->
+    <section class="home-closing" aria-label={en ? 'Super K lifestyle view' : 'Παρουσίαση Super K'}>
+      <div class="home-closing-media" data-parallax-media>
+        <img
+          src={closingAction.src}
+          width={closingAction.attributes.width}
+          height={closingAction.attributes.height}
+          alt={
+            en
+              ? 'Highway Yellow Keraboss Super K parked beside the sea and Bourtzi fortress in Nafplio.'
+              : 'Κίτρινο Keraboss Super K δίπλα στη θάλασσα και το Μπούρτζι στο Ναύπλιο.'
+          }
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="container-wide home-closing-footnote">
+        <p class="type-micro text-secondary">
+          {en
+            ? 'Published prices exclude VAT. Vehicles shown may include optional equipment. Confirm final pricing, colour, roof and cabin specifications directly with Keraboss Cars Manufacturing.'
+            : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Τα εικονιζόμενα οχήματα ενδέχεται να περιλαμβάνουν προαιρετικό εξοπλισμό. Επιβεβαίωσε την τελική τιμή και διαμόρφωση απευθείας με την Keraboss Cars Manufacturing.'}
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import { mountHomeUi } from '@/scripts/home-ui';
+    mountHomeUi();
+  </script>
+</PublicLayout>

@@ -1,0 +1,323 @@
+---
+import { getImage } from 'astro:assets';
+import type { Locale } from '@/lib/content';
+import {
+  FOUNDER_PHILOSOPHY,
+  HERITAGE_TIMELINE,
+  type HeritageImageKey,
+} from '@/data/brand-showcase';
+import rally1966Src from '@/assets/brand/heritage-rally-1966.jpg';
+import safari1977Src from '@/assets/brand/heritage-safari-1977.jpg';
+import fiorino1985Src from '@/assets/brand/heritage-fiorino-2nd.jpg';
+import mini1990Src from '@/assets/brand/heritage-mini-1990.jpg';
+import cinquecento1992Src from '@/assets/brand/heritage-cabrio-lineup-1992.jpg';
+import foundersSuperKSrc from '@/assets/brand/heritage-founders-super-k.jpg';
+import signatureSrc from '@/assets/brand/keraboss-sign.png';
+import '@/styles/components/heritage-chronograph.css';
+
+interface Props {
+  locale: Locale;
+  variant?: 'home' | 'page';
+}
+
+const { locale, variant = 'home' } = Astro.props;
+const en = locale === 'en';
+const isHome = variant === 'home';
+
+const [rally1966, safari1977, fiorino1985, mini1990, cinquecento1992, foundersSuperK, signature] =
+  await Promise.all([
+    getImage({ src: rally1966Src, width: 960, format: 'webp', quality: 86 }),
+    getImage({ src: safari1977Src, width: 960, format: 'webp', quality: 86 }),
+    getImage({ src: fiorino1985Src, width: 960, format: 'webp', quality: 86 }),
+    getImage({ src: mini1990Src, width: 960, format: 'webp', quality: 86 }),
+    getImage({ src: cinquecento1992Src, width: 960, format: 'webp', quality: 86 }),
+    getImage({ src: foundersSuperKSrc, width: 960, format: 'webp', quality: 86 }),
+    getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 92 }),
+  ]);
+
+const mediaByKey: Record<HeritageImageKey, typeof rally1966> = {
+  rally1966,
+  safari1977,
+  fiorino1985,
+  mini1990,
+  cinquecento1992,
+  founders: foundersSuperK,
+};
+
+// Semicircular automotive tachometer arc geometry (104° sweep, 61 precision radial ticks)
+const CX = 500;
+const CY = 505;
+const START_DEG = -52;
+const SWEEP_DEG = 104;
+const TOTAL_TICKS = 60;
+const ARC_RADIUS = 398;
+const ARC_LENGTH = Number((ARC_RADIUS * ((SWEEP_DEG * Math.PI) / 180)).toFixed(2));
+
+const arcStartRad = (START_DEG * Math.PI) / 180;
+const arcEndRad = ((START_DEG + SWEEP_DEG) * Math.PI) / 180;
+const arcStartX = (CX + ARC_RADIUS * Math.sin(arcStartRad)).toFixed(1);
+const arcStartY = (CY - ARC_RADIUS * Math.cos(arcStartRad)).toFixed(1);
+const arcEndX = (CX + ARC_RADIUS * Math.sin(arcEndRad)).toFixed(1);
+const arcEndY = (CY - ARC_RADIUS * Math.cos(arcEndRad)).toFixed(1);
+const arcPathD = `M ${arcStartX} ${arcStartY} A ${ARC_RADIUS} ${ARC_RADIUS} 0 0 1 ${arcEndX} ${arcEndY}`;
+
+const ticks = Array.from({ length: TOTAL_TICKS + 1 }, (_, i) => {
+  const deg = START_DEG + (i / TOTAL_TICKS) * SWEEP_DEG;
+  const rad = (deg * Math.PI) / 180;
+  const isMajor = i % 12 === 0;
+  const isMid = !isMajor && i % 6 === 0;
+  const rIn = isMajor ? 401 : isMid ? 410 : 416;
+  const rOut = isMajor ? 442 : isMid ? 434 : 430;
+  return {
+    i,
+    isMajor,
+    isMid,
+    x1: (CX + rIn * Math.sin(rad)).toFixed(1),
+    y1: (CY - rIn * Math.cos(rad)).toFixed(1),
+    x2: (CX + rOut * Math.sin(rad)).toFixed(1),
+    y2: (CY - rOut * Math.cos(rad)).toFixed(1),
+  };
+});
+
+const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
+  const deg = START_DEG + (idx / (HERITAGE_TIMELINE.length - 1)) * SWEEP_DEG;
+  const rad = (deg * Math.PI) / 180;
+  const rLabel = 466;
+  return {
+    idx,
+    dialYear: chapter.dialYear,
+    x: (CX + rLabel * Math.sin(rad)).toFixed(1),
+    y: (CY - rLabel * Math.cos(rad)).toFixed(1),
+  };
+});
+---
+
+<section
+  id="heritage"
+  class="heritage-chrono"
+  data-heritage-chrono
+  data-active-index="0"
+  aria-labelledby="heritage-chrono-heading"
+>
+  <div class="heritage-chrono-track" data-chrono-track>
+    <div class="heritage-chrono-sticky">
+      <!-- Ambient Cockpit Lighting & Watermark Year -->
+      <div class="heritage-chrono-glow" aria-hidden="true"></div>
+      <div class="heritage-chrono-watermark" data-chrono-watermark aria-hidden="true">
+        {HERITAGE_TIMELINE[0]!.dialYear}
+      </div>
+
+      <!-- 1. Top Cockpit Header Bar -->
+      <header class="container-wide heritage-chrono-topbar">
+        <h2 id="heritage-chrono-heading" class="heritage-chrono-main-title">
+          <span class="heritage-chrono-dot" aria-hidden="true"></span>
+          <span>
+            {en
+              ? 'The story of Keraboss Greek car manufacturing, from 1966 to today.'
+              : 'Η ιστορία του ελληνικού αυτοκινήτου Keraboss, από το 1966 έως σήμερα.'}
+          </span>
+        </h2>
+
+        <div class="heritage-chrono-top-actions">
+          <img
+            class="heritage-chrono-signature"
+            src={signature.src}
+            width={signature.attributes.width}
+            height={signature.attributes.height}
+            alt={
+              en
+                ? 'Handwritten signature of Pavlos Keraboss'
+                : 'Χειρόγραφη υπογραφή Παύλου Κεραμπός'
+            }
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </header>
+
+      <!-- 2. Central Museum Exhibition Stage (Ultra-Clean Editorial Story + Pure Archival Plate) -->
+      <div class="container-wide heritage-chrono-stage">
+        <div class="heritage-chrono-stories">
+          {HERITAGE_TIMELINE.map((chapter, idx) => (
+            <article
+              class:list={['heritage-chrono-story', idx === 0 && 'is-active']}
+              data-chrono-story={idx}
+              aria-hidden={idx === 0 ? 'false' : 'true'}
+            >
+              <p class="heritage-chrono-period type-label">{chapter.year[locale]}</p>
+              <h3 class="heritage-chrono-title">{chapter.title[locale]}</h3>
+              <p class="heritage-chrono-body type-body">{chapter.body[locale]}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="heritage-chrono-plates">
+          {HERITAGE_TIMELINE.map((chapter, idx) => {
+            const img = mediaByKey[chapter.imageKey];
+            return (
+              <figure
+                class:list={['heritage-chrono-plate', idx === 0 && 'is-active']}
+                data-chrono-plate={idx}
+                aria-hidden={idx === 0 ? 'false' : 'true'}
+              >
+                <div
+                  class:list={[
+                    'heritage-chrono-frame',
+                    chapter.contain && 'heritage-chrono-frame--contain',
+                  ]}
+                >
+                  <img
+                    src={img.src}
+                    width={img.attributes.width}
+                    height={img.attributes.height}
+                    alt={chapter.caption[locale]}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </figure>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- 3. Bottom Semicircle Automotive Tachometer Dial -->
+      <div class="container-wide heritage-chrono-dial-wrap">
+        <div class="heritage-chrono-dial">
+          <svg
+            class="heritage-chrono-svg"
+            viewBox="0 0 1000 268"
+            preserveAspectRatio="xMidYMax meet"
+            aria-hidden="true"
+          >
+            <path class="chrono-arc-track" d={arcPathD} />
+            <path
+              class="chrono-arc-fill"
+              d={arcPathD}
+              stroke-dasharray={ARC_LENGTH}
+              stroke-dashoffset={ARC_LENGTH}
+              data-chrono-arc-fill
+              data-arc-length={ARC_LENGTH}
+            />
+
+            {ticks.map((tick) => (
+              <line
+                class:list={[
+                  'chrono-tick',
+                  tick.isMajor && 'chrono-tick--major',
+                  tick.isMid && 'chrono-tick--mid',
+                  tick.i === 0 && 'is-lit is-needle',
+                ]}
+                data-chrono-tick={tick.i}
+                x1={tick.x1}
+                y1={tick.y1}
+                x2={tick.x2}
+                y2={tick.y2}
+              />
+            ))}
+
+            {dialStops.map((stop) => (
+              <g
+                class:list={['chrono-dial-stop', stop.idx === 0 && 'is-active']}
+                data-chrono-stop={stop.idx}
+              >
+                <text class="chrono-dial-year" x={stop.x} y={stop.y} text-anchor="middle">
+                  {stop.dialYear}
+                </text>
+              </g>
+            ))}
+          </svg>
+
+          <!-- Center Odometer Year Readout + Cockpit Prev/Next & Direct Year Jumps -->
+          <div class="heritage-chrono-readout">
+            <button
+              type="button"
+              class="chrono-nav-btn"
+              data-chrono-prev
+              aria-label={en ? 'Previous era' : 'Προηγούμενη εποχή'}
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10.5 3.5 6 8l4.5 4.5" />
+              </svg>
+            </button>
+
+            <div class="heritage-chrono-odometer">
+              <span class="heritage-chrono-year-big" data-chrono-year-big>
+                {HERITAGE_TIMELINE[0]!.dialYear}
+              </span>
+              <span class="heritage-chrono-step-count type-micro">
+                <strong data-chrono-index-label>01</strong> / 06
+              </span>
+            </div>
+
+            <button
+              type="button"
+              class="chrono-nav-btn"
+              data-chrono-next
+              aria-label={en ? 'Next era' : 'Επόμενη εποχή'}
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5.5 3.5 10 8l-4.5 4.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Accessible Year Selector Strip (Synchronized with Semicircle Dial) -->
+        <nav
+          class="heritage-chrono-jumpbar"
+          aria-label={
+            en ? 'Jump to Keraboss historical era' : 'Μετάβαση σε ιστορική εποχή Keraboss'
+          }
+        >
+          {HERITAGE_TIMELINE.map((chapter, idx) => (
+            <button
+              type="button"
+              class:list={['chrono-jump-btn type-micro', idx === 0 && 'is-active']}
+              data-chrono-jump={idx}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {chapter.dialYear}
+            </button>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  {!isHome && (
+    <div class="heritage-chrono-manifesto container-wide">
+      <blockquote class="heritage-chrono-quote">
+        <p>{FOUNDER_PHILOSOPHY[locale]}</p>
+        <footer class="type-caption">
+          — {en ? 'Pavlos Keraboss, Founder' : 'Παύλος Κεραμπός, Ιδρυτής'}
+        </footer>
+      </blockquote>
+    </div>
+  )}
+</section>
+
+<script>
+  import { mountHeritageChronograph } from '@/scripts/heritage-chronograph';
+  mountHeritageChronograph();
+</script>

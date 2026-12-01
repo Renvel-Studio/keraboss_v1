@@ -1,0 +1,881 @@
+@layer reset, tokens, primary, utilities, components, demos;
+
+@layer demos {
+  .home-main {
+    overflow-inline: clip;
+  }
+
+  /* 1. Full-bleed Autoplay Video Hero */
+  .home-hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-block-size: 100dvh;
+    background-color: var(--surface-inverse);
+    color: var(--text-inverse);
+    overflow-inline: clip;
+    overflow-block: clip;
+  }
+  .home-hero-media {
+    position: absolute;
+    inset: 0;
+  }
+  .home-hero-poster,
+  .home-hero-poster .media {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+  .home-hero-poster img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .home-hero-video {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .home-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--primitive-carbon) 78%, transparent) 0%,
+      color-mix(in srgb, var(--primitive-carbon) 26%, transparent) 42%,
+      color-mix(in srgb, var(--primitive-carbon) 32%, transparent) 100%
+    );
+  }
+  .home-hero-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding-block-start: clamp(7rem, 16vh, 11rem);
+    padding-block-end: clamp(2rem, 5vw, 3.5rem);
+  }
+  .hero-mask {
+    overflow-block: clip;
+  }
+  .home-hero-eyebrow {
+    color: var(--action-primary);
+  }
+  .home-hero-title {
+    font-size: clamp(3.25rem, calc(1rem + 8.5vw), 8.5rem);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: var(--tracking-ultra-tight);
+    color: var(--text-inverse);
+  }
+  .home-hero-lead {
+    color: var(--text-inverse-secondary);
+    max-inline-size: 38ch;
+  }
+  .home-hero-controls {
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .home-video-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.45rem;
+    padding-inline: 0.95rem;
+    background-color: color-mix(in srgb, var(--primitive-carbon) 55%, transparent);
+    color: var(--text-inverse);
+    border-block: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 32%, transparent);
+    border-inline: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 32%, transparent);
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    backdrop-filter: blur(0.5rem);
+    transition-property: background-color, color;
+    transition-duration: var(--motion-duration-reveal);
+  }
+  .home-video-toggle:hover {
+    background-color: var(--action-primary);
+    color: var(--action-primary-text);
+  }
+  .home-scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--text-inverse);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+  }
+  .home-scroll-line {
+    display: inline-block;
+    inline-size: 2.25rem;
+    block-size: 0.0625rem;
+    background-color: var(--action-primary);
+    transform-origin: left center;
+  }
+
+  /* Shared editorial eyebrow */
+  .home-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--text-secondary);
+  }
+  .home-eyebrow-dot {
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    background-color: var(--action-primary);
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+  }
+
+  /* 2. Editorial Statement */
+  .home-statement {
+    display: grid;
+    gap: var(--space-md);
+    padding-block: clamp(4rem, 8.5vw, 8rem);
+  }
+  .home-statement-text {
+    font-size: clamp(1.65rem, calc(1rem + 2.35vw), 3.25rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: var(--tracking-tight);
+    max-inline-size: 32ch;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .statement-word {
+    display: inline-block;
+    will-change: opacity;
+  }
+  .statement-word--primary {
+    color: var(--text-primary);
+  }
+  .statement-word--secondary {
+    color: var(--text-primary);
+  }
+
+  /* 3. Velocity-Reactive Highway-Yellow Marquee Strip */
+  .home-marquee {
+    background-color: var(--action-primary);
+    color: var(--action-primary-text);
+    border-start-start-radius: 1.35rem;
+    border-start-end-radius: 1.35rem;
+    padding-block: var(--space-md);
+    overflow-inline: clip;
+  }
+  .home-marquee-track {
+    display: flex;
+    inline-size: max-content;
+    animation-name: home-marquee-scroll;
+    animation-duration: 28s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+  .home-marquee-track[data-js-driven='true'] {
+    animation-name: none;
+  }
+  .home-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xl);
+    padding-inline-end: var(--space-2xl);
+  }
+  .home-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+    font-weight: 800;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .home-marquee-logo {
+    display: inline-block;
+    inline-size: 1.5rem;
+    aspect-ratio: 153 / 188;
+    background-image: url('/brand/keraboss-logo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    flex-shrink: 0;
+  }
+  @keyframes home-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* 4. Sticky Scrollytelling Studio Showcase (Desktop Left-Sticky + Mobile Top-Sticky) */
+  .home-assembly {
+    background-image: linear-gradient(
+      to bottom,
+      var(--surface-page) 0%,
+      var(--surface-soft) 55%,
+      var(--surface-page) 100%
+    );
+    padding-block-start: clamp(3.5rem, 6vw, 5.25rem);
+    padding-block-end: clamp(2.5rem, 5vw, 4.5rem);
+    scroll-margin-block-start: 4.5rem;
+  }
+  .home-assembly-inner {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .home-assembly-header {
+    align-items: baseline;
+  }
+  .home-assembly-hint {
+    max-inline-size: 36ch;
+  }
+  .home-assembly-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+  .home-studio-sticky {
+    position: sticky;
+    inset-block-start: 4.5rem;
+    z-index: 4;
+  }
+  .home-studio-sticky::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -5.25rem;
+    inset-inline: -1.5rem;
+    block-size: 6.25rem;
+    background-color: var(--surface-soft);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .home-studio-stage {
+    position: relative;
+    display: grid;
+    gap: var(--space-xs);
+    background-color: var(--surface-page);
+    border-block: var(--border-subtle);
+    border-inline: var(--border-subtle);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+    padding-block-start: var(--space-xs);
+    padding-block-end: var(--space-sm);
+    padding-inline: var(--space-sm);
+    box-shadow: 0 0.85rem 2.25rem color-mix(in srgb, var(--primitive-carbon) 10%, transparent);
+    overflow-inline: clip;
+    overflow-block: clip;
+  }
+  .home-studio-blueprint-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.42;
+    background-image:
+      linear-gradient(to right, var(--border-color-subtle) 0.0625rem, transparent 0.0625rem),
+      linear-gradient(to bottom, var(--border-color-subtle) 0.0625rem, transparent 0.0625rem);
+    background-size: 2.75rem 2.75rem;
+    mask-image: radial-gradient(circle at 50% 50%, var(--primitive-carbon) 35%, transparent 90%);
+  }
+  .home-studio-viewport {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    inline-size: 100%;
+    max-inline-size: 44rem;
+    max-block-size: 33dvh;
+    margin-inline: auto;
+    overflow-inline: clip;
+    overflow-block: clip;
+  }
+  .home-studio-camera {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    transform-origin: center center;
+    transform: scale(1);
+    transition-property: transform;
+    transition-duration: 0.72s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .home-studio-camera[data-active-step='0'] {
+    transform: scale(1);
+  }
+  .home-studio-camera[data-active-step='1'] {
+    transform: scale(1.03);
+  }
+  .home-studio-camera[data-active-step='2'] {
+    transform: scale(1.05);
+  }
+  .home-studio-camera[data-active-step='3'] {
+    transform: scale(1.02);
+  }
+  .home-studio-car {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .home-studio-car.is-previous {
+    opacity: 1;
+    z-index: 1;
+    animation-name: studio-paint-exit;
+    animation-duration: 0.62s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: forwards;
+  }
+  .home-studio-car.is-active {
+    opacity: 1;
+    z-index: 2;
+  }
+  .home-studio-car.is-wiping {
+    animation-name: studio-paint-wipe;
+    animation-duration: 0.62s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+  @keyframes studio-paint-wipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0% 0 0);
+    }
+  }
+  @keyframes studio-paint-exit {
+    from {
+      clip-path: inset(0 0 0 0%);
+      opacity: 1;
+    }
+    to {
+      clip-path: inset(0 0 0 100%);
+      opacity: 0;
+    }
+  }
+
+  /* Compact Single-Row Paint Switcher (dots on mobile, labeled pills on desktop) */
+  .home-studio-footer {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block-start: var(--space-xs);
+    padding-inline: var(--space-xs);
+    border-block-start: var(--border-subtle);
+  }
+  .home-paint-active-name {
+    color: var(--text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .home-paint-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+  }
+  .home-paint-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    padding-block: 0.3rem;
+    padding-inline: 0.3rem;
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    border-block: var(--border-default);
+    border-inline: var(--border-default);
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    cursor: pointer;
+    transition-property: background-color, box-shadow, transform;
+    transition-duration: var(--motion-duration-reveal);
+  }
+  .home-paint-pill.is-active {
+    background-color: var(--surface-soft);
+    box-shadow: inset 0 0 0 var(--control-state-inset) var(--border-color-strong);
+  }
+  .home-paint-label {
+    display: none;
+  }
+  .home-paint-swatch {
+    display: inline-block;
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    border-block: var(--border-default);
+    border-inline: var(--border-default);
+  }
+  .home-paint-swatch--yellow {
+    background-color: var(--primitive-yellow);
+  }
+  .home-paint-swatch--black {
+    background-color: var(--primitive-carbon);
+  }
+  .home-paint-swatch--desert {
+    background-color: var(--primitive-desert-sand);
+  }
+  .home-paint-swatch--white {
+    background-color: var(--primitive-white);
+  }
+  .home-studio-progress {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: 0.1875rem;
+    background-color: var(--border-color-subtle);
+  }
+  .home-studio-progress-fill {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background-color: var(--action-primary);
+    transform-origin: left center;
+    transform: scaleX(0.25);
+    transition-property: transform;
+    transition-duration: 0.45s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* 4 Scrollable Editorial Story Chapters */
+  .home-assembly-steps-wrap {
+    position: relative;
+  }
+  .home-assembly-steps {
+    display: grid;
+    gap: var(--space-md);
+    list-style: none;
+    padding-block-start: var(--space-xs);
+    padding-block-end: 18dvh;
+    padding-inline: 0;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .home-assembly-step {
+    min-block-size: 11.5rem;
+    display: flex;
+    align-items: stretch;
+  }
+  .home-assembly-step-btn {
+    display: grid;
+    align-content: center;
+    gap: var(--space-sm);
+    inline-size: 100%;
+    text-align: start;
+    padding-block: var(--space-md);
+    padding-inline: var(--space-md);
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    border-block: var(--border-subtle);
+    border-inline: var(--border-subtle);
+    border-inline-start: 0.25rem solid transparent;
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+    cursor: pointer;
+    opacity: 0.44;
+    transform: translateY(0.25rem);
+    transition-property: opacity, transform, background-color, border-color, box-shadow;
+    transition-duration: 0.42s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-assembly-step.is-active .home-assembly-step-btn,
+  .home-assembly-step-btn:hover {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: var(--surface-page);
+    border-inline-start-color: var(--action-primary);
+    box-shadow: var(--shadow-raised);
+  }
+  .home-step-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .home-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.1rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.5rem;
+    background-color: var(--surface-muted);
+    color: var(--text-primary);
+    border-start-start-radius: var(--radius-control);
+    border-start-end-radius: var(--radius-control);
+    border-end-start-radius: var(--radius-control);
+    border-end-end-radius: var(--radius-control);
+    transition-property: background-color;
+    transition-duration: 0.32s;
+  }
+  .home-assembly-step.is-active .home-step-num {
+    background-color: var(--action-primary);
+  }
+  .home-step-kicker {
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  .home-step-title {
+    color: var(--text-primary);
+  }
+
+  /* 5. 4-Column Key Specs Strip */
+  .home-specs-strip {
+    background-color: var(--surface-page);
+    border-block-start: var(--border-subtle);
+    border-block-end: var(--border-subtle);
+    padding-block: var(--space-2xl);
+  }
+  .home-specs-inner {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .home-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-lg);
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .home-spec-cell {
+    position: relative;
+    display: grid;
+    gap: var(--space-xs);
+    padding-inline-start: var(--space-md);
+  }
+  .home-spec-bar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 0.15rem;
+    background-color: var(--action-primary);
+    transform-origin: top center;
+  }
+  .home-spec-val {
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .home-inline-link {
+    text-decoration: none;
+    color: var(--text-primary);
+    border-block-end: var(--border-strong);
+    padding-block-end: 0.15rem;
+  }
+
+  /* 6. Modular Editions Showcase */
+  .home-editions {
+    display: grid;
+    gap: var(--space-xl);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+  .home-editions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-lg);
+  }
+  .home-edition-card {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+  }
+  .home-edition-media {
+    aspect-ratio: 4 / 3;
+    overflow-inline: clip;
+    overflow-block: clip;
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+    background-color: var(--surface-soft);
+  }
+  .home-edition-media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition-property: transform;
+    transition-duration: 0.6s;
+    transition-timing-function: var(--motion-ease-reveal);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home-edition-card:hover .home-edition-media img {
+      transform: scale(1.04);
+    }
+  }
+
+  .home-edition-link {
+    margin-block-start: var(--space-xs);
+    justify-self: start;
+  }
+
+  /* 7. Deepened Heritage & Archival Timeline Band */
+  .home-story-band {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+  .home-story-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .home-founders-figure {
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .home-founders-frame {
+    aspect-ratio: 16 / 10;
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+    overflow-inline: clip;
+    overflow-block: clip;
+    box-shadow: var(--shadow-raised);
+  }
+  .home-founders-frame img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .home-heritage-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-lg);
+    list-style: none;
+    padding-block: 0;
+    padding-inline: 0;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+  .home-heritage-card {
+    display: grid;
+    align-content: start;
+    background-color: var(--surface-page);
+    border-block: var(--border-subtle);
+    border-inline: var(--border-subtle);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+    overflow-inline: clip;
+    overflow-block: clip;
+  }
+  .home-heritage-media {
+    aspect-ratio: 4 / 3;
+    background-color: var(--surface-soft);
+    overflow-inline: clip;
+    overflow-block: clip;
+  }
+  .home-heritage-media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .home-heritage-media--contain img {
+    object-fit: contain;
+    background-color: var(--surface-page);
+  }
+  .home-heritage-body {
+    padding-block: var(--space-md);
+    padding-inline: var(--space-md);
+  }
+  .home-story-signature {
+    inline-size: clamp(9rem, 16vw, 13rem);
+    block-size: auto;
+    filter: invert(1);
+    opacity: 0.82;
+    padding-block-start: var(--space-xs);
+  }
+
+  /* 8. Rent a Keraboss & Booking Redirect Band */
+  .home-booking-band {
+    padding-block-start: clamp(3.5rem, 6.5vw, 5.5rem);
+  }
+  .home-booking-secondary {
+    background-color: transparent;
+    color: var(--text-inverse);
+    border-block: var(--border-width-default) solid
+      color-mix(in srgb, var(--primitive-white) 48%, transparent);
+    border-inline: var(--border-width-default) solid
+      color-mix(in srgb, var(--primitive-white) 48%, transparent);
+  }
+  .home-booking-secondary:hover {
+    background-color: color-mix(in srgb, var(--primitive-white) 14%, transparent);
+    color: var(--text-inverse);
+  }
+
+  /* 8. Mid-Page Conversion Band */
+  .home-cta-band {
+    padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  }
+  .home-cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+  }
+  .home-pill-btn {
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+  }
+  .home-pill-btn--lg {
+    padding-block: 0.9rem;
+    padding-inline: 1.75rem;
+  }
+
+  /* 9. Closing Full-Bleed Action Visual */
+  .home-closing {
+    display: grid;
+    gap: var(--space-md);
+    padding-block-end: var(--space-xl);
+  }
+  .home-closing-media {
+    block-size: clamp(24rem, 68dvh, 48rem);
+    inline-size: 100%;
+    overflow-inline: clip;
+    overflow-block: clip;
+    background-color: var(--surface-inverse);
+  }
+  .home-closing-media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .home-closing-footnote {
+    padding-block-start: var(--space-xs);
+  }
+
+  @media (width >= 56rem) {
+    .home-assembly {
+      padding-block-start: clamp(4.5rem, 7vw, 6.5rem);
+      padding-block-end: clamp(4rem, 7vw, 6rem);
+    }
+    .home-assembly-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+    .home-studio-sticky {
+      inset-block-start: 5.5rem;
+    }
+    .home-studio-sticky::before {
+      display: none;
+    }
+    .home-studio-stage {
+      padding-block-start: var(--space-sm);
+      padding-block-end: var(--space-md);
+      padding-inline: var(--space-md);
+    }
+    .home-studio-viewport {
+      aspect-ratio: 4 / 3;
+      max-block-size: 56dvh;
+    }
+    .home-studio-footer {
+      justify-content: center;
+      padding-block-start: var(--space-sm);
+    }
+    .home-paint-active-name {
+      display: none;
+    }
+    .home-paint-bar {
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .home-paint-pill {
+      padding-block: 0.35rem;
+      padding-inline: 0.625rem;
+      gap: 0.375rem;
+      white-space: nowrap;
+    }
+    .home-paint-label {
+      display: inline;
+      font-size: 0.8rem;
+    }
+    .home-paint-swatch {
+      inline-size: 0.8rem;
+      block-size: 0.8rem;
+    }
+    .home-assembly-steps {
+      gap: clamp(1.5rem, 4dvh, 3rem);
+      padding-block-start: 4dvh;
+      padding-block-end: 14dvh;
+    }
+    .home-assembly-step {
+      min-block-size: 40dvh;
+      align-items: center;
+    }
+    .home-assembly-step-btn {
+      padding-block: var(--space-lg);
+      padding-inline: var(--space-lg);
+      opacity: 0.34;
+    }
+    .home-specs-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .home-story-intro-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero-video {
+      display: none;
+    }
+    .home-video-toggle {
+      display: none;
+    }
+    .home-marquee-track {
+      animation-name: none;
+    }
+    .home-studio-camera {
+      transform: none;
+      transition-duration: 0.01s;
+    }
+    .home-studio-car.is-wiping,
+    .home-studio-car.is-previous {
+      animation-name: none;
+    }
+    .home-studio-car.is-previous {
+      opacity: 0;
+    }
+  }
+}

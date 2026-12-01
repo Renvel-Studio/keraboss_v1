@@ -12,16 +12,24 @@ export function mountMotion(): () => void {
     cleanup();
     if (preference.matches) return;
     const currentRevision = revision;
-    const hasReveals = Boolean(document.querySelector('[data-reveal]'));
+    const hasMotion = Boolean(
+      document.querySelector(
+        '[data-reveal], [data-curtain-reveal], [data-assembly-stage], [data-footer-wordmark], [data-hero-line], [data-magnetic]',
+      ),
+    );
     const smooth = document.body.hasAttribute('data-smooth-scroll');
-    if (!hasReveals && !smooth) return;
+    if (!hasMotion && !smooth) return;
     const animations = await import('./gsap');
     if (currentRevision !== revision) return;
-    if (hasReveals) dispose.push(animations.mountSectionAnimations(document.body));
+    if (hasMotion) dispose.push(animations.mountSectionAnimations(document.body));
     if (smooth) {
       const { mountSmoothScroll } = await import('./lenis');
       if (currentRevision !== revision) return;
-      dispose.push(mountSmoothScroll());
+      dispose.push(
+        mountSmoothScroll((state) => {
+          animations.updateScroll(state);
+        }),
+      );
     }
   };
   const refresh = () => {

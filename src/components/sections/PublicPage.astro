@@ -1,17 +1,177 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import PublicLayout from '@/layouts/PublicLayout.astro';
 import { publicContent, localizedValue, type PublicPage } from '@/lib/content';
+import { BOOKING_URL, EDITION_PRICING, RIVIERA_STOPS } from '@/data/brand-showcase';
 import { carSchema } from '@/lib/seo/car';
 import { pageRoute } from '../../../config/route-policy.mjs';
 import CarMedia from '@/components/ui/reusable/CarMedia.astro';
 import Configurator from './Configurator.astro';
+import HeritageChronograph from './HeritageChronograph.astro';
+import HomeShowcase from './HomeShowcase.astro';
 import InquiryForm from './InquiryForm.astro';
+import MediaGallery from './MediaGallery.astro';
+import '@/styles/pages/subpages.css';
+import editionSummerSrc from '@/assets/brand/edition-summer.jpg';
+import editionMediumSrc from '@/assets/brand/edition-365-medium.jpg';
+import editionLongSrc from '@/assets/brand/edition-365-long.jpg';
+import coastalBlackSrc from '@/assets/brand/coastal-black.avif';
+import gallery365SideSrc from '@/assets/brand/gallery-365-side.avif';
+import gallerySemiOpenSrc from '@/assets/brand/gallery-semi-open.avif';
+import nafplioFoundersSrc from '@/assets/brand/nafplio-founders.avif';
+import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
+import closingSeaSrc from '@/assets/brand/closing-summer-yellow.avif';
+import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
+import detailHoodSeaSrc from '@/assets/brand/detail-hood-sea.avif';
+import superKBlack365Src from '@/assets/brand/super-k-black-365.avif';
+import foundersSuperKSrc from '@/assets/brand/heritage-founders-super-k.jpg';
+import signatureSrc from '@/assets/brand/keraboss-sign.png';
+
 const { page } = Astro.props as { page: PublicPage };
 const { key, locale, heading, intro, sections } = page.data;
 const en = locale === 'en';
 const data = await publicContent();
 const isModel = ['model', 'specs'].includes(key);
 const structuredData = isModel ? [await carSchema(locale, key === 'specs')] : [];
+
+const heroMediaByKey: Record<
+  string,
+  { src: ImageMetadata; alt: Record<'el' | 'en', string>; caption: Record<'el' | 'en', string> }
+> = {
+  model: {
+    src: coastalBlackSrc,
+    alt: {
+      el: 'Timeless Black Keraboss Super K με θέα την ελληνική θάλασσα.',
+      en: 'Timeless Black Keraboss Super K overlooking the Greek sea.',
+    },
+    caption: { el: 'Keraboss Super K · Timeless Black', en: 'Keraboss Super K · Timeless Black' },
+  },
+  specs: {
+    src: gallery365SideSrc,
+    alt: {
+      el: 'Πλαϊνό αρχιτεκτονικό προφίλ του Keraboss Super K 365.',
+      en: 'Architectural side profile of the Keraboss Super K 365.',
+    },
+    caption: {
+      el: 'Super K 365 · Μήκος 3.375 mm · 4 θέσεις',
+      en: 'Super K 365 · 3,375 mm length · 4 seats',
+    },
+  },
+  configurator: {
+    src: gallerySemiOpenSrc,
+    alt: {
+      el: 'Keraboss Super K σε modular διαμόρφωση με οροφή και ανοιχτές πόρτες.',
+      en: 'Keraboss Super K in modular open-side configuration.',
+    },
+    caption: {
+      el: 'Ένα Keraboss · Πολλαπλές modular μεταμορφώσεις',
+      en: 'One Keraboss · Multiple modular transformations',
+    },
+  },
+  history: {
+    src: nafplioFoundersSrc,
+    alt: {
+      el: 'Ο Παύλος και η Στέλλα Κεραμπός μέσα στο χειροποίητο Keraboss Super K.',
+      en: 'Pavlos and Stella Keraboss inside the hand-built Keraboss Super K.',
+    },
+    caption: {
+      el: 'Παύλος & Στέλλα Κεραμπός · Ιδρυτές Keraboss Cars Manufacturing',
+      en: 'Pavlos & Stella Keraboss · Founders of Keraboss Cars Manufacturing',
+    },
+  },
+  rentals: {
+    src: nafplioBourtziSrc,
+    alt: {
+      el: 'Κίτρινο Keraboss Super K μπροστά στη θάλασσα και το Μπούρτζι στο Ναύπλιο.',
+      en: 'Highway Yellow Keraboss Super K beside the sea and Bourtzi fortress in Nafplio.',
+    },
+    caption: {
+      el: 'Rent a Keraboss · Αθήνα, Ριβιέρα & Ελληνικά Νησιά',
+      en: 'Rent a Keraboss · Athens, Riviera & Greek Islands',
+    },
+  },
+  media: {
+    src: closingSeaSrc,
+    alt: {
+      el: 'Κίτρινο Keraboss Super K στην παραλία του Ναυπλίου.',
+      en: 'Highway Yellow Keraboss Super K at the Nafplio waterfront.',
+    },
+    caption: {
+      el: 'Φωτογραφικό αρχείο Keraboss Super K',
+      en: 'Keraboss Super K official photo archive',
+    },
+  },
+  press: {
+    src: gallery365FrontSrc,
+    alt: {
+      el: 'Keraboss Super K 365 σε Highway Yellow, εμπρός λήψη τριών τετάρτων.',
+      en: 'Highway Yellow Keraboss Super K 365 front three-quarter view.',
+    },
+    caption: {
+      el: 'Δημοσιεύματα & ελληνικός ειδικός τύπος',
+      en: 'Editorial features & automotive press',
+    },
+  },
+  faq: {
+    src: detailHoodSeaSrc,
+    alt: {
+      el: 'Κοντινή λήψη καπό και εμβλήματος του Keraboss Super K δίπλα στη θάλασσα.',
+      en: 'Close-up of the Keraboss Super K bonnet and badge by the sea.',
+    },
+    caption: {
+      el: 'Χειροποίητη κατασκευή στην Αθήνα · M1 / Μ.Ο.Ι.Κ.',
+      en: 'Hand-built in Athens · Certified M1 passenger vehicle',
+    },
+  },
+  contact: {
+    src: superKBlack365Src,
+    alt: {
+      el: 'Timeless Black Keraboss Super K 365 έτοιμο για παρουσίαση.',
+      en: 'Timeless Black Keraboss Super K 365 ready for viewing.',
+    },
+    caption: {
+      el: 'Βριλησσού 19, Αθήνα · Εργοστάσιο & Παρουσίαση',
+      en: '19 Vrilissou St., Athens · Factory & Viewing',
+    },
+  },
+};
+
+const heroMedia = heroMediaByKey[key];
+
+const [editionSummer, editionMedium, editionLong, nafplioBourtzi, foundersPortrait, signatureImg] =
+  await Promise.all([
+    key === 'model'
+      ? getImage({ src: editionSummerSrc, width: 760, format: 'webp', quality: 84 })
+      : Promise.resolve(null),
+    key === 'model'
+      ? getImage({ src: editionMediumSrc, width: 760, format: 'webp', quality: 84 })
+      : Promise.resolve(null),
+    key === 'model'
+      ? getImage({ src: editionLongSrc, width: 760, format: 'webp', quality: 84 })
+      : Promise.resolve(null),
+    key === 'rentals'
+      ? getImage({ src: nafplioBourtziSrc, width: 900, format: 'webp', quality: 84 })
+      : Promise.resolve(null),
+    key === 'history'
+      ? getImage({ src: foundersSuperKSrc, width: 960, format: 'webp', quality: 86 })
+      : Promise.resolve(null),
+    key === 'history'
+      ? getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 90 })
+      : Promise.resolve(null),
+  ]);
+
+const editionPhotoMap = {
+  'summer-edition': editionSummer,
+  '365-medium-cabin': editionMedium,
+  '365-long-cabin': editionLong,
+};
+
+const highlightSpecIds = ['seats', 'engine-power', 'transmission', 'length'];
+const highlightSpecs = highlightSpecIds
+  .map((id) => data.specifications.find((s) => s.id === id))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
 const names: Record<string, string> = en
   ? {
       model: 'Explore Super K',
@@ -36,233 +196,641 @@ const names: Record<string, string> = en
       rentals: 'Επαγγελματίες ενοικιάσεων',
     };
 const inquiryEnabled = import.meta.env.PUBLIC_INQUIRY_ENABLED === 'true';
+const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'contact'].includes(key);
 ---
 
-<PublicLayout page={page} structuredData={structuredData}>
-  <main id="main-content" tabindex="-1">
-    <section class:list={['public-hero', 'container-wide', key === 'home' && 'public-hero--home']}>
-      <div class="stack">
-        <p class="type-label type-label-wide">KERABOSS CARS MANUFACTURING</p>
-        <h1
-          class:list={[key === 'home' ? 'public-wordmark' : 'type-h1']}
-          lang={key === 'home' ? 'en' : locale}
-        >
-          {heading}
-        </h1>
-        <p class="type-lead reading">{intro}</p>
-        <div class="cluster">
-          <a
-            class="button"
-            href={pageRoute(key === 'home' ? 'model' : 'contact', locale).path}
-            data-cta={key === 'home' ? 'home-to-model' : `${key}-to-contact`}
-          >
-            {key === 'home'
-              ? names['model']
-              : en
-                ? 'Request information or a viewing'
-                : 'Ζήτησε πληροφορίες ή παρουσίαση'}
-          </a>
-          {key === 'home' && (
-            <a
-              class="button button--outline"
-              href={pageRoute('configurator', locale).path}
-              data-cta="home-to-configurator"
-            >
-              {names['configurator']}
-            </a>
-          )}
+{key === 'home' ? (
+  <HomeShowcase page={page} />
+) : (
+  <PublicLayout page={page} structuredData={structuredData}>
+    <main id="main-content" tabindex="-1">
+      <!-- Unified Cohesive Subpage Hero (unique compressed photo per page) -->
+      <section class="subpage-hero container-wide">
+        <div class="stack">
+          <p class="type-micro type-label-wide subpage-eyebrow">
+            <span class="subpage-dot" aria-hidden="true"></span>
+            <span>KERABOSS CARS MANUFACTURING</span>
+          </p>
+          <h1 class="type-h1" lang={locale}>
+            {heading}
+          </h1>
+          <p class="type-lead reading text-secondary">{intro}</p>
+          <div class="cluster">
+            {key === 'rentals' ? (
+              <a
+                class="button subpage-pill-btn booking-btn-inline"
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="rentals-hero-booking"
+                data-magnetic
+              >
+                <span>{en ? 'Book your ride online' : 'Κάνε κράτηση online'}</span>
+                <svg
+                  class="btn-ext-arrow"
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+                </svg>
+              </a>
+            ) : key === 'configurator' ? (
+              <a
+                class="button subpage-pill-btn"
+                href="#super-k-configurator"
+                data-cta="configurator-start"
+                data-magnetic
+              >
+                {en ? 'Start building' : 'Ξεκίνα τη διαμόρφωση'}
+              </a>
+            ) : key === 'contact' ? (
+              <a
+                class="button subpage-pill-btn"
+                href={`tel:${data.company.telephone}`}
+                data-cta="contact-hero-phone"
+                data-magnetic
+              >
+                {data.company.telephone}
+              </a>
+            ) : (
+              <a
+                class="button subpage-pill-btn"
+                href={pageRoute('configurator', locale).path}
+                data-cta={`${key}-to-configurator`}
+                data-magnetic
+              >
+                {en ? 'Build your Super K' : 'Διαμόρφωση Super K'}
+              </a>
+            )}
+          </div>
         </div>
-      </div>
-      <figure class="stack stack--tight">
-        <CarMedia
-          eager
-          ratio={key === 'home' ? 'cinematic' : 'landscape'}
-          sizes={
-            key === 'home' ? '(min-width: 80rem) 90vw, 100vw' : '(min-width: 64rem) 45vw, 100vw'
-          }
-          alt={
-            en
-              ? 'Yellow Super K at the coast in Varkiza, Greece.'
-              : 'Κίτρινο Super K δίπλα στη θάλασσα στη Βάρκιζα.'
-          }
-        />
-        <figcaption class="type-caption text-secondary">
-          {en ? 'Super K · Varkiza, Greece' : 'Super K · Βάρκιζα, Ελλάδα'}
-        </figcaption>
-      </figure>
-    </section>
-    <div class="container-content section stack stack--loose">
-      {sections.map((section, index) => (
-        <section
-          class="public-section stack"
-          id={key === 'history' && index === 1 ? 'construction' : `section-${index + 1}`}
-        >
-          <h2 class="type-h3">{section.heading}</h2>
-          {section.claimIds.map((id) => (
-            <p class="type-body reading">
-              {data.claims.find((claim) => claim.id === id)!.data.text[locale]}
-            </p>
-          ))}
-          {section.paragraphs.map((paragraph) => (
-            <p class="type-body reading">{paragraph}</p>
-          ))}
-          {section.links.length > 0 && (
-            <ul class="public-link-list">
-              {section.links.map((key) => (
-                <li>
-                  <a href={pageRoute(key, locale).path}>{names[key]}</a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
+        <figure class="subpage-hero-figure stack stack--tight">
+          <div class="subpage-hero-frame">
+            <CarMedia
+              eager
+              src={heroMedia?.src}
+              ratio="landscape"
+              sizes="(min-width: 56rem) 48vw, 100vw"
+              alt={
+                heroMedia
+                  ? heroMedia.alt[locale]
+                  : en
+                    ? 'Yellow Super K at the coast in Varkiza, Greece.'
+                    : 'Κίτρινο Super K δίπλα στη θάλασσα στη Βάρκιζα.'
+              }
+            />
+          </div>
+          <figcaption class="type-micro text-secondary">
+            {heroMedia
+              ? heroMedia.caption[locale]
+              : en
+                ? 'Super K · Varkiza, Greece'
+                : 'Super K · Βάρκιζα, Ελλάδα'}
+          </figcaption>
+        </figure>
+      </section>
 
-      {key === 'model' && (
-        <section class="stack">
-          <h2 class="type-h3">{en ? 'Super K at a glance' : 'Το Super K με μια ματιά'}</h2>
-          <dl class="spec-grid">
-            {data.specifications
-              .filter(({ id }) =>
-                ['seats', 'engine-displacement', 'engine-power', 'transmission'].includes(id),
-              )
-              .map(({ data: spec }) => (
+      <!-- History Page: Dedicated Founders Story Band + Full-Bleed Cockpit Chronograph -->
+      {key === 'history' && (
+        <>
+          <section id="construction" class="founders-band" aria-labelledby="founders-heading">
+            <div class="container-wide founders-grid">
+              <div class="stack" data-reveal>
+                <p class="type-micro type-label-wide subpage-eyebrow">
+                  <span class="subpage-dot" aria-hidden="true"></span>
+                  <span>{en ? 'THE FOUNDERS' : 'ΟΙ ΙΔΡΥΤΕΣ'}</span>
+                </p>
+                <h2 id="founders-heading" class="type-h2">
+                  {en ? 'Pavlos & Stella Keraboss.' : 'Παύλος & Στέλλα Κεραμπός.'}
+                </h2>
+                <p class="type-body reading text-secondary">
+                  {en
+                    ? 'Pavlos Keraboss, founder of Keraboss Design, has been improving, modifying and building cars in Athens since 1975 — holding the largest portfolio of commercially and aesthetically successful Greek cabrio and hard-top builds. In 2008, together with his wife Stella Keraboss, they founded Keraboss Cars Manufacturing and devoted 14 years of relentless determination to bring the first officially road-approved Greek M1 passenger car, the hand-built KERABOSS SUPER K, onto public roads in 2022.'
+                    : 'Ο Παύλος Κεραμπός, ιδρυτής της Keraboss Design, δραστηριοποιείται από το 1975 στον σχεδιασμό, την εξέλιξη και την κατασκευή αυτοκινήτων στην Αθήνα — με το μεγαλύτερο portfolio εμπορικά και αισθητικά επιτυχημένων cabrio και hard-top κατασκευών στην Ελλάδα. Το 2008, μαζί με τη σύζυγό του Στέλλα Κεραμπός, ίδρυσαν την Keraboss Cars Manufacturing και, έπειτα από 14 χρόνια τιτάνιου αγώνα, κατέκτησαν το 2022 την επίσημη πιστοποίηση M1/Μ.Ο.Ι.Κ. για το πρώτο ελληνικό επιβατικό αυτοκίνητο, το χειροποίητο KERABOSS SUPER K.'}
+                </p>
+                {signatureImg && (
+                  <img
+                    class="founders-signature"
+                    src={signatureImg.src}
+                    width={signatureImg.attributes.width}
+                    height={signatureImg.attributes.height}
+                    alt={
+                      en
+                        ? 'Handwritten signature of Pavlos Keraboss'
+                        : 'Χειρόγραφη υπογραφή Παύλου Κεραμπός'
+                    }
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </div>
+              {foundersPortrait && (
+                <figure class="subpage-hero-figure stack stack--tight">
+                  <div class="founders-photo-frame" data-curtain-reveal>
+                    <img
+                      src={foundersPortrait.src}
+                      width={foundersPortrait.attributes.width}
+                      height={foundersPortrait.attributes.height}
+                      alt={
+                        en
+                          ? 'Stella and Pavlos Keraboss beside the Highway Yellow Keraboss Super K.'
+                          : 'Η Στέλλα και ο Παύλος Κεραμπός δίπλα στο κίτρινο Keraboss Super K.'
+                      }
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption class="type-micro text-secondary">
+                    {en
+                      ? 'Stella & Pavlos Keraboss — Keraboss Cars Manufacturing, Athens.'
+                      : 'Στέλλα & Παύλος Κεραμπός — Keraboss Cars Manufacturing, Αθήνα.'}
+                  </figcaption>
+                </figure>
+              )}
+            </div>
+          </section>
+          <HeritageChronograph locale={locale} variant="page" />
+        </>
+      )}
+
+      <div
+        class:list={[
+          useWideBody ? 'container-wide' : 'container-content',
+          'section',
+          'stack',
+          'stack--loose',
+        ]}
+      >
+        <!-- Configurator Page: Verified Split-Screen Studio Configurator -->
+        {key === 'configurator' && (
+          <section id="super-k-configurator" class="stack">
+            <Configurator locale={locale} />
+          </section>
+        )}
+
+        <!-- Media Page: 12-Photo Editorial Compressed Gallery + Lightbox -->
+        {key === 'media' && <MediaGallery locale={locale} />}
+
+        <!-- Rentals Page: Unified Booking Showcase + B2C/B2B Split -->
+        {key === 'rentals' && nafplioBourtzi && (
+          <>
+            <section
+              class="booking-redirect-card"
+              aria-labelledby="rentals-book-heading"
+              data-reveal
+            >
+              <div class="stack">
+                <p class="type-label type-label-wide booking-redirect-eyebrow">
+                  {en ? 'ONLINE BOOKING · ATHENS & RIVIERA' : 'ONLINE ΚΡΑΤΗΣΕΙΣ · ΑΘΗΝΑ & ΡΙΒΙΕΡΑ'}
+                </p>
+                <h2 id="rentals-book-heading" class="type-h3">
+                  {en
+                    ? 'Rent a KERABOSS for a day or weekend.'
+                    : 'Νοίκιασε ένα KERABOSS για μονοήμερη ή διήμερη απόδραση.'}
+                </h2>
+                <p class="type-body booking-redirect-copy">
+                  {en
+                    ? 'Book directly through our official online reservations portal for daily or multi-day escapes from Athens along the Riviera.'
+                    : 'Κάνε άμεσα κράτηση μέσω της επίσημης πλατφόρμας για ημερήσιες ή μεγαλύτερης διάρκειας αποδράσεις στην Αθήνα και τη Ριβιέρα.'}
+                </p>
+                <ul
+                  class="booking-stops type-micro"
+                  aria-label={en ? 'Athens Riviera route' : 'Διαδρομή Αθηναϊκής Ριβιέρας'}
+                >
+                  {RIVIERA_STOPS.map((stop) => (
+                    <li>{stop[locale]}</li>
+                  ))}
+                </ul>
                 <div>
-                  <dt class="type-label text-secondary">{spec.label[locale]}</dt>
-                  <dd class="type-h5">
+                  <a
+                    class="button subpage-pill-btn booking-btn-inline"
+                    href={BOOKING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="rentals-card-booking"
+                  >
+                    <span>{en ? 'Go to booking portal' : 'Μετάβαση στις κρατήσεις'}</span>
+                    <svg
+                      class="btn-ext-arrow"
+                      viewBox="0 0 16 16"
+                      width="14"
+                      height="14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="booking-redirect-media" data-curtain-reveal>
+                <img
+                  src={nafplioBourtzi.src}
+                  width={nafplioBourtzi.attributes.width}
+                  height={nafplioBourtzi.attributes.height}
+                  alt={
+                    en
+                      ? 'Highway Yellow Keraboss Super K at the Nafplio waterfront.'
+                      : 'Κίτρινο Keraboss Super K στην παραλία του Ναυπλίου.'
+                  }
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </section>
+
+            <section
+              class="rentals-split-grid"
+              aria-label={en ? 'Rental programs' : 'Προγράμματα ενοικίασης'}
+            >
+              <article class="rentals-split-card" data-reveal>
+                <p class="type-micro type-label-wide subpage-eyebrow">
+                  <span class="subpage-dot" aria-hidden="true"></span>
+                  <span>{en ? 'PRIVATE DRIVERS' : 'ΙΔΙΩΤΕΣ & ΕΠΙΣΚΕΠΤΕΣ'}</span>
+                </p>
+                <h2 class="type-h4">
+                  {en ? 'Daily & weekend escapes.' : 'Ημερήσιες & διήμερες αποδράσεις.'}
+                </h2>
+                <p class="type-body text-secondary">
+                  {en
+                    ? 'Drive the 4-seat hand-built Super K from central Athens to the Riviera and Cape Sounion — open-air in summer, enclosed 365 days a year.'
+                    : 'Οδήγησε το 4θέσιο χειροποίητο Super K από το κέντρο της Αθήνας έως τη Ριβιέρα και το Σούνιο — ανοιχτό το καλοκαίρι, 365 μέρες τον χρόνο.'}
+                </p>
+              </article>
+              <article class="rentals-split-card" data-reveal>
+                <p class="type-micro type-label-wide subpage-eyebrow">
+                  <span class="subpage-dot" aria-hidden="true"></span>
+                  <span>{en ? 'RENT-A-CAR & ISLAND FLEETS' : 'ΕΠΑΓΓΕΛΜΑΤΙΕΣ & ΝΗΣΙΑ'}</span>
+                </p>
+                <h2 class="type-h4">
+                  {en ? 'Stand-out fleet vehicles.' : 'Όχημα-μαγνήτης για στόλους Rent a Car.'}
+                </h2>
+                <p class="type-body text-secondary">
+                  {en
+                    ? 'Built with a galvanized chassis, corrosion-resistant fiberglass body, and modular 365 accessories engineered specifically for high-demand island destinations.'
+                    : 'Γαλβανισμένο πλαίσιο, πολυεστερικό αμάξωμα ανθεκτικό στη θάλασσα και modular εξοπλισμός 365 — σχεδιασμένο για νησιωτικούς προορισμούς υψηλής ζήτησης.'}
+                </p>
+              </article>
+            </section>
+          </>
+        )}
+
+        <!-- Model & Specs Key Highlight Bar -->
+        {(key === 'model' || key === 'specs') && (
+          <section
+            class="specs-highlight-bar"
+            aria-label={en ? 'Key Super K figures' : 'Βασικά μεγέθη Super K'}
+            data-reveal
+          >
+            {highlightSpecs.map(({ data: spec }) => (
+              <div class="specs-highlight-item">
+                <span class="type-micro specs-highlight-label">{spec.label[locale]}</span>
+                <strong class="type-h4 specs-highlight-val">
+                  {localizedValue(spec.value, locale)} {spec.unit}
+                </strong>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <!-- Model Page: 3 Editions & Official Pricing -->
+        {key === 'model' && (
+          <section class="stack" aria-labelledby="model-editions-heading">
+            <div class="subpage-section-head">
+              <p class="type-micro type-label-wide subpage-eyebrow">
+                <span class="subpage-dot" aria-hidden="true"></span>
+                <span>{en ? 'MODULAR EDITIONS' : 'MODULAR ΕΚΔΟΣΕΙΣ'}</span>
+              </p>
+              <h2 id="model-editions-heading" class="type-h3">
+                {en ? 'Editions & published pricing' : 'Εκδόσεις & δημοσιευμένες τιμές'}
+              </h2>
+            </div>
+            <div class="edition-pricing-grid">
+              {EDITION_PRICING.map((edition) => {
+                const photo = editionPhotoMap[edition.id];
+                return (
+                  <article class="edition-pricing-card" data-reveal>
+                    {photo && (
+                      <div class="edition-pricing-media" data-curtain-reveal>
+                        <img
+                          src={photo.src}
+                          width={photo.attributes.width}
+                          height={photo.attributes.height}
+                          alt={edition.name}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
+                    <div class="edition-pricing-body stack stack--tight">
+                      <span class="edition-price-tag type-caption">{edition.price[locale]}</span>
+                      <h3 class="type-h5">{edition.name}</h3>
+                      <p class="type-caption text-secondary">{edition.summary[locale]}</p>
+                      <ul class="edition-includes type-caption text-secondary">
+                        {edition.includes[locale].map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                      <a
+                        href={`${pageRoute('configurator', locale).path}?edition=${edition.id}`}
+                        data-cta={`model-edition-${edition.id}`}
+                      >
+                        {en ? 'Configure this edition →' : 'Διαμόρφωση έκδοσης →'}
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <p class="type-caption text-secondary">
+              {en
+                ? 'Published prices exclude VAT. Confirm final equipment and quotation directly with Keraboss.'
+                : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Επιβεβαίωσε τον τελικό εξοπλισμό και προσφορά με την Keraboss.'}
+            </p>
+          </section>
+        )}
+
+        <!-- Specs Page: Full Architectural Specification Grid -->
+        {key === 'specs' && (
+          <section
+            class="stack"
+            aria-label={en ? 'Super K specification values' : 'Τιμές χαρακτηριστικών Super K'}
+          >
+            <div class="subpage-section-head">
+              <p class="type-micro type-label-wide subpage-eyebrow">
+                <span class="subpage-dot" aria-hidden="true"></span>
+                <span>{en ? 'COMPLETE TECHNICAL SHEET' : 'ΠΛΗΡΕΣ ΤΕΧΝΙΚΟ ΔΕΛΤΙΟ'}</span>
+              </p>
+              <h2 class="type-h3">
+                {en ? 'Published technical specifications' : 'Δημοσιευμένα τεχνικά χαρακτηριστικά'}
+              </h2>
+            </div>
+            <dl class="specs-table-grid">
+              {data.specifications.map(({ data: spec }) => (
+                <div class="specs-table-cell" data-reveal>
+                  <dt class="type-micro text-secondary">{spec.label[locale]}</dt>
+                  <dd class="type-body">
                     {localizedValue(spec.value, locale)} {spec.unit}
                   </dd>
                 </div>
               ))}
-          </dl>
-          <p class="type-caption text-secondary">
-            {en
-              ? 'Published company specifications; confirm the final vehicle configuration with Keraboss.'
-              : 'Δημοσιευμένα εταιρικά στοιχεία· επιβεβαίωσε την τελική διαμόρφωση με την Keraboss.'}
-          </p>
-        </section>
-      )}
-
-      {key === 'specs' && (
-        <section
-          class="stack"
-          aria-label={en ? 'Super K specification values' : 'Τιμές χαρακτηριστικών Super K'}
-        >
-          <dl class="spec-grid">
-            {data.specifications.map(({ data: spec }) => (
-              <div>
-                <dt class="type-label text-secondary">{spec.label[locale]}</dt>
-                <dd class="type-body">
-                  {localizedValue(spec.value, locale)} {spec.unit}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p class="type-caption reading text-secondary">
-            {en
-              ? 'Values are from the company’s published model tables. Confirm final specifications and equipment for your order directly with Keraboss.'
-              : 'Οι τιμές προέρχονται από τους δημοσιευμένους πίνακες του μοντέλου. Επιβεβαίωσε τα τελικά χαρακτηριστικά και τον εξοπλισμό της παραγγελίας απευθείας με την Keraboss.'}
-          </p>
-          <a href={en ? 'https://keraboss.com/en/super-k-2/' : 'https://keraboss.com/super-k/'}>
-            {en ? 'Company model reference' : 'Εταιρική αναφορά μοντέλου'}
-          </a>
-        </section>
-      )}
-
-      {key === 'configurator' && <Configurator locale={locale} />}
-
-      {key === 'press' && (
-        <section class="stack">
-          <h2 class="type-h3">{en ? 'Original coverage' : 'Αρχικό δημοσίευμα'}</h2>
-          {data.press.map(({ data: item }) => (
-            <article class="card card-body stack">
-              <p class="type-label">
-                {item.publisher} · <time datetime={item.publishedDate}>{item.publishedDate}</time>
-              </p>
-              <h3 class="type-h5">
-                <a href={item.url} lang="el">
-                  {item.title}
-                </a>
-              </h3>
-              <p class="type-caption text-secondary">{item.author}</p>
-            </article>
-          ))}
-        </section>
-      )}
-
-      {key === 'media' && (
-        <section class="stack">
-          <h2 class="type-h3">
-            {en ? 'Follow the official profiles' : 'Ακολούθησε τα επίσημα προφίλ'}
-          </h2>
-          <ul class="public-link-list">
-            {data.company.social.map((profile) => (
-              <li>
-                <a href={profile.url} rel="me">
-                  {profile.name} · {profile.handle}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {key === 'contact' && (
-        <section class="stack">
-          <h2 class="type-h3">
-            {en
-              ? 'Keraboss Cars Manufacturing in Athens'
-              : 'Keraboss Cars Manufacturing στην Αθήνα'}
-          </h2>
-          <address class="stack">
-            <p>
-              {data.company.streetAddress[locale]}, {data.company.postalCode}{' '}
-              {data.company.addressLocality[locale]}
-            </p>
-            <p>
-              <a href={`tel:${data.company.telephone}`} data-cta="contact-phone">
-                {data.company.telephone}
-              </a>
-            </p>
-            <p>
-              <a href={`mailto:${data.company.email}`} data-cta="contact-email">
-                {data.company.email}
-              </a>
-            </p>
-          </address>
-          {inquiryEnabled ? (
-            <InquiryForm locale={locale} />
-          ) : (
-            <p class="type-body reading">
+            </dl>
+            <p class="type-caption reading text-secondary">
               {en
-                ? 'For a quotation or viewing, contact the company directly by phone or email.'
-                : 'Για προσφορά ή παρουσίαση, επικοινώνησε απευθείας με την εταιρεία μέσω τηλεφώνου ή email.'}
+                ? 'Values are from the company’s published model tables. Confirm final specifications and equipment for your order directly with Keraboss.'
+                : 'Οι τιμές προέρχονται από τους δημοσιευμένους πίνακες του μοντέλου. Επιβεβαίωσε τα τελικά χαρακτηριστικά και τον εξοπλισμό της παραγγελίας απευθείας με την Keraboss.'}
             </p>
-          )}
-        </section>
-      )}
+            <div>
+              <a href={en ? 'https://keraboss.com/en/super-k-2/' : 'https://keraboss.com/super-k/'}>
+                {en ? 'Company model reference' : 'Εταιρική αναφορά μοντέλου'}
+              </a>
+            </div>
+          </section>
+        )}
 
-      {key !== 'contact' && (
-        <section class="surface-soft public-cta stack">
-          <h2 class="type-h3">
-            {en ? 'Talk about your Super K' : 'Ας μιλήσουμε για το δικό σου Super K'}
-          </h2>
-          <p class="type-body reading">
-            {en
-              ? 'Confirm your preferred configuration and arrange the next step directly with Keraboss.'
-              : 'Επιβεβαίωσε τη διαμόρφωση που σε ενδιαφέρει και συζήτησε το επόμενο βήμα απευθείας με την Keraboss.'}
-          </p>
-          <div>
+        <!-- FAQ Page: Interactive Native Editorial Accordion -->
+        {key === 'faq' ? (
+          <section
+            class="stack"
+            aria-label={en ? 'Frequently asked questions' : 'Συχνές ερωτήσεις'}
+          >
+            <div class="faq-accordion">
+              {sections.map((section, index) => (
+                <details class="faq-item" id={`section-${index + 1}`} open={index === 0}>
+                  <summary class="faq-summary type-h5">
+                    <span>{section.heading}</span>
+                    <span class="faq-plus" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <div class="faq-body stack stack--tight">
+                    {section.claimIds.map((id) => (
+                      <p class="type-body text-secondary">
+                        {data.claims.find((claim) => claim.id === id)!.data.text[locale]}
+                      </p>
+                    ))}
+                    {section.paragraphs.map((paragraph) => (
+                      <p class="type-body text-secondary">{paragraph}</p>
+                    ))}
+                    {section.links.length > 0 && (
+                      <ul class="public-link-list">
+                        {section.links.map((linkKey) => (
+                          <li>
+                            <a href={pageRoute(linkKey, locale).path}>{names[linkKey]}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : key !== 'history' ? (
+          sections.map((section, index) => (
+            <section class="public-section stack" id={`section-${index + 1}`} data-reveal>
+              <h2 class="type-h3">{section.heading}</h2>
+              {section.claimIds.map((id) => (
+                <p class="type-body reading text-secondary">
+                  {data.claims.find((claim) => claim.id === id)!.data.text[locale]}
+                </p>
+              ))}
+              {section.paragraphs.map((paragraph) => (
+                <p class="type-body reading text-secondary">{paragraph}</p>
+              ))}
+              {section.links.length > 0 && (
+                <ul class="public-link-list">
+                  {section.links.map((linkKey) => (
+                    <li>
+                      <a href={pageRoute(linkKey, locale).path}>{names[linkKey]}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        ) : null}
+
+        <!-- Press Page: Editorial Press Cards -->
+        {key === 'press' && (
+          <section class="stack">
+            <div class="subpage-section-head">
+              <p class="type-micro type-label-wide subpage-eyebrow">
+                <span class="subpage-dot" aria-hidden="true"></span>
+                <span>{en ? 'FEATURED COVERAGE' : 'ΔΗΜΟΣΙΕΥΣΕΙΣ ΤΥΠΟΥ'}</span>
+              </p>
+              <h2 class="type-h3">{en ? 'Original coverage' : 'Αρχικό δημοσίευμα'}</h2>
+            </div>
+            <div class="press-editorial-list">
+              {data.press.map(({ data: item }) => (
+                <article class="press-editorial-card" data-reveal>
+                  <p class="type-micro text-secondary">
+                    {item.publisher} ·{' '}
+                    <time datetime={item.publishedDate}>{item.publishedDate}</time>
+                  </p>
+                  <h3 class="type-h5">
+                    <a class="press-editorial-link" href={item.url} lang="el">
+                      <span>{item.title}</span>
+                      <svg
+                        class="btn-ext-arrow"
+                        viewBox="0 0 16 16"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+                      </svg>
+                    </a>
+                  </h3>
+                  <p class="type-caption text-secondary">{item.author}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Media Page: Official Social Profiles -->
+        {key === 'media' && (
+          <section class="stack">
+            <h2 class="type-h4">
+              {en
+                ? 'Follow the official Keraboss channels'
+                : 'Ακολούθησε τα επίσημα κανάλια Keraboss'}
+            </h2>
+            <ul class="public-link-list">
+              {data.company.social.map((profile) => (
+                <li>
+                  <a href={profile.url} target="_blank" rel="me noopener noreferrer">
+                    {profile.name} · {profile.handle}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <!-- Contact Page: Luxury Factory Showroom & Configurator Quote Summary -->
+        {key === 'contact' && (
+          <section class="contact-showroom-grid" aria-labelledby="contact-showroom-heading">
+            <div class="contact-showroom-card" data-reveal>
+              <p class="type-micro type-label-wide booking-redirect-eyebrow">
+                {en ? 'FACTORY & SHOWROOM · ATHENS' : 'ΕΡΓΟΣΤΑΣΙΟ & ΠΑΡΟΥΣΙΑΣΗ · ΑΘΗΝΑ'}
+              </p>
+              <h2 id="contact-showroom-heading" class="type-h3">
+                {en
+                  ? 'Keraboss Cars Manufacturing in Athens'
+                  : 'Keraboss Cars Manufacturing στην Αθήνα'}
+              </h2>
+              <address class="contact-channel-list">
+                <div class="contact-channel-row">
+                  <span class="type-micro contact-channel-label">
+                    {en ? 'ADDRESS' : 'ΔΙΕΥΘΥΝΣΗ'}
+                  </span>
+                  <span class="type-body">
+                    {data.company.streetAddress[locale]}, {data.company.postalCode}{' '}
+                    {data.company.addressLocality[locale]}
+                  </span>
+                </div>
+                <div class="contact-channel-row">
+                  <span class="type-micro contact-channel-label">
+                    {en ? 'TELEPHONE' : 'ΤΗΛΕΦΩΝΟ'}
+                  </span>
+                  <a
+                    class="type-h5"
+                    href={`tel:${data.company.telephone}`}
+                    data-cta="contact-phone"
+                  >
+                    {data.company.telephone}
+                  </a>
+                </div>
+                <div class="contact-channel-row">
+                  <span class="type-micro contact-channel-label">EMAIL</span>
+                  <a class="type-h5" href={`mailto:${data.company.email}`} data-cta="contact-email">
+                    {data.company.email}
+                  </a>
+                </div>
+              </address>
+            </div>
+
+            <div class="stack" data-reveal>
+              {inquiryEnabled ? (
+                <InquiryForm locale={locale} />
+              ) : (
+                <div class="rentals-split-card">
+                  <h3 class="type-h4">
+                    {en
+                      ? 'Arrange a personal viewing or quotation'
+                      : 'Κλείσε προσωπική παρουσίαση ή προσφορά'}
+                  </h3>
+                  <p class="type-body text-secondary">
+                    {en
+                      ? 'Every Super K is hand-built to order in Athens. Call or email our team directly to confirm specifications, options, and delivery schedule.'
+                      : 'Κάθε Super K κατασκευάζεται χειροποίητα κατόπιν παραγγελίας στην Αθήνα. Κάλεσε ή στείλε email απευθείας στην ομάδα μας για προσφορά, επιλογές και χρόνο παράδοσης.'}
+                  </p>
+                  <div class="cluster">
+                    <a
+                      class="button subpage-pill-btn"
+                      href={`tel:${data.company.telephone}`}
+                      data-cta="contact-card-call"
+                    >
+                      {en ? 'Call Keraboss' : 'Κάλεσε την Keraboss'}
+                    </a>
+                    <a
+                      class="button button--outline subpage-pill-btn"
+                      href={`mailto:${data.company.email}`}
+                      data-cta="contact-card-email"
+                    >
+                      {en ? 'Send email' : 'Αποστολή email'}
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        <!-- Unified Minimal Subpage Closing CTA (Single Focused Action) -->
+        {key !== 'contact' && key !== 'configurator' && (
+          <section class="subpage-closing-cta" data-reveal>
+            <div class="stack stack--tight">
+              <h2 class="type-h3">
+                {en
+                  ? 'Configure your Keraboss Super K.'
+                  : 'Διαμόρφωσε το δικό σου Keraboss Super K.'}
+              </h2>
+              <p class="type-body reading text-secondary">
+                {en
+                  ? 'Select your edition, colour and upholstery, then confirm every detail directly with Keraboss.'
+                  : 'Επίλεξε έκδοση, χρώμα και επένδυση και συζήτησε κάθε λεπτομέρεια απευθείας με την Keraboss.'}
+              </p>
+            </div>
             <a
-              class="button"
-              href={pageRoute('contact', locale).path}
-              data-cta={`${key}-final-contact`}
+              class="button subpage-pill-btn"
+              href={pageRoute('configurator', locale).path}
+              data-cta={`${key}-final-configurator`}
+              data-magnetic
             >
-              {names['contact']}
+              {en ? 'Build your Super K' : 'Διαμόρφωση Super K'}
             </a>
-          </div>
-        </section>
-      )}
-    </div>
-  </main>
-</PublicLayout>
+          </section>
+        )}
+      </div>
+    </main>
+  </PublicLayout>
+)}

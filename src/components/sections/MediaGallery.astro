@@ -1,0 +1,230 @@
+---
+import { getImage } from 'astro:assets';
+import type { Locale } from '@/lib/content';
+import closingSeaSrc from '@/assets/brand/closing-summer-yellow.avif';
+import coastalBlackSrc from '@/assets/brand/coastal-black.avif';
+import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
+import detailHoodSeaSrc from '@/assets/brand/detail-hood-sea.avif';
+import gallerySummerFrontSrc from '@/assets/brand/gallery-summer-front.avif';
+import gallerySummerProfileSrc from '@/assets/brand/gallery-summer-profile.avif';
+import gallerySemiOpenSrc from '@/assets/brand/gallery-semi-open.avif';
+import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
+import gallery365ProfileSrc from '@/assets/brand/gallery-365-profile.avif';
+import gallery365SideSrc from '@/assets/brand/gallery-365-side.avif';
+import galleryRearDetailSrc from '@/assets/brand/gallery-rear-detail.avif';
+import superKBlack365Src from '@/assets/brand/super-k-black-365.avif';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const en = locale === 'en';
+
+const rawItems = [
+  {
+    src: closingSeaSrc,
+    wide: true,
+    label: en ? 'Nafplio Waterfront · Highway Yellow' : 'Ναύπλιο · Highway Yellow',
+    alt: en
+      ? 'Highway Yellow Keraboss Super K parked beside the Nafplio seafront and Bourtzi fortress.'
+      : 'Κίτρινο Keraboss Super K στην παραλία του Ναυπλίου με φόντο το Μπούρτζι.',
+  },
+  {
+    src: coastalBlackSrc,
+    wide: false,
+    label: en ? 'Coastal Drive · Timeless Black' : 'Παραθαλάσσια Διαδρομή · Timeless Black',
+    alt: en
+      ? 'Timeless Black Keraboss Super K overlooking the deep-blue Greek sea.'
+      : 'Μαύρο Keraboss Super K με θέα τη θάλασσα.',
+  },
+  {
+    src: detailHoodSeaSrc,
+    wide: false,
+    label: en ? 'Front Grille & Keraboss Crest' : 'Καπό & Έμβλημα Keraboss',
+    alt: en
+      ? 'Close-up of the Keraboss Super K bonnet and grille facing Bourtzi across the sea.'
+      : 'Κοντινή λήψη καπό και μάσκας του Keraboss Super K με φόντο το Μπούρτζι.',
+  },
+  {
+    src: gallerySummerFrontSrc,
+    wide: false,
+    label: en ? 'Summer Edition · Open-Air' : 'Summer Edition · Open-Air',
+    alt: en
+      ? 'Keraboss Super K Summer Edition front three-quarter view with Bikini Top.'
+      : 'Keraboss Super K Summer Edition σε ανοιχτή διαμόρφωση.',
+  },
+  {
+    src: gallerySummerProfileSrc,
+    wide: false,
+    label: en ? 'Open Profile · Roll-Cage Geometry' : 'Ανοιχτό Προφίλ · Roll-Cage',
+    alt: en
+      ? 'Side profile of the open-air Keraboss Super K Summer Edition at golden hour.'
+      : 'Πλαϊνό προφίλ του ανοιχτού Keraboss Super K Summer Edition.',
+  },
+  {
+    src: gallerySemiOpenSrc,
+    wide: true,
+    label: en ? '365 Modular · Roof On, Doors Off' : '365 Modular · Με Οροφή Χωρίς Πόρτες',
+    alt: en
+      ? 'Keraboss Super K 365 intermediate open-cabrio configuration without doors.'
+      : 'Ενδιάμεση διαμόρφωση Keraboss Super K 365 με οροφή και ανοιχτά πλαϊνά.',
+  },
+  {
+    src: gallery365FrontSrc,
+    wide: false,
+    label: en ? '365 Long Cabin · Full Doors' : '365 Long Cabin · Ολόκληρες Πόρτες',
+    alt: en
+      ? 'Highway Yellow Keraboss Super K 365 Long Cabin with full doors installed.'
+      : 'Keraboss Super K 365 Long Cabin σε Highway Yellow με ολόκληρες πόρτες.',
+  },
+  {
+    src: gallery365SideSrc,
+    wide: false,
+    label: en ? '365 Architectural Side Silhouette' : '365 Πλαϊνή Σιλουέτα',
+    alt: en
+      ? 'Clean side elevation of the enclosed Keraboss Super K 365 Long Cabin.'
+      : 'Καθαρό πλαϊνό προφίλ του κλειστού Keraboss Super K 365 Long Cabin.',
+  },
+  {
+    src: superKBlack365Src,
+    wide: false,
+    label: en ? 'Timeless Black · 365 Edition' : 'Timeless Black · Έκδοση 365',
+    alt: en
+      ? 'Timeless Black Keraboss Super K 365 three-quarter exterior view.'
+      : 'Timeless Black Keraboss Super K 365, εξωτερική λήψη τριών τετάρτων.',
+  },
+  {
+    src: gallery365ProfileSrc,
+    wide: false,
+    label: en ? 'Every-Season Cabin Finish' : 'Καμπίνα Κάθε Εποχής',
+    alt: en
+      ? 'Front-left three-quarter view of the enclosed Keraboss Super K 365.'
+      : 'Εμπρός-αριστερή λήψη του κλειστού Keraboss Super K 365.',
+  },
+  {
+    src: galleryRearDetailSrc,
+    wide: false,
+    label: en ? 'Rear Tail & Modular Frame' : 'Πίσω Όψη & Modular Πλαίσιο',
+    alt: en
+      ? 'Rear three-quarter detail of the Keraboss Super K 365.'
+      : 'Πίσω όψη του Keraboss Super K 365.',
+  },
+  {
+    src: nafplioBourtziSrc,
+    wide: true,
+    label: en ? 'Greek Coastline · Built in Athens' : 'Ελληνικές Ακτές · Κατασκευή στην Αθήνα',
+    alt: en
+      ? 'Highway Yellow Keraboss Super K facing the sea and fortress in Nafplio.'
+      : 'Κίτρινο Keraboss Super K μπροστά στη θάλασσα του Ναυπλίου.',
+  },
+];
+
+const items = await Promise.all(
+  rawItems.map(async (item) => {
+    const [thumb, full] = await Promise.all([
+      getImage({ src: item.src, width: item.wide ? 1200 : 840, format: 'webp', quality: 84 }),
+      getImage({ src: item.src, width: 1600, format: 'webp', quality: 88 }),
+    ]);
+    return { ...item, thumb, full };
+  }),
+);
+---
+
+<section class="media-gallery-section stack" aria-labelledby="media-gallery-heading">
+  <div class="subpage-section-head">
+    <p class="type-micro type-label-wide subpage-eyebrow">
+      <span class="subpage-dot" aria-hidden="true"></span>
+      <span>{en ? 'PHOTO ARCHIVE · SUPER K' : 'ΦΩΤΟΓΡΑΦΙΚΗ ΣΥΛΛΟΓΗ · SUPER K'}</span>
+    </p>
+    <h2 id="media-gallery-heading" class="type-h3">
+      {en ? 'Summer open-air to 365 every season.' : 'Από ανοιχτό καλοκαίρι σε 365 κάθε εποχή.'}
+    </h2>
+  </div>
+
+  <div class="media-gallery-grid" data-media-gallery>
+    {items.map((item, idx) => (
+      <figure class:list={['media-tile', item.wide && 'media-tile--wide']} data-reveal>
+        <button
+          type="button"
+          class="media-tile-btn"
+          data-lightbox-trigger={idx}
+          data-full-src={item.full.src}
+          data-full-alt={item.alt}
+          data-full-label={item.label}
+          aria-label={`${en ? 'Enlarge photo' : 'Μεγέθυνση φωτογραφίας'}: ${item.label}`}
+        >
+          <span class="media-tile-frame" data-curtain-reveal>
+            <img
+              src={item.thumb.src}
+              width={item.thumb.attributes.width}
+              height={item.thumb.attributes.height}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="media-tile-caption type-micro">{item.label}</span>
+        </button>
+      </figure>
+    ))}
+  </div>
+
+  <dialog
+    class="media-lightbox"
+    data-media-lightbox
+    aria-label={en ? 'Full-screen photo viewer' : 'Προβολή φωτογραφίας πλήρους οθόνης'}
+  >
+    <div class="media-lightbox-shell">
+      <div class="media-lightbox-bar">
+        <span class="type-caption media-lightbox-title" data-lightbox-caption></span>
+        <button
+          type="button"
+          class="media-lightbox-close"
+          data-lightbox-close
+          aria-label={en ? 'Close photo viewer' : 'Κλείσιμο προβολής'}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3.5 3.5 12.5 12.5M12.5 3.5l-9 9" />
+          </svg>
+        </button>
+      </div>
+      <div class="media-lightbox-stage">
+        <img class="media-lightbox-img" data-lightbox-img alt="" />
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-media-gallery]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-media-lightbox]');
+  const imgEl = dialog?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const captionEl = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+  if (gallery && dialog && imgEl) {
+    gallery.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        imgEl.src = btn.dataset.fullSrc ?? '';
+        imgEl.alt = btn.dataset.fullAlt ?? '';
+        if (captionEl) captionEl.textContent = btn.dataset.fullLabel ?? '';
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
