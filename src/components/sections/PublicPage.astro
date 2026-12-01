@@ -27,6 +27,9 @@ import detailHoodSeaSrc from '@/assets/brand/detail-hood-sea.avif';
 import superKBlack365Src from '@/assets/brand/super-k-black-365.avif';
 import foundersSuperKSrc from '@/assets/brand/heritage-founders-super-k.jpg';
 import signatureSrc from '@/assets/brand/keraboss-sign.png';
+import blueprintSideSrc from '@/assets/brand/blueprint-side.jpg';
+import blueprintFrontSrc from '@/assets/brand/blueprint-front.jpg';
+import blueprintTopSrc from '@/assets/brand/blueprint-top.jpg';
 
 const { page } = Astro.props as { page: PublicPage };
 const { key, locale, heading, intro, sections } = page.data;
@@ -139,27 +142,45 @@ const heroMediaByKey: Record<
 
 const heroMedia = heroMediaByKey[key];
 
-const [editionSummer, editionMedium, editionLong, nafplioBourtzi, foundersPortrait, signatureImg] =
-  await Promise.all([
-    key === 'model'
-      ? getImage({ src: editionSummerSrc, width: 760, format: 'webp', quality: 84 })
-      : Promise.resolve(null),
-    key === 'model'
-      ? getImage({ src: editionMediumSrc, width: 760, format: 'webp', quality: 84 })
-      : Promise.resolve(null),
-    key === 'model'
-      ? getImage({ src: editionLongSrc, width: 760, format: 'webp', quality: 84 })
-      : Promise.resolve(null),
-    key === 'rentals'
-      ? getImage({ src: nafplioBourtziSrc, width: 900, format: 'webp', quality: 84 })
-      : Promise.resolve(null),
-    key === 'history'
-      ? getImage({ src: foundersSuperKSrc, width: 960, format: 'webp', quality: 86 })
-      : Promise.resolve(null),
-    key === 'history'
-      ? getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 90 })
-      : Promise.resolve(null),
-  ]);
+const [
+  editionSummer,
+  editionMedium,
+  editionLong,
+  nafplioBourtzi,
+  foundersPortrait,
+  signatureImg,
+  specsBpSide,
+  specsBpFront,
+  specsBpTop,
+] = await Promise.all([
+  key === 'model'
+    ? getImage({ src: editionSummerSrc, width: 760, format: 'webp', quality: 84 })
+    : Promise.resolve(null),
+  key === 'model'
+    ? getImage({ src: editionMediumSrc, width: 760, format: 'webp', quality: 84 })
+    : Promise.resolve(null),
+  key === 'model'
+    ? getImage({ src: editionLongSrc, width: 760, format: 'webp', quality: 84 })
+    : Promise.resolve(null),
+  key === 'rentals'
+    ? getImage({ src: nafplioBourtziSrc, width: 900, format: 'webp', quality: 84 })
+    : Promise.resolve(null),
+  key === 'history'
+    ? getImage({ src: foundersSuperKSrc, width: 960, format: 'webp', quality: 86 })
+    : Promise.resolve(null),
+  key === 'history'
+    ? getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 90 })
+    : Promise.resolve(null),
+  key === 'specs'
+    ? getImage({ src: blueprintSideSrc, width: 696, format: 'webp', quality: 90 })
+    : Promise.resolve(null),
+  key === 'specs'
+    ? getImage({ src: blueprintFrontSrc, width: 348, format: 'webp', quality: 90 })
+    : Promise.resolve(null),
+  key === 'specs'
+    ? getImage({ src: blueprintTopSrc, width: 553, format: 'webp', quality: 90 })
+    : Promise.resolve(null),
+]);
 
 const editionPhotoMap = {
   'summer-edition': editionSummer,
@@ -558,6 +579,92 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                 ? 'Published prices exclude VAT. Confirm final equipment and quotation directly with Keraboss.'
                 : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Επιβεβαίωσε τον τελικό εξοπλισμό και προσφορά με την Keraboss.'}
             </p>
+          </section>
+        )}
+
+        <!-- Specs Page: Architectural 3-View CAD Blueprint Plate + Specification Grid -->
+        {key === 'specs' && specsBpSide && specsBpFront && specsBpTop && (
+          <section
+            class="specs-blueprint-sheet"
+            aria-labelledby="specs-blueprint-heading"
+            data-reveal
+          >
+            <div class="specs-blueprint-head">
+              <p class="type-micro type-label-wide specs-blueprint-eyebrow">
+                <span>
+                  {en
+                    ? 'KERABOSS SUPER K · ORTHOGRAPHIC CAD BLUEPRINTS'
+                    : 'KERABOSS SUPER K · ΟΡΘΟΓΡΑΦΙΚΑ ΣΧΕΔΙΑ CAD'}
+                </span>
+              </p>
+              <h2 id="specs-blueprint-heading" class="type-h3 specs-blueprint-title">
+                {en
+                  ? 'Dimensions & architectural geometry'
+                  : 'Διαστάσεις & αρχιτεκτονική γεωμετρία'}
+              </h2>
+            </div>
+
+            <div class="specs-blueprint-grid">
+              <figure class="specs-blueprint-card specs-blueprint-card--wide">
+                <div class="specs-blueprint-frame">
+                  <img
+                    src={specsBpSide.src}
+                    width={specsBpSide.attributes.width}
+                    height={specsBpSide.attributes.height}
+                    alt={
+                      en
+                        ? 'Keraboss Super K orthographic CAD side elevation showing 3334 mm length and 1700 mm height.'
+                        : 'Ορθογραφικό σχέδιο CAD πλαϊνής όψης του Keraboss Super K με μήκος 3334 mm και ύψος 1700 mm.'
+                    }
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="type-micro specs-blueprint-cap">
+                  {en ? 'SIDE ELEVATION · 3334 × 1700 MM' : 'ΠΛΑΪΝΗ ΟΨΗ · 3334 × 1700 MM'}
+                </figcaption>
+              </figure>
+
+              <figure class="specs-blueprint-card">
+                <div class="specs-blueprint-frame">
+                  <img
+                    src={specsBpFront.src}
+                    width={specsBpFront.attributes.width}
+                    height={specsBpFront.attributes.height}
+                    alt={
+                      en
+                        ? 'Keraboss Super K orthographic CAD front elevation showing 1450 mm track width.'
+                        : 'Ορθογραφικό σχέδιο CAD εμπρόσθιας όψης του Keraboss Super K με πλάτος 1450 mm.'
+                    }
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="type-micro specs-blueprint-cap">
+                  {en ? 'FRONT ELEVATION · 1450 MM' : 'ΕΜΠΡΟΣΘΙΑ ΟΨΗ · 1450 MM'}
+                </figcaption>
+              </figure>
+
+              <figure class="specs-blueprint-card">
+                <div class="specs-blueprint-frame">
+                  <img
+                    src={specsBpTop.src}
+                    width={specsBpTop.attributes.width}
+                    height={specsBpTop.attributes.height}
+                    alt={
+                      en
+                        ? 'Keraboss Super K orthographic CAD top plan view showing roof and roll-cage structure.'
+                        : 'Ορθογραφικό σχέδιο CAD κάτοψης του Keraboss Super K με οροφή και roll-cage.'
+                    }
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="type-micro specs-blueprint-cap">
+                  {en ? 'TOP PLAN · ROOF & ROLL-CAGE' : 'ΚΑΤΟΨΗ · ΟΡΟΦΗ & ROLL-CAGE'}
+                </figcaption>
+              </figure>
+            </div>
           </section>
         )}
 

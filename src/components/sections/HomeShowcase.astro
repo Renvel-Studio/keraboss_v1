@@ -6,10 +6,10 @@ import HeritageChronograph from './HeritageChronograph.astro';
 import { publicContent, localizedValue, type PublicPage } from '@/lib/content';
 import { BOOKING_URL, EDITION_PRICING, STARTING_PRICE } from '@/data/brand-showcase';
 import { pageRoute } from '../../../config/route-policy.mjs';
-import studioYellowSrc from '@/assets/brand/studio-yellow.png';
-import studioBlackSrc from '@/assets/brand/studio-black.png';
-import studioDesertSrc from '@/assets/brand/studio-desert.png';
-import studioWhiteSrc from '@/assets/brand/studio-white.png';
+import studioYellowSrc from '@/assets/brand/studio-render-yellow.jpg';
+import studioBlackSrc from '@/assets/brand/studio-render-black.jpg';
+import studioDesertSrc from '@/assets/brand/studio-render-desert.jpg';
+import studioWhiteSrc from '@/assets/brand/studio-render-white.jpg';
 import editionSummerSrc from '@/assets/brand/edition-summer.jpg';
 import editionMediumSrc from '@/assets/brand/edition-365-medium.jpg';
 import editionLongSrc from '@/assets/brand/edition-365-long.jpg';
@@ -36,10 +36,10 @@ const [
   closingAction,
   nafplioBourtzi,
 ] = await Promise.all([
-  getImage({ src: studioYellowSrc, width: 1000, format: 'webp', quality: 86 }),
-  getImage({ src: studioBlackSrc, width: 1000, format: 'webp', quality: 86 }),
-  getImage({ src: studioDesertSrc, width: 1000, format: 'webp', quality: 86 }),
-  getImage({ src: studioWhiteSrc, width: 1000, format: 'webp', quality: 86 }),
+  getImage({ src: studioYellowSrc, width: 1024, format: 'webp', quality: 90 }),
+  getImage({ src: studioBlackSrc, width: 1024, format: 'webp', quality: 90 }),
+  getImage({ src: studioDesertSrc, width: 1024, format: 'webp', quality: 90 }),
+  getImage({ src: studioWhiteSrc, width: 1024, format: 'webp', quality: 90 }),
   getImage({ src: editionSummerSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionMediumSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionLongSrc, width: 960, format: 'webp', quality: 84 }),
@@ -276,11 +276,11 @@ const statementWords = [
         {[0, 1].map((dup) => (
           <div class="home-marquee-group" aria-hidden={dup === 1 ? 'true' : undefined}>
             {[
+              en ? 'THE GREEK AUTOMOBILE' : 'ΤΟ ΕΛΛΗΝΙΚΟ ΑΥΤΟΚΙΝΗΤΟ',
+              en ? 'ATHENS SINCE 1975' : 'ΑΠΟ ΤΟ 1975 ΣΤΗΝ ΑΘΗΝΑ',
+              en ? 'BUILT TO ORDER' : 'ΚΑΤΑΣΚΕΥΗ ΚΑΤΟΠΙΝ ΠΑΡΑΓΓΕΛΙΑΣ',
+              en ? 'ONE CAR · EVERY SEASON' : 'ΕΝΑ ΟΧΗΜΑ · ΚΑΘΕ ΕΠΟΧΗ',
               'KERABOSS SUPER K',
-              en ? 'HAND-BUILT IN GREECE' : 'ΧΕΙΡΟΠΟΙΗΤΟ ΣΤΗΝ ΕΛΛΑΔΑ',
-              STARTING_PRICE[locale].toUpperCase(),
-              'M1 PASSENGER · 1975–TODAY',
-              '365 MODULAR',
             ].map((item) => (
               <span class="home-marquee-item">
                 <span class="home-marquee-logo" aria-hidden="true"></span>
@@ -316,10 +316,8 @@ const statementWords = [
         <div class="home-assembly-grid">
           <div class="home-studio-sticky" data-studio-sticky>
             <div class="home-studio-stage" data-studio-stage>
-              <div class="home-studio-blueprint-grid" aria-hidden="true"></div>
-
               <div class="home-studio-viewport">
-                <div class="home-studio-camera" data-studio-camera data-active-step="0">
+                <div class="home-studio-camera">
                   {studioPaints.map((paint, index) => (
                     <img
                       class:list={['home-studio-car', index === 0 && 'is-active']}
@@ -335,7 +333,7 @@ const statementWords = [
                 </div>
               </div>
 
-              <!-- Compact 4-Color Studio Switcher + Step Progress Bar -->
+              <!-- Compact Single-Row 4-Color Studio Switcher -->
               <div class="home-studio-footer">
                 <span class="home-paint-active-name type-micro" data-paint-active-name>
                   {studioPaints[0]!.label}
@@ -354,6 +352,7 @@ const statementWords = [
                       data-paint-trigger={paint.id}
                       data-paint-label={paint.label}
                       aria-label={paint.label}
+                      title={paint.label}
                       aria-pressed={index === 0 ? 'true' : 'false'}
                     >
                       <span

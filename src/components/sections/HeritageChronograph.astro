@@ -12,7 +12,6 @@ import fiorino1985Src from '@/assets/brand/heritage-fiorino-2nd.jpg';
 import mini1990Src from '@/assets/brand/heritage-mini-1990.jpg';
 import cinquecento1992Src from '@/assets/brand/heritage-cabrio-lineup-1992.jpg';
 import foundersSuperKSrc from '@/assets/brand/heritage-founders-super-k.jpg';
-import signatureSrc from '@/assets/brand/keraboss-sign.png';
 import '@/styles/components/heritage-chronograph.css';
 
 interface Props {
@@ -24,7 +23,7 @@ const { locale, variant = 'home' } = Astro.props;
 const en = locale === 'en';
 const isHome = variant === 'home';
 
-const [rally1966, safari1977, fiorino1985, mini1990, cinquecento1992, foundersSuperK, signature] =
+const [rally1966, safari1977, fiorino1985, mini1990, cinquecento1992, foundersSuperK] =
   await Promise.all([
     getImage({ src: rally1966Src, width: 960, format: 'webp', quality: 86 }),
     getImage({ src: safari1977Src, width: 960, format: 'webp', quality: 86 }),
@@ -32,7 +31,6 @@ const [rally1966, safari1977, fiorino1985, mini1990, cinquecento1992, foundersSu
     getImage({ src: mini1990Src, width: 960, format: 'webp', quality: 86 }),
     getImage({ src: cinquecento1992Src, width: 960, format: 'webp', quality: 86 }),
     getImage({ src: foundersSuperKSrc, width: 960, format: 'webp', quality: 86 }),
-    getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 92 }),
   ]);
 
 const mediaByKey: Record<HeritageImageKey, typeof rally1966> = {
@@ -117,22 +115,6 @@ const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
               : 'Η ιστορία του ελληνικού αυτοκινήτου Keraboss, από το 1966 έως σήμερα.'}
           </span>
         </h2>
-
-        <div class="heritage-chrono-top-actions">
-          <img
-            class="heritage-chrono-signature"
-            src={signature.src}
-            width={signature.attributes.width}
-            height={signature.attributes.height}
-            alt={
-              en
-                ? 'Handwritten signature of Pavlos Keraboss'
-                : 'Χειρόγραφη υπογραφή Παύλου Κεραμπός'
-            }
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
       </header>
 
       <!-- 2. Central Museum Exhibition Stage (Ultra-Clean Editorial Story + Pure Archival Plate) -->

@@ -272,7 +272,7 @@
   .home-studio-stage {
     position: relative;
     display: grid;
-    gap: var(--space-xs);
+    gap: 0;
     background-color: var(--surface-page);
     border-block: var(--border-subtle);
     border-inline: var(--border-subtle);
@@ -280,31 +280,16 @@
     border-start-end-radius: var(--radius-card);
     border-end-start-radius: var(--radius-card);
     border-end-end-radius: var(--radius-card);
-    padding-block-start: var(--space-xs);
-    padding-block-end: var(--space-sm);
-    padding-inline: var(--space-sm);
-    box-shadow: 0 0.85rem 2.25rem color-mix(in srgb, var(--primitive-carbon) 10%, transparent);
+    box-shadow: 0 0.85rem 2.25rem color-mix(in srgb, var(--primitive-carbon) 12%, transparent);
     overflow-inline: clip;
     overflow-block: clip;
   }
-  .home-studio-blueprint-grid {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.42;
-    background-image:
-      linear-gradient(to right, var(--border-color-subtle) 0.0625rem, transparent 0.0625rem),
-      linear-gradient(to bottom, var(--border-color-subtle) 0.0625rem, transparent 0.0625rem);
-    background-size: 2.75rem 2.75rem;
-    mask-image: radial-gradient(circle at 50% 50%, var(--primitive-carbon) 35%, transparent 90%);
-  }
   .home-studio-viewport {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1024 / 601;
     inline-size: 100%;
-    max-inline-size: 44rem;
-    max-block-size: 33dvh;
-    margin-inline: auto;
+    max-block-size: 36dvh;
+    background-color: var(--primitive-studio-grey);
     overflow-inline: clip;
     overflow-block: clip;
   }
@@ -312,24 +297,6 @@
     position: relative;
     inline-size: 100%;
     block-size: 100%;
-    transform-origin: center center;
-    transform: scale(1);
-    transition-property: transform;
-    transition-duration: 0.72s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-  .home-studio-camera[data-active-step='0'] {
-    transform: scale(1);
-  }
-  .home-studio-camera[data-active-step='1'] {
-    transform: scale(1.03);
-  }
-  .home-studio-camera[data-active-step='2'] {
-    transform: scale(1.05);
-  }
-  .home-studio-camera[data-active-step='3'] {
-    transform: scale(1.02);
   }
   .home-studio-car {
     position: absolute;
@@ -386,8 +353,9 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-sm);
-    padding-block-start: var(--space-xs);
-    padding-inline: var(--space-xs);
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-sm);
+    background-color: var(--surface-page);
     border-block-start: var(--border-subtle);
   }
   .home-paint-active-name {
@@ -407,8 +375,8 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-xs);
-    padding-block: 0.3rem;
-    padding-inline: 0.3rem;
+    padding-block: 0.28rem;
+    padding-inline: 0.28rem;
     background-color: var(--surface-page);
     color: var(--text-primary);
     border-block: var(--border-default);
@@ -430,8 +398,8 @@
   }
   .home-paint-swatch {
     display: inline-block;
-    inline-size: 1.05rem;
-    block-size: 1.05rem;
+    inline-size: 1rem;
+    block-size: 1rem;
     border-start-start-radius: var(--radius-pill);
     border-start-end-radius: var(--radius-pill);
     border-end-start-radius: var(--radius-pill);
@@ -800,17 +768,17 @@
       display: none;
     }
     .home-studio-stage {
-      padding-block-start: var(--space-sm);
-      padding-block-end: var(--space-md);
-      padding-inline: var(--space-md);
+      padding-block: 0;
+      padding-inline: 0;
     }
     .home-studio-viewport {
-      aspect-ratio: 4 / 3;
-      max-block-size: 56dvh;
+      aspect-ratio: 1024 / 601;
+      max-block-size: 58dvh;
     }
     .home-studio-footer {
       justify-content: center;
-      padding-block-start: var(--space-sm);
+      padding-block: var(--space-sm);
+      padding-inline: var(--space-md);
     }
     .home-paint-active-name {
       display: none;
@@ -865,10 +833,6 @@
     }
     .home-marquee-track {
       animation-name: none;
-    }
-    .home-studio-camera {
-      transform: none;
-      transition-duration: 0.01s;
     }
     .home-studio-car.is-wiping,
     .home-studio-car.is-previous {

@@ -95,7 +95,6 @@ export function mountHomeUi(): void {
   // 4. Universal scroll-linked studio showcase (Desktop left-sticky + Mobile top-sticky)
   const assemblyStage = document.querySelector<HTMLElement>('[data-assembly-stage]');
   const stickyEl = document.querySelector<HTMLElement>('[data-studio-sticky]');
-  const cameraEl = document.querySelector<HTMLElement>('[data-studio-camera]');
   const progressFillEl = document.querySelector<HTMLElement>('[data-assembly-progress]');
   const stepItems = Array.from(document.querySelectorAll<HTMLElement>('[data-assembly-step]'));
 
@@ -119,7 +118,6 @@ export function mountHomeUi(): void {
       if (index === activeStep && assemblyStage.dataset.activeStep === String(index)) return;
       activeStep = index;
       assemblyStage.dataset.activeStep = String(index);
-      if (cameraEl) cameraEl.dataset.activeStep = String(index);
 
       stepItems.forEach((item, idx) => {
         const active = idx === index;

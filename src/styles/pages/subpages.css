@@ -382,6 +382,76 @@
   .specs-highlight-val {
     color: var(--text-inverse);
   }
+  .specs-blueprint-sheet {
+    display: grid;
+    gap: var(--space-lg);
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+    padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+    background-color: var(--primitive-blueprint-navy);
+    color: var(--text-inverse);
+    border-block: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 14%, transparent);
+    border-inline: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 14%, transparent);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    border-end-end-radius: var(--radius-card);
+  }
+  .specs-blueprint-head {
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .specs-blueprint-eyebrow {
+    color: var(--action-primary);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide);
+  }
+  .specs-blueprint-title {
+    color: var(--text-inverse);
+  }
+  .specs-blueprint-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+  }
+  .specs-blueprint-card {
+    display: grid;
+    gap: var(--space-xs);
+    margin-block: 0;
+    margin-inline: 0;
+    padding-block: var(--space-md);
+    padding-inline: var(--space-md);
+    background-color: color-mix(in srgb, var(--primitive-white) 3%, transparent);
+    border-block: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 14%, transparent);
+    border-inline: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 14%, transparent);
+    border-start-start-radius: var(--radius-control);
+    border-start-end-radius: var(--radius-control);
+    border-end-start-radius: var(--radius-control);
+    border-end-end-radius: var(--radius-control);
+  }
+  .specs-blueprint-frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow-inline: clip;
+    overflow-block: clip;
+  }
+  .specs-blueprint-card--wide .specs-blueprint-frame {
+    aspect-ratio: 22 / 10;
+  }
+  .specs-blueprint-frame img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+  .specs-blueprint-cap {
+    color: color-mix(in srgb, var(--primitive-white) 72%, transparent);
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
   .specs-table-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -701,6 +771,12 @@
     }
     .rentals-split-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .specs-blueprint-grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+    .specs-blueprint-card--wide {
+      grid-column: span 2;
     }
   }
 
