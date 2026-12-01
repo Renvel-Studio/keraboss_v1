@@ -15,33 +15,45 @@ export function mountHomeUi(): void {
     window.addEventListener('hashchange', syncHeader);
   }
 
-  // 2. Hero background video accessibility toggle & reduced-motion pause
+  // 2. Hero background video: always autoplay muted on entry, with minimal play/pause icon toggle
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   const videoToggle = document.querySelector<HTMLButtonElement>('[data-hero-video-toggle]');
-  const videoLabel = document.querySelector<HTMLElement>('[data-hero-video-label]');
-  if (video && videoToggle) {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      video.pause();
-    } else {
+  if (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    void video.play().catch(() => {});
+
+    if (videoToggle) {
       const en = document.documentElement.lang === 'en';
-      videoToggle.addEventListener('click', () => {
-        const paused = !video.paused;
-        if (paused) {
-          video.pause();
-        } else {
-          void video.play().catch(() => {});
-        }
+      const syncVideoState = () => {
+        const paused = video.paused;
+        videoToggle.dataset.paused = String(paused);
         videoToggle.setAttribute('aria-pressed', String(paused));
-        if (videoLabel) {
-          videoLabel.textContent = paused
+        videoToggle.setAttribute(
+          'aria-label',
+          paused
             ? en
-              ? 'Play reel'
-              : 'Αναπαραγωγή'
+              ? 'Play background video'
+              : 'Αναπαραγωγή βίντεο'
             : en
-              ? 'Pause reel'
-              : 'Παύση βίντεο';
+              ? 'Pause background video'
+              : 'Παύση βίντεο',
+        );
+      };
+
+      video.addEventListener('play', syncVideoState);
+      video.addEventListener('pause', syncVideoState);
+      syncVideoState();
+
+      videoToggle.addEventListener('click', () => {
+        if (video.paused) {
+          video.muted = true;
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
         }
+        syncVideoState();
       });
     }
   }
@@ -92,84 +104,103 @@ export function mountHomeUi(): void {
     });
   });
 
-  // 4. Universal scroll-linked studio showcase (Desktop left-sticky + Mobile top-sticky)
+  // 4. Pinned 100dvh 3D Vertical Mechanical Drum synced 1:1 with scroll track
   const assemblyStage = document.querySelector<HTMLElement>('[data-assembly-stage]');
-  const stickyEl = document.querySelector<HTMLElement>('[data-studio-sticky]');
+  const trackEl = document.querySelector<HTMLElement>('[data-assembly-track]');
   const progressFillEl = document.querySelector<HTMLElement>('[data-assembly-progress]');
-  const stepItems = Array.from(document.querySelectorAll<HTMLElement>('[data-assembly-step]'));
+  const drumCards = Array.from(document.querySelectorAll<HTMLElement>('[data-drum-card]'));
+  const drumDots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-step-dot]'));
 
-  if (assemblyStage && stepItems.length) {
-    let activeStep = 0;
+  if (assemblyStage && trackEl && drumCards.length) {
+    const count = drumCards.length;
+    const maxIdx = count - 1;
+    let activeStep = -1;
     let rafId = 0;
 
-    const getAnchorY = () => {
-      const isDesktop = window.matchMedia('(min-width: 56rem)').matches;
-      if (isDesktop || !stickyEl) {
-        return window.innerHeight * 0.48;
-      }
-      const stickyBottom = Math.min(
-        window.innerHeight * 0.62,
-        Math.max(120, stickyEl.getBoundingClientRect().bottom),
-      );
-      return stickyBottom + (window.innerHeight - stickyBottom) * 0.36;
+    const getScrollBounds = () => {
+      const rect = trackEl.getBoundingClientRect();
+      const totalScrollable = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+      const startY = window.scrollY + rect.top;
+      return { startY, totalScrollable };
     };
 
-    const setActiveStep = (index: number) => {
-      if (index === activeStep && assemblyStage.dataset.activeStep === String(index)) return;
-      activeStep = index;
-      assemblyStage.dataset.activeStep = String(index);
+    const renderDrum = (progress: number) => {
+      const clamped = Math.max(0, Math.min(1, progress));
+      const floatIdx = clamped * maxIdx;
+      const nearest = Math.round(floatIdx);
+      const isDesktop = window.matchMedia('(min-width: 56rem)').matches;
+      const yStep = isDesktop ? 92 : 84;
+      const zDepth = isDesktop ? 5.5 : 4.2;
 
-      stepItems.forEach((item, idx) => {
-        const active = idx === index;
-        item.classList.toggle('is-active', active);
-        item
+      drumCards.forEach((card, idx) => {
+        const delta = idx - floatIdx;
+        const abs = Math.abs(delta);
+        const angle = Math.max(-52, Math.min(52, -delta * 34));
+        const translateY = delta * yStep;
+        const translateZ = -Math.min(1.6, abs) * zDepth;
+        const scale = Math.max(0.84, 1 - abs * 0.11);
+        const opacity = abs >= 1.35 ? 0 : Math.max(0, 1 - abs * 0.72);
+        const isActive = idx === nearest;
+        const isVisible = abs < 1.25;
+
+        card.style.transform = `translate3d(0, ${translateY.toFixed(2)}%, ${translateZ.toFixed(2)}rem) rotateX(${angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(10 - Math.round(abs * 4));
+        card.classList.toggle('is-active', isActive);
+        card.classList.toggle('is-visible', isVisible);
+        card.setAttribute('aria-hidden', String(!isActive));
+        card
           .querySelector<HTMLButtonElement>('[data-step-trigger]')
-          ?.setAttribute('aria-pressed', String(active));
+          ?.setAttribute('aria-pressed', String(isActive));
       });
 
+      if (nearest !== activeStep) {
+        activeStep = nearest;
+        assemblyStage.dataset.activeStep = String(nearest);
+        drumDots.forEach((dot, idx) => {
+          const active = idx === nearest;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-pressed', String(active));
+        });
+      }
+
       if (progressFillEl) {
-        progressFillEl.style.transform = `scaleX(${((index + 1) / stepItems.length).toFixed(4)})`;
+        const fill = 0.25 + clamped * 0.75;
+        progressFillEl.style.transform = `scaleX(${fill.toFixed(4)})`;
       }
     };
 
     const syncFromScroll = () => {
       rafId = 0;
-      const anchorY = getAnchorY();
-      let bestIndex = activeStep;
-      let bestDist = Number.POSITIVE_INFINITY;
-
-      stepItems.forEach((item, idx) => {
-        const rect = item.getBoundingClientRect();
-        const mid = rect.top + rect.height * 0.5;
-        const dist = Math.abs(mid - anchorY);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIndex = idx;
-        }
-      });
-
-      if (bestIndex !== activeStep) {
-        setActiveStep(bestIndex);
-      }
+      const rect = trackEl.getBoundingClientRect();
+      const totalScrollable = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+      const progress = -rect.top / totalScrollable;
+      renderDrum(progress);
     };
 
     const scheduleSync = () => {
       if (!rafId) rafId = window.requestAnimationFrame(syncFromScroll);
     };
 
+    const scrollToIndex = (index: number) => {
+      const { startY, totalScrollable } = getScrollBounds();
+      const targetProgress = maxIdx > 0 ? index / maxIdx : 0;
+      window.scrollTo({
+        top: startY + targetProgress * totalScrollable,
+        behavior: 'smooth',
+      });
+    };
+
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('resize', scheduleSync, { passive: true });
     syncFromScroll();
 
-    stepItems.forEach((item, idx) => {
-      const btn = item.querySelector<HTMLButtonElement>('[data-step-trigger]');
-      btn?.addEventListener('click', () => {
-        setActiveStep(idx);
-        const anchorY = getAnchorY();
-        const rect = item.getBoundingClientRect();
-        const targetTop = Math.max(0, window.scrollY + (rect.top + rect.height * 0.5 - anchorY));
-        window.scrollTo({ top: targetTop, behavior: 'smooth' });
-      });
+    drumCards.forEach((card, idx) => {
+      const btn = card.querySelector<HTMLButtonElement>('[data-step-trigger]');
+      btn?.addEventListener('click', () => scrollToIndex(idx));
+    });
+    drumDots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => scrollToIndex(idx));
     });
   }
 }

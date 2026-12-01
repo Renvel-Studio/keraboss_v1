@@ -200,7 +200,7 @@ const statementWords = [
           muted
           loop
           playsinline
-          preload="metadata"
+          preload="auto"
           aria-hidden="true"
         >
           <source src="/videos/super-k-hero.webm" type="video/webm" />
@@ -230,19 +230,41 @@ const statementWords = [
           </div>
         </div>
         <div class="home-hero-controls cluster">
-          <button
-            type="button"
-            class="home-video-toggle type-micro"
-            data-hero-video-toggle
-            aria-pressed="false"
-            aria-label={en ? 'Pause background video' : 'Παύση βίντεο φόντου'}
-          >
-            <span data-hero-video-label>{en ? 'Pause reel' : 'Παύση βίντεο'}</span>
-          </button>
           <a href="#statement" class="home-scroll-cue type-micro">
             <span>{en ? 'Scroll to explore' : 'Σκρόλαρε για εξερεύνηση'}</span>
             <span class="home-scroll-line" data-hero-line-bar aria-hidden="true"></span>
           </a>
+          <button
+            type="button"
+            class="home-video-toggle"
+            data-hero-video-toggle
+            data-paused="false"
+            aria-pressed="false"
+            aria-label={en ? 'Pause background video' : 'Παύση βίντεο'}
+            title={en ? 'Pause / Play' : 'Παύση / Αναπαραγωγή'}
+          >
+            <svg
+              class="home-video-icon home-video-icon--pause"
+              viewBox="0 0 16 16"
+              width="13"
+              height="13"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="3" y="2.5" width="3.5" height="11" rx="0.8" />
+              <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8" />
+            </svg>
+            <svg
+              class="home-video-icon home-video-icon--play"
+              viewBox="0 0 16 16"
+              width="13"
+              height="13"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M4.2 2.6a.6.6 0 0 1 .9-.52l8.4 5.4a.6.6 0 0 1 0 1.04l-8.4 5.4a.6.6 0 0 1-.9-.52V2.6Z" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
@@ -292,110 +314,131 @@ const statementWords = [
       </div>
     </div>
 
-    <!-- 4. Sticky Scrollytelling Studio Showcase (Desktop Left-Sticky + Mobile Top-Sticky) -->
+    <!-- 4. Pinned 100dvh Studio & 3D Vertical Drum Showcase -->
     <section
       id="anatomy"
       class="home-assembly"
       data-assembly-stage
-      data-assembly-mode="studio"
       data-active-step="0"
       aria-labelledby="anatomy-heading"
     >
-      <div class="container-wide home-assembly-inner">
-        <div class="home-assembly-header cluster cluster--between">
-          <h2 id="anatomy-heading" class="type-h3">
-            {en ? 'Built piece by piece.' : 'Σχεδιασμένο κομμάτι κομμάτι.'}
-          </h2>
-          <p class="type-caption text-secondary home-assembly-hint">
-            {en
-              ? 'Scroll to explore every part of the Super K.'
-              : 'Σκρόλαρε για να ανακαλύψεις κάθε στοιχείο του Super K.'}
-          </p>
-        </div>
+      <div class="home-assembly-track" data-assembly-track>
+        <div class="home-assembly-pinned">
+          <div class="container-wide home-assembly-inner">
+            <div class="home-assembly-header cluster cluster--between">
+              <h2 id="anatomy-heading" class="type-h3 home-assembly-title">
+                {en ? 'Built piece by piece.' : 'Σχεδιασμένο κομμάτι κομμάτι.'}
+              </h2>
+              <p class="type-caption text-secondary home-assembly-hint">
+                {en
+                  ? 'Scroll to explore every part of the Super K.'
+                  : 'Σκρόλαρε για να ανακαλύψεις κάθε στοιχείο του Super K.'}
+              </p>
+            </div>
 
-        <div class="home-assembly-grid">
-          <div class="home-studio-sticky" data-studio-sticky>
-            <div class="home-studio-stage" data-studio-stage>
-              <div class="home-studio-viewport">
-                <div class="home-studio-camera">
-                  {studioPaints.map((paint, index) => (
-                    <img
-                      class:list={['home-studio-car', index === 0 && 'is-active']}
-                      data-studio-car={paint.id}
-                      src={paint.image.src}
-                      width={paint.image.attributes.width}
-                      height={paint.image.attributes.height}
-                      alt={paint.alt}
-                      loading="lazy"
-                      decoding="async"
+            <div class="home-assembly-grid">
+              <!-- Left: Locked Static Studio Showcase (zero zoom, exact 1024/601 frame) -->
+              <div class="home-studio-col">
+                <div class="home-studio-stage" data-studio-stage>
+                  <div class="home-studio-viewport">
+                    <div class="home-studio-camera">
+                      {studioPaints.map((paint, index) => (
+                        <img
+                          class:list={['home-studio-car', index === 0 && 'is-active']}
+                          data-studio-car={paint.id}
+                          src={paint.image.src}
+                          width={paint.image.attributes.width}
+                          height={paint.image.attributes.height}
+                          alt={paint.alt}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <!-- Compact Single-Row 4-Color Studio Switcher -->
+                  <div class="home-studio-footer">
+                    <span class="home-paint-active-name type-micro" data-paint-active-name>
+                      {studioPaints[0]!.label}
+                    </span>
+                    <div
+                      class="home-paint-bar"
+                      role="group"
+                      aria-label={
+                        en ? 'Published Super K colour finishes' : 'Δημοσιευμένα χρώματα Super K'
+                      }
+                    >
+                      {studioPaints.map((paint, index) => (
+                        <button
+                          type="button"
+                          class:list={['home-paint-pill', index === 0 && 'is-active']}
+                          data-paint-trigger={paint.id}
+                          data-paint-label={paint.label}
+                          aria-label={paint.label}
+                          title={paint.label}
+                          aria-pressed={index === 0 ? 'true' : 'false'}
+                        >
+                          <span
+                            class:list={['home-paint-swatch', `home-paint-swatch--${paint.token}`]}
+                            aria-hidden="true"
+                          ></span>
+                          <span class="home-paint-label type-caption">{paint.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="home-studio-progress" aria-hidden="true">
+                    <span class="home-studio-progress-fill" data-assembly-progress></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: 3D Vertical Mechanical Drum (zero 01-04 numbers) -->
+              <div class="home-drum-shell">
+                <div class="home-drum-viewport" data-drum-viewport>
+                  <div class="home-drum-wheel">
+                    {assemblySteps.map((step, idx) => (
+                      <article
+                        class:list={['home-drum-card', idx === 0 && 'is-active']}
+                        data-assembly-step={idx}
+                        data-drum-card={idx}
+                        aria-hidden={idx === 0 ? 'false' : 'true'}
+                      >
+                        <button
+                          type="button"
+                          class="home-drum-card-btn"
+                          data-step-trigger={idx}
+                          aria-pressed={idx === 0 ? 'true' : 'false'}
+                        >
+                          <span class="home-drum-kicker type-micro">{step.kicker}</span>
+                          <span class="home-drum-title type-h5">{step.title}</span>
+                          <span class="home-drum-body type-body text-secondary">{step.body}</span>
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- Minimal Progress Rail (no numbers, interactive direct jump) -->
+                <div
+                  class="home-drum-rail"
+                  role="group"
+                  aria-label={en ? 'Super K anatomy highlights' : 'Στοιχεία κατασκευής Super K'}
+                >
+                  {assemblySteps.map((step, idx) => (
+                    <button
+                      type="button"
+                      class:list={['home-drum-dot', idx === 0 && 'is-active']}
+                      data-step-dot={idx}
+                      aria-label={step.title}
+                      aria-pressed={idx === 0 ? 'true' : 'false'}
                     />
                   ))}
                 </div>
               </div>
-
-              <!-- Compact Single-Row 4-Color Studio Switcher -->
-              <div class="home-studio-footer">
-                <span class="home-paint-active-name type-micro" data-paint-active-name>
-                  {studioPaints[0]!.label}
-                </span>
-                <div
-                  class="home-paint-bar"
-                  role="group"
-                  aria-label={
-                    en ? 'Published Super K colour finishes' : 'Δημοσιευμένα χρώματα Super K'
-                  }
-                >
-                  {studioPaints.map((paint, index) => (
-                    <button
-                      type="button"
-                      class:list={['home-paint-pill', index === 0 && 'is-active']}
-                      data-paint-trigger={paint.id}
-                      data-paint-label={paint.label}
-                      aria-label={paint.label}
-                      title={paint.label}
-                      aria-pressed={index === 0 ? 'true' : 'false'}
-                    >
-                      <span
-                        class:list={['home-paint-swatch', `home-paint-swatch--${paint.token}`]}
-                        aria-hidden="true"
-                      ></span>
-                      <span class="home-paint-label type-caption">{paint.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div class="home-studio-progress" aria-hidden="true">
-                <span class="home-studio-progress-fill" data-assembly-progress></span>
-              </div>
             </div>
-          </div>
-
-          <div class="home-assembly-steps-wrap">
-            <ol class="home-assembly-steps">
-              {assemblySteps.map((step, idx) => (
-                <li
-                  class:list={['home-assembly-step', idx === 0 && 'is-active']}
-                  data-assembly-step={idx}
-                >
-                  <button
-                    type="button"
-                    class="home-assembly-step-btn"
-                    data-step-trigger={idx}
-                    aria-pressed={idx === 0 ? 'true' : 'false'}
-                  >
-                    <span class="home-step-top">
-                      <span class="home-step-num type-label">{step.index}</span>
-                      <span class="home-step-kicker type-micro">{step.kicker}</span>
-                    </span>
-                    <span class="stack stack--tight home-step-text">
-                      <span class="home-step-title type-h5">{step.title}</span>
-                      <span class="type-body text-secondary">{step.body}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </div>

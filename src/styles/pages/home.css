@@ -86,28 +86,46 @@
   .home-video-toggle {
     display: inline-flex;
     align-items: center;
-    padding-block: 0.45rem;
-    padding-inline: 0.95rem;
-    background-color: color-mix(in srgb, var(--primitive-carbon) 55%, transparent);
-    color: var(--text-inverse);
+    justify-content: center;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    padding-block: 0;
+    padding-inline: 0;
+    background-color: color-mix(in srgb, var(--primitive-carbon) 42%, transparent);
+    color: color-mix(in srgb, var(--primitive-white) 86%, transparent);
     border-block: var(--border-width-subtle) solid
-      color-mix(in srgb, var(--primitive-white) 32%, transparent);
+      color-mix(in srgb, var(--primitive-white) 24%, transparent);
     border-inline: var(--border-width-subtle) solid
-      color-mix(in srgb, var(--primitive-white) 32%, transparent);
+      color-mix(in srgb, var(--primitive-white) 24%, transparent);
     border-start-start-radius: var(--radius-pill);
     border-start-end-radius: var(--radius-pill);
     border-end-start-radius: var(--radius-pill);
     border-end-end-radius: var(--radius-pill);
     cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
     backdrop-filter: blur(0.5rem);
-    transition-property: background-color, color;
+    transition-property: background-color, color, border-color, transform;
     transition-duration: var(--motion-duration-reveal);
   }
-  .home-video-toggle:hover {
+  .home-video-toggle:hover,
+  .home-video-toggle:focus-visible {
     background-color: var(--action-primary);
     color: var(--action-primary-text);
+    border-block-color: var(--action-primary);
+    border-inline-color: var(--action-primary);
+  }
+  .home-video-icon {
+    display: block;
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+  }
+  .home-video-icon--play {
+    display: none;
+  }
+  .home-video-toggle[data-paused='true'] .home-video-icon--pause {
+    display: none;
+  }
+  .home-video-toggle[data-paused='true'] .home-video-icon--play {
+    display: block;
   }
   .home-scroll-cue {
     display: inline-flex;
@@ -226,24 +244,43 @@
     }
   }
 
-  /* 4. Sticky Scrollytelling Studio Showcase (Desktop Left-Sticky + Mobile Top-Sticky) */
+  /* 4. Pinned 100dvh Studio & 3D Vertical Drum Showcase */
   .home-assembly {
+    position: relative;
     background-image: linear-gradient(
       to bottom,
       var(--surface-page) 0%,
-      var(--surface-soft) 55%,
+      var(--surface-soft) 50%,
       var(--surface-page) 100%
     );
-    padding-block-start: clamp(3.5rem, 6vw, 5.25rem);
-    padding-block-end: clamp(2.5rem, 5vw, 4.5rem);
-    scroll-margin-block-start: 4.5rem;
+    scroll-margin-block-start: 0;
+  }
+  .home-assembly-track {
+    position: relative;
+    block-size: 310dvh;
+  }
+  .home-assembly-pinned {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    display: grid;
+    align-content: center;
+    padding-block-start: 4.5rem;
+    padding-block-end: var(--space-md);
+    overflow-inline: clip;
+    overflow-block: clip;
   }
   .home-assembly-inner {
     display: grid;
-    gap: var(--space-lg);
+    gap: clamp(0.85rem, 2.2dvh, 1.75rem);
   }
   .home-assembly-header {
     align-items: baseline;
+    gap: var(--space-xs);
+  }
+  .home-assembly-title {
+    font-size: clamp(1.45rem, 3.2vw, 2.35rem);
+    line-height: 1.08;
   }
   .home-assembly-hint {
     max-inline-size: 36ch;
@@ -251,28 +288,18 @@
   .home-assembly-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-lg);
-    align-items: start;
+    gap: clamp(0.85rem, 2.4dvh, 1.75rem);
+    align-items: center;
   }
-  .home-studio-sticky {
-    position: sticky;
-    inset-block-start: 4.5rem;
-    z-index: 4;
-  }
-  .home-studio-sticky::before {
-    content: '';
-    position: absolute;
-    inset-block-start: -5.25rem;
-    inset-inline: -1.5rem;
-    block-size: 6.25rem;
-    background-color: var(--surface-soft);
-    pointer-events: none;
-    z-index: -1;
+  .home-studio-col {
+    display: grid;
+    justify-items: center;
   }
   .home-studio-stage {
     position: relative;
     display: grid;
     gap: 0;
+    inline-size: min(100%, calc(31dvh * 1024 / 601));
     background-color: var(--surface-page);
     border-block: var(--border-subtle);
     border-inline: var(--border-subtle);
@@ -288,7 +315,6 @@
     position: relative;
     aspect-ratio: 1024 / 601;
     inline-size: 100%;
-    max-block-size: 36dvh;
     background-color: var(--primitive-studio-grey);
     overflow-inline: clip;
     overflow-block: clip;
@@ -303,7 +329,7 @@
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
-    object-fit: contain;
+    object-fit: cover;
     opacity: 0;
     z-index: 0;
     pointer-events: none;
@@ -433,94 +459,118 @@
     background-color: var(--action-primary);
     transform-origin: left center;
     transform: scaleX(0.25);
-    transition-property: transform;
-    transition-duration: 0.45s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
   }
 
-  /* 4 Scrollable Editorial Story Chapters */
-  .home-assembly-steps-wrap {
-    position: relative;
-  }
-  .home-assembly-steps {
+  /* 3D Vertical Mechanical Drum (scroll-scrubbed cylinder wheel, zero 01-04 numbers) */
+  .home-drum-shell {
     display: grid;
-    gap: var(--space-md);
-    list-style: none;
-    padding-block-start: var(--space-xs);
-    padding-block-end: 18dvh;
-    padding-inline: 0;
-    margin-block: 0;
-    margin-inline: 0;
+    gap: var(--space-sm);
+    align-items: center;
   }
-  .home-assembly-step {
-    min-block-size: 11.5rem;
-    display: flex;
-    align-items: stretch;
+  .home-drum-viewport {
+    position: relative;
+    block-size: clamp(13.5rem, 30dvh, 17.5rem);
+    perspective: 62rem;
+    overflow-inline: clip;
+    overflow-block: clip;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--primitive-carbon) 15%,
+      var(--primitive-carbon) 85%,
+      transparent 100%
+    );
   }
-  .home-assembly-step-btn {
+  .home-drum-wheel {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+  }
+  .home-drum-card {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    transform-origin: center center;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .home-drum-card.is-active {
+    opacity: 1;
+  }
+  .home-drum-card.is-visible {
+    pointer-events: auto;
+  }
+  .home-drum-card-btn {
     display: grid;
     align-content: center;
-    gap: var(--space-sm);
+    gap: 0.45rem;
     inline-size: 100%;
     text-align: start;
-    padding-block: var(--space-md);
-    padding-inline: var(--space-md);
+    padding-block: clamp(1.1rem, 2.4dvh, 1.75rem);
+    padding-inline: clamp(1.15rem, 2.5vw, 1.85rem);
     background-color: var(--surface-page);
     color: var(--text-primary);
     border-block: var(--border-subtle);
     border-inline: var(--border-subtle);
-    border-inline-start: 0.25rem solid transparent;
+    border-inline-start: 0.28rem solid var(--border-color-subtle);
     border-start-start-radius: var(--radius-card);
     border-start-end-radius: var(--radius-card);
     border-end-start-radius: var(--radius-card);
     border-end-end-radius: var(--radius-card);
+    box-shadow: 0 0.75rem 2rem color-mix(in srgb, var(--primitive-carbon) 9%, transparent);
     cursor: pointer;
-    opacity: 0.44;
-    transform: translateY(0.25rem);
-    transition-property: opacity, transform, background-color, border-color, box-shadow;
-    transition-duration: 0.42s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-property: border-color, box-shadow;
+    transition-duration: 0.3s;
   }
-  .home-assembly-step.is-active .home-assembly-step-btn,
-  .home-assembly-step-btn:hover {
-    opacity: 1;
-    transform: translateY(0);
-    background-color: var(--surface-page);
+  .home-drum-card.is-active .home-drum-card-btn {
     border-inline-start-color: var(--action-primary);
-    box-shadow: var(--shadow-raised);
+    box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--primitive-carbon) 13%, transparent);
   }
-  .home-step-top {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-  .home-step-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-inline-size: 2.1rem;
-    padding-block: 0.25rem;
-    padding-inline: 0.5rem;
-    background-color: var(--surface-muted);
-    color: var(--text-primary);
-    border-start-start-radius: var(--radius-control);
-    border-start-end-radius: var(--radius-control);
-    border-end-start-radius: var(--radius-control);
-    border-end-end-radius: var(--radius-control);
-    transition-property: background-color;
-    transition-duration: 0.32s;
-  }
-  .home-assembly-step.is-active .home-step-num {
-    background-color: var(--action-primary);
-  }
-  .home-step-kicker {
+  .home-drum-kicker {
     color: var(--text-secondary);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     font-weight: 700;
   }
-  .home-step-title {
+  .home-drum-card.is-active .home-drum-kicker {
     color: var(--text-primary);
+  }
+  .home-drum-title {
+    color: var(--text-primary);
+  }
+  .home-drum-body {
+    max-inline-size: 42ch;
+  }
+  .home-drum-rail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .home-drum-dot {
+    inline-size: 1.5rem;
+    block-size: 0.25rem;
+    padding-block: 0;
+    padding-inline: 0;
+    background-color: var(--border-color-default);
+    border-block: none;
+    border-inline: none;
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    cursor: pointer;
+    transition-property: inline-size, block-size, background-color;
+    transition-duration: 0.32s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-drum-dot.is-active {
+    inline-size: 2.75rem;
+    background-color: var(--action-primary);
   }
 
   /* 5. 4-Column Key Specs Strip */
@@ -752,28 +802,23 @@
   }
 
   @media (width >= 56rem) {
-    .home-assembly {
-      padding-block-start: clamp(4.5rem, 7vw, 6.5rem);
-      padding-block-end: clamp(4rem, 7vw, 6rem);
+    .home-assembly-track {
+      block-size: 320dvh;
+    }
+    .home-assembly-pinned {
+      padding-block-start: 5.25rem;
+      padding-block-end: var(--space-lg);
     }
     .home-assembly-grid {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr);
       gap: clamp(2rem, 4vw, 3.5rem);
-      align-items: start;
+      align-items: center;
     }
-    .home-studio-sticky {
-      inset-block-start: 5.5rem;
-    }
-    .home-studio-sticky::before {
-      display: none;
+    .home-studio-col {
+      justify-items: stretch;
     }
     .home-studio-stage {
-      padding-block: 0;
-      padding-inline: 0;
-    }
-    .home-studio-viewport {
-      aspect-ratio: 1024 / 601;
-      max-block-size: 58dvh;
+      inline-size: min(100%, calc(56dvh * 1024 / 601));
     }
     .home-studio-footer {
       justify-content: center;
@@ -802,19 +847,24 @@
       inline-size: 0.8rem;
       block-size: 0.8rem;
     }
-    .home-assembly-steps {
-      gap: clamp(1.5rem, 4dvh, 3rem);
-      padding-block-start: 4dvh;
-      padding-block-end: 14dvh;
+    .home-drum-shell {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
     }
-    .home-assembly-step {
-      min-block-size: 40dvh;
-      align-items: center;
+    .home-drum-viewport {
+      block-size: clamp(22rem, 56dvh, 30rem);
     }
-    .home-assembly-step-btn {
-      padding-block: var(--space-lg);
-      padding-inline: var(--space-lg);
-      opacity: 0.34;
+    .home-drum-rail {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .home-drum-dot {
+      inline-size: 0.28rem;
+      block-size: 1.4rem;
+    }
+    .home-drum-dot.is-active {
+      inline-size: 0.28rem;
+      block-size: 2.75rem;
     }
     .home-specs-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -825,12 +875,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .home-hero-video {
-      display: none;
-    }
-    .home-video-toggle {
-      display: none;
-    }
     .home-marquee-track {
       animation-name: none;
     }
