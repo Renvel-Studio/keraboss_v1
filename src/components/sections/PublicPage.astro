@@ -24,7 +24,7 @@ import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
 import closingSeaSrc from '@/assets/brand/closing-summer-yellow.avif';
 import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
 import detailHoodSeaSrc from '@/assets/brand/detail-hood-sea.avif';
-import superKBlack365Src from '@/assets/brand/super-k-black-365.avif';
+import contactDesertSrc from '@/assets/brand/contact-desert-storm.jpg';
 import foundersSuperKSrc from '@/assets/brand/heritage-founders-super-k.jpg';
 import signatureSrc from '@/assets/brand/keraboss-sign.png';
 import blueprintSideSrc from '@/assets/brand/blueprint-side.jpg';
@@ -128,10 +128,10 @@ const heroMediaByKey: Record<
     },
   },
   contact: {
-    src: superKBlack365Src,
+    src: contactDesertSrc,
     alt: {
-      el: 'Timeless Black Keraboss Super K 365 έτοιμο για παρουσίαση.',
-      en: 'Timeless Black Keraboss Super K 365 ready for viewing.',
+      el: 'Keraboss Super K 365 σε Desert Storm έτοιμο για παρουσίαση στην Αθήνα.',
+      en: 'Desert Storm Keraboss Super K 365 ready for viewing in Athens.',
     },
     caption: {
       el: 'Βριλησσού 19, Αθήνα · Εργοστάσιο & Παρουσίαση',
@@ -274,11 +274,15 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
             ) : key === 'contact' ? (
               <a
                 class="button subpage-pill-btn"
-                href={`tel:${data.company.telephone}`}
-                data-cta="contact-hero-phone"
+                href={`mailto:${data.company.email}?subject=${encodeURIComponent(
+                  en
+                    ? 'Keraboss Super K — Viewing / Quotation'
+                    : 'Keraboss Super K — Παρουσίαση / Προσφορά',
+                )}`}
+                data-cta="contact-hero-email"
                 data-magnetic
               >
-                {data.company.telephone}
+                {en ? 'Book a viewing' : 'Κλείσε παρουσίαση'}
               </a>
             ) : (
               <a
@@ -744,7 +748,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
               ))}
             </div>
           </section>
-        ) : key !== 'history' ? (
+        ) : key !== 'history' && key !== 'contact' ? (
           sections.map((section, index) => (
             <section class="public-section stack" id={`section-${index + 1}`} data-reveal>
               <h2 class="type-h3">{section.heading}</h2>
@@ -832,9 +836,13 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
           </section>
         )}
 
-        <!-- Contact Page: Luxury Factory Showroom & Configurator Quote Summary -->
+        <!-- Contact Page: Unified Factory Showroom & Viewing Card (zero duplicate phone/address) -->
         {key === 'contact' && (
-          <section class="contact-showroom-grid" aria-labelledby="contact-showroom-heading">
+          <section
+            id="contact-showroom"
+            class="contact-showroom-grid"
+            aria-labelledby="contact-showroom-heading"
+          >
             <div class="contact-showroom-card" data-reveal>
               <p class="type-micro type-label-wide booking-redirect-eyebrow">
                 {en ? 'FACTORY & SHOWROOM · ATHENS' : 'ΕΡΓΟΣΤΑΣΙΟ & ΠΑΡΟΥΣΙΑΣΗ · ΑΘΗΝΑ'}
@@ -880,30 +888,52 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                 <InquiryForm locale={locale} />
               ) : (
                 <div class="rentals-split-card">
+                  <p class="type-micro type-label-wide subpage-eyebrow">
+                    <span class="subpage-dot" aria-hidden="true"></span>
+                    <span>
+                      {en ? 'BUILT TO ORDER · BY APPOINTMENT' : 'ΚΑΤΑΣΚΕΥΗ ΚΑΤΟΠΙΝ ΠΑΡΑΓΓΕΛΙΑΣ'}
+                    </span>
+                  </p>
                   <h3 class="type-h4">
                     {en
-                      ? 'Arrange a personal viewing or quotation'
-                      : 'Κλείσε προσωπική παρουσίαση ή προσφορά'}
+                      ? 'Visit our Athens workshop or configure your build'
+                      : 'Επίσκεψη στο εργοστάσιο ή διαμόρφωση του δικού σου Super K'}
                   </h3>
                   <p class="type-body text-secondary">
                     {en
-                      ? 'Every Super K is hand-built to order in Athens. Call or email our team directly to confirm specifications, options, and delivery schedule.'
-                      : 'Κάθε Super K κατασκευάζεται χειροποίητα κατόπιν παραγγελίας στην Αθήνα. Κάλεσε ή στείλε email απευθείας στην ομάδα μας για προσφορά, επιλογές και χρόνο παράδοσης.'}
+                      ? 'Every Super K is hand-built in Athens to your exact edition, colour and upholstery choices. Start configuring online or visit us at 19 Vrilissou St. by appointment.'
+                      : 'Κάθε Super K κατασκευάζεται χειροποίητα στην Αθήνα στην έκδοση, το χρώμα και την επένδυση που επιλέγεις. Ξεκίνα τη διαμόρφωση online ή επισκέψου μας στη Βριλησσού 19 κατόπιν ραντεβού.'}
                   </p>
                   <div class="cluster">
                     <a
                       class="button subpage-pill-btn"
-                      href={`tel:${data.company.telephone}`}
-                      data-cta="contact-card-call"
+                      href={pageRoute('configurator', locale).path}
+                      data-cta="contact-to-configurator"
                     >
-                      {en ? 'Call Keraboss' : 'Κάλεσε την Keraboss'}
+                      {en ? 'Build your Super K' : 'Διαμόρφωση Super K'}
                     </a>
                     <a
-                      class="button button--outline subpage-pill-btn"
-                      href={`mailto:${data.company.email}`}
-                      data-cta="contact-card-email"
+                      class="button button--outline subpage-pill-btn booking-btn-inline"
+                      href="https://www.google.com/maps/search/?api=1&query=Vrilissou+19,+11476+Athens,+Greece"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cta="contact-google-maps"
                     >
-                      {en ? 'Send email' : 'Αποστολή email'}
+                      <span>{en ? 'Google Maps' : 'Οδηγίες χάρτη'}</span>
+                      <svg
+                        class="btn-ext-arrow"
+                        viewBox="0 0 16 16"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+                      </svg>
                     </a>
                   </div>
                 </div>

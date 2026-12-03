@@ -28,7 +28,14 @@ const images = await Promise.all(
 const largest = images[images.length - 1]!;
 ---
 
-<div class:list={['media', `media--${ratio}`, 'media--car-right', contain && 'media--contain']}>
+<div
+  class:list={[
+    'media',
+    `media--${ratio}`,
+    src === defaultCar && 'media--car-right',
+    contain && 'media--contain',
+  ]}
+>
   <img
     src={largest.src}
     srcset={images
