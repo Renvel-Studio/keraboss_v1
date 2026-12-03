@@ -382,100 +382,109 @@
   .specs-highlight-val {
     color: var(--text-inverse);
   }
-  .specs-blueprint-sheet {
+  .specs-dossier {
     display: grid;
-    gap: var(--space-lg);
-    padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
-    padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
-    background-color: var(--primitive-blueprint-navy);
-    color: var(--text-inverse);
-    border-block: var(--border-width-subtle) solid
-      color-mix(in srgb, var(--primitive-white) 14%, transparent);
-    border-inline: var(--border-width-subtle) solid
-      color-mix(in srgb, var(--primitive-white) 14%, transparent);
-    border-start-start-radius: var(--radius-card);
-    border-start-end-radius: var(--radius-card);
-    border-end-start-radius: var(--radius-card);
-    border-end-end-radius: var(--radius-card);
+    gap: clamp(2rem, 4.5vw, 3.5rem);
   }
-  .specs-blueprint-head {
+  .specs-groups {
     display: grid;
-    gap: var(--space-xs);
+    gap: clamp(2.25rem, 5vw, 4rem);
   }
-  .specs-blueprint-eyebrow {
-    color: var(--action-primary);
-    font-weight: 700;
-    letter-spacing: var(--tracking-wide);
-  }
-  .specs-blueprint-title {
-    color: var(--text-inverse);
-  }
-  .specs-blueprint-grid {
+  .specs-group {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-md);
+    gap: clamp(1.25rem, 3vw, 2.75rem);
+    align-items: start;
+    padding-block-start: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-block-start: var(--border-subtle);
   }
-  .specs-blueprint-card {
+  .specs-group-head {
     display: grid;
-    gap: var(--space-xs);
+    gap: 0.45rem;
+    align-content: start;
+  }
+  .specs-group-rule {
+    display: block;
+    inline-size: 2.25rem;
+    block-size: 0.16rem;
+    background-color: var(--action-primary);
+    margin-block-end: 0.35rem;
+  }
+  .specs-group-sub {
+    max-inline-size: 32ch;
+  }
+  .specs-ledger {
+    display: grid;
     margin-block: 0;
     margin-inline: 0;
-    padding-block: var(--space-md);
-    padding-inline: var(--space-md);
-    background-color: color-mix(in srgb, var(--primitive-white) 3%, transparent);
-    border-block: var(--border-width-subtle) solid
-      color-mix(in srgb, var(--primitive-white) 14%, transparent);
-    border-inline: var(--border-width-subtle) solid
-      color-mix(in srgb, var(--primitive-white) 14%, transparent);
-    border-start-start-radius: var(--radius-control);
-    border-start-end-radius: var(--radius-control);
-    border-end-start-radius: var(--radius-control);
-    border-end-end-radius: var(--radius-control);
+    border-block-start: var(--border-subtle);
   }
-  .specs-blueprint-frame {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
-    overflow-inline: clip;
-    overflow-block: clip;
+  .specs-ledger-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block: 1rem;
+    padding-inline: 0.5rem;
+    border-block-end: var(--border-subtle);
+    transition-property: background-color;
+    transition-duration: 0.22s;
   }
-  .specs-blueprint-card--wide .specs-blueprint-frame {
-    aspect-ratio: 22 / 10;
+  .specs-ledger-row:hover {
+    background-color: color-mix(in srgb, var(--surface-soft) 72%, transparent);
   }
-  .specs-blueprint-frame img {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: contain;
+  .specs-ledger-key {
+    font-weight: 500;
   }
-  .specs-blueprint-cap {
-    color: color-mix(in srgb, var(--primitive-white) 72%, transparent);
-    letter-spacing: 0.08em;
+  .specs-ledger-val {
+    margin-block: 0;
+    margin-inline: 0;
     font-weight: 700;
+    color: var(--text-primary);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
   }
-  .specs-table-grid {
+  .specs-dossier-footer {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-md);
-    margin-block: 0;
-    margin-inline: 0;
+    padding-block-start: var(--space-lg);
+    border-block-start: var(--border-subtle);
   }
-  .specs-table-cell {
+  .specs-dossier-links {
+    gap: var(--space-lg);
+  }
+  .specs-ref-link {
+    color: var(--text-primary);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border-block-end: var(--border-width-default) solid var(--border-color-strong);
+    padding-block-end: 0.18rem;
+    transition-property: border-color, color;
+    transition-duration: 0.22s;
+  }
+  .specs-ref-link:hover {
+    border-block-end-color: var(--action-primary);
+  }
+
+  /* Super K Model & Rentals Fleet Pillars (zero boxes, hairline rhythm) */
+  .model-pillars,
+  .rentals-fleet-pillars {
     display: grid;
-    gap: 0.2rem;
-    padding-block: var(--space-sm);
-    padding-inline: var(--space-md);
-    background-color: var(--surface-soft);
-    border-block: var(--border-subtle);
-    border-inline: var(--border-subtle);
-    border-start-start-radius: var(--radius-control);
-    border-start-end-radius: var(--radius-control);
-    border-end-start-radius: var(--radius-control);
-    border-end-end-radius: var(--radius-control);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.25rem);
+    padding-block-start: clamp(2rem, 4vw, 3rem);
+    border-block-start: var(--border-subtle);
   }
-  .specs-table-cell dd {
-    margin-block: 0;
-    margin-inline: 0;
-    font-weight: 600;
+  .rentals-fleet-pillars {
+    scroll-margin-block-start: 6rem;
+  }
+  .model-pillar {
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+    justify-items: start;
   }
 
   /* Editorial Media Gallery + Native Lightbox (/media) */
@@ -772,15 +781,18 @@
     .rentals-split-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .specs-blueprint-grid {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    }
-    .specs-blueprint-card--wide {
-      grid-column: span 2;
-    }
   }
 
   @media (width >= 56rem) {
+    .specs-group {
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    }
+    .specs-ledger {
+      border-block-start: none;
+    }
+    .specs-ledger-row:first-child {
+      padding-block-start: 0.25rem;
+    }
     .subpage-hero {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     }
@@ -792,6 +804,12 @@
     }
     .contact-showroom-grid {
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+    .model-pillars {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .rentals-fleet-pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }

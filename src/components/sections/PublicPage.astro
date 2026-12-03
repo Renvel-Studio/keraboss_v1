@@ -13,23 +13,21 @@ import HomeShowcase from './HomeShowcase.astro';
 import InquiryForm from './InquiryForm.astro';
 import MediaGallery from './MediaGallery.astro';
 import '@/styles/pages/subpages.css';
-import editionSummerSrc from '@/assets/brand/edition-summer.jpg';
-import editionMediumSrc from '@/assets/brand/edition-365-medium.jpg';
-import editionLongSrc from '@/assets/brand/edition-365-long.jpg';
+import editionSummerSrc from '@/assets/brand/model-edition-summer.jpg';
+import editionMediumSrc from '@/assets/brand/model-edition-medium.avif';
+import editionLongSrc from '@/assets/brand/model-edition-long.avif';
 import coastalBlackSrc from '@/assets/brand/coastal-black.avif';
 import gallery365SideSrc from '@/assets/brand/gallery-365-side.avif';
 import gallerySemiOpenSrc from '@/assets/brand/gallery-semi-open.avif';
 import nafplioFoundersSrc from '@/assets/brand/nafplio-founders.avif';
-import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
-import closingSeaSrc from '@/assets/brand/closing-summer-yellow.avif';
+import rentalsHeroSrc from '@/assets/brand/rentals-hero-sounion.jpg';
+import rentalsCardSrc from '@/assets/brand/rentals-card-tinos.jpg';
+import mediaHeroSrc from '@/assets/brand/media-hero-black-365.jpg';
 import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
-import detailHoodSeaSrc from '@/assets/brand/detail-hood-sea.avif';
+import faqHeroSrc from '@/assets/brand/faq-hero-desert-back.jpg';
 import contactDesertSrc from '@/assets/brand/contact-desert-storm.jpg';
-import foundersSuperKSrc from '@/assets/brand/heritage-founders-super-k.jpg';
+import foundersSuperKSrc from '@/assets/brand/founders-stella-super-k.jpg';
 import signatureSrc from '@/assets/brand/keraboss-sign.png';
-import blueprintSideSrc from '@/assets/brand/blueprint-side.jpg';
-import blueprintFrontSrc from '@/assets/brand/blueprint-front.jpg';
-import blueprintTopSrc from '@/assets/brand/blueprint-top.jpg';
 
 const { page } = Astro.props as { page: PublicPage };
 const { key, locale, heading, intro, sections } = page.data;
@@ -84,10 +82,10 @@ const heroMediaByKey: Record<
     },
   },
   rentals: {
-    src: nafplioBourtziSrc,
+    src: rentalsHeroSrc,
     alt: {
-      el: 'Κίτρινο Keraboss Super K μπροστά στη θάλασσα και το Μπούρτζι στο Ναύπλιο.',
-      en: 'Highway Yellow Keraboss Super K beside the sea and Bourtzi fortress in Nafplio.',
+      el: 'Παραλία Σουνίου και Ναός του Ποσειδώνα στην Αθηναϊκή Ριβιέρα.',
+      en: 'Cape Sounion beach and Temple of Poseidon along the Athens Riviera.',
     },
     caption: {
       el: 'Rent a Keraboss · Αθήνα, Ριβιέρα & Ελληνικά Νησιά',
@@ -95,10 +93,10 @@ const heroMediaByKey: Record<
     },
   },
   media: {
-    src: closingSeaSrc,
+    src: mediaHeroSrc,
     alt: {
-      el: 'Κίτρινο Keraboss Super K στην παραλία του Ναυπλίου.',
-      en: 'Highway Yellow Keraboss Super K at the Nafplio waterfront.',
+      el: 'Timeless Black Keraboss Super K 365 σε υπαίθρια παρουσίαση.',
+      en: 'Timeless Black Keraboss Super K 365 exterior showcase.',
     },
     caption: {
       el: 'Φωτογραφικό αρχείο Keraboss Super K',
@@ -117,10 +115,10 @@ const heroMediaByKey: Record<
     },
   },
   faq: {
-    src: detailHoodSeaSrc,
+    src: faqHeroSrc,
     alt: {
-      el: 'Κοντινή λήψη καπό και εμβλήματος του Keraboss Super K δίπλα στη θάλασσα.',
-      en: 'Close-up of the Keraboss Super K bonnet and badge by the sea.',
+      el: 'Πίσω λήψη τριών τετάρτων του Keraboss Super K 365 σε Desert Storm.',
+      en: 'Rear three-quarter view of the Desert Storm Keraboss Super K 365.',
     },
     caption: {
       el: 'Χειροποίητη κατασκευή στην Αθήνα · M1 / Μ.Ο.Ι.Κ.',
@@ -142,45 +140,67 @@ const heroMediaByKey: Record<
 
 const heroMedia = heroMediaByKey[key];
 
-const [
-  editionSummer,
-  editionMedium,
-  editionLong,
-  nafplioBourtzi,
-  foundersPortrait,
-  signatureImg,
-  specsBpSide,
-  specsBpFront,
-  specsBpTop,
-] = await Promise.all([
-  key === 'model'
-    ? getImage({ src: editionSummerSrc, width: 760, format: 'webp', quality: 84 })
-    : Promise.resolve(null),
-  key === 'model'
-    ? getImage({ src: editionMediumSrc, width: 760, format: 'webp', quality: 84 })
-    : Promise.resolve(null),
-  key === 'model'
-    ? getImage({ src: editionLongSrc, width: 760, format: 'webp', quality: 84 })
-    : Promise.resolve(null),
-  key === 'rentals'
-    ? getImage({ src: nafplioBourtziSrc, width: 900, format: 'webp', quality: 84 })
-    : Promise.resolve(null),
-  key === 'history'
-    ? getImage({ src: foundersSuperKSrc, width: 960, format: 'webp', quality: 86 })
-    : Promise.resolve(null),
-  key === 'history'
-    ? getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 90 })
-    : Promise.resolve(null),
-  key === 'specs'
-    ? getImage({ src: blueprintSideSrc, width: 696, format: 'webp', quality: 90 })
-    : Promise.resolve(null),
-  key === 'specs'
-    ? getImage({ src: blueprintFrontSrc, width: 348, format: 'webp', quality: 90 })
-    : Promise.resolve(null),
-  key === 'specs'
-    ? getImage({ src: blueprintTopSrc, width: 553, format: 'webp', quality: 90 })
-    : Promise.resolve(null),
-]);
+const [editionSummer, editionMedium, editionLong, nafplioBourtzi, foundersPortrait, signatureImg] =
+  await Promise.all([
+    key === 'model'
+      ? getImage({ src: editionSummerSrc, width: 760, format: 'webp', quality: 84 })
+      : Promise.resolve(null),
+    key === 'model'
+      ? getImage({ src: editionMediumSrc, width: 760, format: 'webp', quality: 84 })
+      : Promise.resolve(null),
+    key === 'model'
+      ? getImage({ src: editionLongSrc, width: 760, format: 'webp', quality: 84 })
+      : Promise.resolve(null),
+    key === 'rentals'
+      ? getImage({ src: rentalsCardSrc, width: 960, format: 'webp', quality: 86 })
+      : Promise.resolve(null),
+    key === 'history'
+      ? getImage({ src: foundersSuperKSrc, width: 960, format: 'webp', quality: 86 })
+      : Promise.resolve(null),
+    key === 'history'
+      ? getImage({ src: signatureSrc, width: 320, format: 'webp', quality: 90 })
+      : Promise.resolve(null),
+  ]);
+
+const specById = new Map(data.specifications.map((item) => [item.id, item]));
+const pickSpecs = (ids: string[]) =>
+  ids
+    .map((id) => specById.get(id))
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const specGroups = [
+  {
+    id: 'powertrain',
+    title: en ? 'Powertrain & Transmission' : 'Κινητήρας & Μετάδοση',
+    subtitle: en
+      ? 'Petrol engine architecture and 5-speed automatic & sequential gearbox.'
+      : 'Αρχιτεκτονική κινητήρα βενζίνης και αυτόματο / σειριακό κιβώτιο 5 σχέσεων.',
+    items: pickSpecs([
+      'engine-manufacturer',
+      'engine-displacement',
+      'engine-power',
+      'fuel',
+      'transmission',
+      'tank-capacity',
+    ]),
+  },
+  {
+    id: 'dimensions',
+    title: en ? 'Dimensions & Classification' : 'Διαστάσεις & Ταξινόμηση',
+    subtitle: en
+      ? 'Compact footprint engineered for island roads and city agility.'
+      : 'Συμπαγείς αναλογίες σχεδιασμένες για νησιωτικές διαδρομές και ευελιξία.',
+    items: pickSpecs(['length', 'width', 'height', 'wheelbase', 'seats', 'vehicle-category']),
+  },
+  {
+    id: 'safety',
+    title: en ? 'Braking & Electronic Systems' : 'Πέδηση & Συστήματα Ασφαλείας',
+    subtitle: en
+      ? 'Active stability and braking architecture calibrated for all-season confidence.'
+      : 'Ενεργητικά συστήματα ευστάθειας και πέδησης για ασφάλεια κάθε εποχή.',
+    items: pickSpecs(['front-brakes', 'rear-brakes', 'electronic-systems']),
+  },
+];
 
 const editionPhotoMap = {
   'summer-edition': editionSummer,
@@ -239,28 +259,21 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
           <div class="cluster">
             {key === 'rentals' ? (
               <a
-                class="button subpage-pill-btn booking-btn-inline"
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta="rentals-hero-booking"
+                class="button subpage-pill-btn"
+                href="#fleet-inquiry"
+                data-cta="rentals-hero-fleet"
                 data-magnetic
               >
-                <span>{en ? 'Book your ride online' : 'Κάνε κράτηση online'}</span>
-                <svg
-                  class="btn-ext-arrow"
-                  viewBox="0 0 16 16"
-                  width="14"
-                  height="14"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
-                </svg>
+                {en ? 'Request a quote' : 'Ζήτησε προσφορά'}
+              </a>
+            ) : key === 'model' ? (
+              <a
+                class="button subpage-pill-btn"
+                href="#model-editions"
+                data-cta="model-explore-editions"
+                data-magnetic
+              >
+                {en ? 'Explore editions' : 'Δες τις εκδόσεις'}
               </a>
             ) : key === 'configurator' ? (
               <a
@@ -466,8 +479,8 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                   height={nafplioBourtzi.attributes.height}
                   alt={
                     en
-                      ? 'Highway Yellow Keraboss Super K at the Nafplio waterfront.'
-                      : 'Κίτρινο Keraboss Super K στην παραλία του Ναυπλίου.'
+                      ? 'Highway Yellow Keraboss Super K overlooking Tinos town and harbour.'
+                      : 'Κίτρινο Keraboss Super K με θέα τη Χώρα και το λιμάνι της Τήνου.'
                   }
                   loading="lazy"
                   decoding="async"
@@ -476,36 +489,62 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
             </section>
 
             <section
-              class="rentals-split-grid"
-              aria-label={en ? 'Rental programs' : 'Προγράμματα ενοικίασης'}
+              id="fleet-inquiry"
+              class="rentals-fleet-pillars"
+              aria-labelledby="rentals-fleet-heading"
             >
-              <article class="rentals-split-card" data-reveal>
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
                 <p class="type-micro type-label-wide subpage-eyebrow">
-                  <span class="subpage-dot" aria-hidden="true"></span>
-                  <span>{en ? 'PRIVATE DRIVERS' : 'ΙΔΙΩΤΕΣ & ΕΠΙΣΚΕΠΤΕΣ'}</span>
-                </p>
-                <h2 class="type-h4">
-                  {en ? 'Daily & weekend escapes.' : 'Ημερήσιες & διήμερες αποδράσεις.'}
-                </h2>
-                <p class="type-body text-secondary">
-                  {en
-                    ? 'Drive the 4-seat hand-built Super K from central Athens to the Riviera and Cape Sounion — open-air in summer, enclosed 365 days a year.'
-                    : 'Οδήγησε το 4θέσιο χειροποίητο Super K από το κέντρο της Αθήνας έως τη Ριβιέρα και το Σούνιο — ανοιχτό το καλοκαίρι, 365 μέρες τον χρόνο.'}
-                </p>
-              </article>
-              <article class="rentals-split-card" data-reveal>
-                <p class="type-micro type-label-wide subpage-eyebrow">
-                  <span class="subpage-dot" aria-hidden="true"></span>
                   <span>{en ? 'RENT-A-CAR & ISLAND FLEETS' : 'ΕΠΑΓΓΕΛΜΑΤΙΕΣ & ΝΗΣΙΑ'}</span>
                 </p>
-                <h2 class="type-h4">
-                  {en ? 'Stand-out fleet vehicles.' : 'Όχημα-μαγνήτης για στόλους Rent a Car.'}
+                <h2 id="rentals-fleet-heading" class="type-h4">
+                  {en
+                    ? 'Engineered to stand out in rental fleets.'
+                    : 'Όχημα-μαγνήτης για στόλους Rent a Car.'}
                 </h2>
                 <p class="type-body text-secondary">
                   {en
                     ? 'Built with a galvanized chassis, corrosion-resistant fiberglass body, and modular 365 accessories engineered specifically for high-demand island destinations.'
                     : 'Γαλβανισμένο πλαίσιο, πολυεστερικό αμάξωμα ανθεκτικό στη θάλασσα και modular εξοπλισμός 365 — σχεδιασμένο για νησιωτικούς προορισμούς υψηλής ζήτησης.'}
                 </p>
+                <p class="type-caption text-secondary">
+                  {data.claims.find((c) => c.id === 'identity')!.data.text[locale]}
+                </p>
+                <a class="specs-ref-link type-micro" href={pageRoute('specs', locale).path}>
+                  {en ? 'Technical specifications →' : 'Τεχνικά χαρακτηριστικά →'}
+                </a>
+              </article>
+
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <p class="type-micro type-label-wide subpage-eyebrow">
+                  <span>{en ? 'COMMERCIAL PROPOSAL' : 'ΕΜΠΟΡΙΚΗ ΠΡΟΤΑΣΗ'}</span>
+                </p>
+                <h2 class="type-h4">
+                  {en ? 'Discuss your fleet requirements.' : 'Συζήτησε τις ανάγκες του στόλου σου.'}
+                </h2>
+                <p class="type-body text-secondary">
+                  {en
+                    ? 'Configuration, delivery timeline and commercial terms are tailored to each enquiry. Contact Keraboss directly to discuss fleet size, intended use and preferred equipment.'
+                    : 'Η διαμόρφωση, ο χρόνος παράδοσης και οι εμπορικοί όροι προσαρμόζονται σε κάθε αίτημα. Επικοινώνησε απευθείας με την Keraboss για αριθμό οχημάτων, χρήση και εξοπλισμό.'}
+                </p>
+                <div class="specs-dossier-links cluster">
+                  <a
+                    class="specs-ref-link type-micro"
+                    href={pageRoute('contact', locale).path}
+                    data-cta="rentals-fleet-contact"
+                  >
+                    {en ? 'Contact Keraboss →' : 'Επικοινωνία με την Keraboss →'}
+                  </a>
+                  <a
+                    class="specs-ref-link type-micro"
+                    href={pageRoute('configurator', locale).path}
+                    data-cta="rentals-fleet-configurator"
+                  >
+                    {en ? 'Configure Super K →' : 'Διαμόρφωση Super K →'}
+                  </a>
+                </div>
               </article>
             </section>
           </>
@@ -529,184 +568,175 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
           </section>
         )}
 
-        <!-- Model Page: 3 Editions & Official Pricing -->
+        <!-- Model Page: 3 Editions & Official Pricing + 3-Pillar Architectural Story -->
         {key === 'model' && (
-          <section class="stack" aria-labelledby="model-editions-heading">
-            <div class="subpage-section-head">
-              <p class="type-micro type-label-wide subpage-eyebrow">
-                <span class="subpage-dot" aria-hidden="true"></span>
-                <span>{en ? 'MODULAR EDITIONS' : 'MODULAR ΕΚΔΟΣΕΙΣ'}</span>
-              </p>
-              <h2 id="model-editions-heading" class="type-h3">
-                {en ? 'Editions & published pricing' : 'Εκδόσεις & δημοσιευμένες τιμές'}
-              </h2>
-            </div>
-            <div class="edition-pricing-grid">
-              {EDITION_PRICING.map((edition) => {
-                const photo = editionPhotoMap[edition.id];
-                return (
-                  <article class="edition-pricing-card" data-reveal>
-                    {photo && (
-                      <div class="edition-pricing-media" data-curtain-reveal>
-                        <img
-                          src={photo.src}
-                          width={photo.attributes.width}
-                          height={photo.attributes.height}
-                          alt={edition.name}
-                          loading="lazy"
-                          decoding="async"
-                        />
+          <>
+            <section id="model-editions" class="stack" aria-labelledby="model-editions-heading">
+              <div class="subpage-section-head">
+                <p class="type-micro type-label-wide subpage-eyebrow">
+                  <span class="subpage-dot" aria-hidden="true"></span>
+                  <span>{en ? 'MODULAR EDITIONS' : 'MODULAR ΕΚΔΟΣΕΙΣ'}</span>
+                </p>
+                <h2 id="model-editions-heading" class="type-h3">
+                  {en ? 'Editions & published pricing' : 'Εκδόσεις & δημοσιευμένες τιμές'}
+                </h2>
+              </div>
+              <div class="edition-pricing-grid">
+                {EDITION_PRICING.map((edition) => {
+                  const photo = editionPhotoMap[edition.id];
+                  return (
+                    <article class="edition-pricing-card" data-reveal>
+                      {photo && (
+                        <div class="edition-pricing-media" data-curtain-reveal>
+                          <img
+                            src={photo.src}
+                            width={photo.attributes.width}
+                            height={photo.attributes.height}
+                            alt={edition.name}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      )}
+                      <div class="edition-pricing-body stack stack--tight">
+                        <span class="edition-price-tag type-caption">{edition.price[locale]}</span>
+                        <h3 class="type-h5">{edition.name}</h3>
+                        <p class="type-caption text-secondary">{edition.summary[locale]}</p>
+                        <ul class="edition-includes type-caption text-secondary">
+                          {edition.includes[locale].map((item) => (
+                            <li>{item}</li>
+                          ))}
+                        </ul>
+                        <a
+                          href={`${pageRoute('configurator', locale).path}?edition=${edition.id}`}
+                          data-cta={`model-edition-${edition.id}`}
+                        >
+                          {en ? 'Select this edition →' : 'Επιλογή έκδοσης →'}
+                        </a>
                       </div>
-                    )}
-                    <div class="edition-pricing-body stack stack--tight">
-                      <span class="edition-price-tag type-caption">{edition.price[locale]}</span>
-                      <h3 class="type-h5">{edition.name}</h3>
-                      <p class="type-caption text-secondary">{edition.summary[locale]}</p>
-                      <ul class="edition-includes type-caption text-secondary">
-                        {edition.includes[locale].map((item) => (
-                          <li>{item}</li>
-                        ))}
-                      </ul>
-                      <a
-                        href={`${pageRoute('configurator', locale).path}?edition=${edition.id}`}
-                        data-cta={`model-edition-${edition.id}`}
-                      >
-                        {en ? 'Configure this edition →' : 'Διαμόρφωση έκδοσης →'}
-                      </a>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-            <p class="type-caption text-secondary">
-              {en
-                ? 'Published prices exclude VAT. Confirm final equipment and quotation directly with Keraboss.'
-                : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Επιβεβαίωσε τον τελικό εξοπλισμό και προσφορά με την Keraboss.'}
-            </p>
-          </section>
-        )}
-
-        <!-- Specs Page: Architectural 3-View CAD Blueprint Plate + Specification Grid -->
-        {key === 'specs' && specsBpSide && specsBpFront && specsBpTop && (
-          <section
-            class="specs-blueprint-sheet"
-            aria-labelledby="specs-blueprint-heading"
-            data-reveal
-          >
-            <div class="specs-blueprint-head">
-              <p class="type-micro type-label-wide specs-blueprint-eyebrow">
-                <span>
-                  {en
-                    ? 'KERABOSS SUPER K · ORTHOGRAPHIC CAD BLUEPRINTS'
-                    : 'KERABOSS SUPER K · ΟΡΘΟΓΡΑΦΙΚΑ ΣΧΕΔΙΑ CAD'}
-                </span>
-              </p>
-              <h2 id="specs-blueprint-heading" class="type-h3 specs-blueprint-title">
+                    </article>
+                  );
+                })}
+              </div>
+              <p class="type-caption text-secondary">
                 {en
-                  ? 'Dimensions & architectural geometry'
-                  : 'Διαστάσεις & αρχιτεκτονική γεωμετρία'}
-              </h2>
-            </div>
+                  ? 'Published prices exclude VAT. Confirm final equipment and quotation directly with Keraboss.'
+                  : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Επιβεβαίωσε τον τελικό εξοπλισμό και προσφορά με την Keraboss.'}
+              </p>
+            </section>
 
-            <div class="specs-blueprint-grid">
-              <figure class="specs-blueprint-card specs-blueprint-card--wide">
-                <div class="specs-blueprint-frame">
-                  <img
-                    src={specsBpSide.src}
-                    width={specsBpSide.attributes.width}
-                    height={specsBpSide.attributes.height}
-                    alt={
-                      en
-                        ? 'Keraboss Super K orthographic CAD side elevation showing 3334 mm length and 1700 mm height.'
-                        : 'Ορθογραφικό σχέδιο CAD πλαϊνής όψης του Keraboss Super K με μήκος 3334 mm και ύψος 1700 mm.'
-                    }
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="type-micro specs-blueprint-cap">
-                  {en ? 'SIDE ELEVATION · 3334 × 1700 MM' : 'ΠΛΑΪΝΗ ΟΨΗ · 3334 × 1700 MM'}
-                </figcaption>
-              </figure>
+            <section
+              class="model-pillars"
+              aria-label={en ? 'About the Keraboss Super K' : 'Σχετικά με το Keraboss Super K'}
+            >
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <h2 class="type-h4">
+                  {en ? 'Hand-built architecture' : 'Χειροποίητη αρχιτεκτονική'}
+                </h2>
+                <p class="type-body text-secondary">
+                  {data.claims.find((c) => c.id === 'identity')!.data.text[locale]}
+                </p>
+                <p class="type-caption text-secondary">
+                  {data.claims.find((c) => c.id === 'limited-production')!.data.text[locale]}
+                </p>
+                <a class="specs-ref-link type-micro" href={pageRoute('specs', locale).path}>
+                  {en ? 'Technical specifications →' : 'Τεχνικά χαρακτηριστικά →'}
+                </a>
+              </article>
 
-              <figure class="specs-blueprint-card">
-                <div class="specs-blueprint-frame">
-                  <img
-                    src={specsBpFront.src}
-                    width={specsBpFront.attributes.width}
-                    height={specsBpFront.attributes.height}
-                    alt={
-                      en
-                        ? 'Keraboss Super K orthographic CAD front elevation showing 1450 mm track width.'
-                        : 'Ορθογραφικό σχέδιο CAD εμπρόσθιας όψης του Keraboss Super K με πλάτος 1450 mm.'
-                    }
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="type-micro specs-blueprint-cap">
-                  {en ? 'FRONT ELEVATION · 1450 MM' : 'ΕΜΠΡΟΣΘΙΑ ΟΨΗ · 1450 MM'}
-                </figcaption>
-              </figure>
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <h2 class="type-h4">{en ? 'Made in Athens' : 'Κατασκευή στην Αθήνα'}</h2>
+                <p class="type-body text-secondary">
+                  {data.claims.find((c) => c.id === 'manufacture-country')!.data.text[locale]}
+                </p>
+                <p class="type-caption text-secondary">
+                  {data.claims.find((c) => c.id === 'athens-base')!.data.text[locale]}
+                </p>
+                <a class="specs-ref-link type-micro" href={pageRoute('history', locale).path}>
+                  {en ? 'Construction & story →' : 'Κατασκευή & ιστορία →'}
+                </a>
+              </article>
 
-              <figure class="specs-blueprint-card">
-                <div class="specs-blueprint-frame">
-                  <img
-                    src={specsBpTop.src}
-                    width={specsBpTop.attributes.width}
-                    height={specsBpTop.attributes.height}
-                    alt={
-                      en
-                        ? 'Keraboss Super K orthographic CAD top plan view showing roof and roll-cage structure.'
-                        : 'Ορθογραφικό σχέδιο CAD κάτοψης του Keraboss Super K με οροφή και roll-cage.'
-                    }
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption class="type-micro specs-blueprint-cap">
-                  {en ? 'TOP PLAN · ROOF & ROLL-CAGE' : 'ΚΑΤΟΨΗ · ΟΡΟΦΗ & ROLL-CAGE'}
-                </figcaption>
-              </figure>
-            </div>
-          </section>
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <h2 class="type-h4">{en ? 'Discover it in person' : 'Γνώρισέ το από κοντά'}</h2>
+                <p class="type-body text-secondary">
+                  {en
+                    ? 'Every Super K is built to order with your choice of cabin geometry, roof enclosure, exterior finish and upholstery.'
+                    : 'Κάθε Super K κατασκευάζεται κατόπιν παραγγελίας με την επιλογή σου σε καμπίνα, οροφή, χρώμα και επένδυση.'}
+                </p>
+                <p class="type-caption text-secondary">
+                  {en
+                    ? 'Arrange a private visit at our Athens workshop to inspect the Super K up close.'
+                    : 'Κλείσε προσωπικό ραντεβού στο εργοστάσιό μας στην Αθήνα για να δεις το Super K από κοντά.'}
+                </p>
+                <a class="specs-ref-link type-micro" href={pageRoute('contact', locale).path}>
+                  {en ? 'Contact Keraboss →' : 'Επικοινωνία & ραντεβού →'}
+                </a>
+              </article>
+            </section>
+          </>
         )}
 
-        <!-- Specs Page: Full Architectural Specification Grid -->
+        <!-- Specs Page: Luxury Architectural Technical Dossier (grouped hairline ledger, zero boxes) -->
         {key === 'specs' && (
           <section
-            class="stack"
+            class="specs-dossier"
             aria-label={en ? 'Super K specification values' : 'Τιμές χαρακτηριστικών Super K'}
           >
             <div class="subpage-section-head">
               <p class="type-micro type-label-wide subpage-eyebrow">
                 <span class="subpage-dot" aria-hidden="true"></span>
-                <span>{en ? 'COMPLETE TECHNICAL SHEET' : 'ΠΛΗΡΕΣ ΤΕΧΝΙΚΟ ΔΕΛΤΙΟ'}</span>
+                <span>{en ? 'COMPLETE TECHNICAL DOSSIER' : 'ΠΛΗΡΕΣ ΤΕΧΝΙΚΟ ΔΕΛΤΙΟ'}</span>
               </p>
               <h2 class="type-h3">
                 {en ? 'Published technical specifications' : 'Δημοσιευμένα τεχνικά χαρακτηριστικά'}
               </h2>
             </div>
-            <dl class="specs-table-grid">
-              {data.specifications.map(({ data: spec }) => (
-                <div class="specs-table-cell" data-reveal>
-                  <dt class="type-micro text-secondary">{spec.label[locale]}</dt>
-                  <dd class="type-body">
-                    {localizedValue(spec.value, locale)} {spec.unit}
-                  </dd>
+
+            <div class="specs-groups">
+              {specGroups.map((group) => (
+                <div class="specs-group" data-reveal>
+                  <div class="specs-group-head">
+                    <span class="specs-group-rule" aria-hidden="true"></span>
+                    <h3 class="type-h4">{group.title}</h3>
+                    <p class="type-caption text-secondary specs-group-sub">{group.subtitle}</p>
+                  </div>
+
+                  <dl class="specs-ledger">
+                    {group.items.map(({ data: spec }) => (
+                      <div class="specs-ledger-row">
+                        <dt class="type-body text-secondary specs-ledger-key">
+                          {spec.label[locale]}
+                        </dt>
+                        <dd class="type-body specs-ledger-val">
+                          {localizedValue(spec.value, locale)}
+                          {spec.unit ? ` ${spec.unit}` : ''}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               ))}
-            </dl>
-            <p class="type-caption reading text-secondary">
-              {en
-                ? 'Values are from the company’s published model tables. Confirm final specifications and equipment for your order directly with Keraboss.'
-                : 'Οι τιμές προέρχονται από τους δημοσιευμένους πίνακες του μοντέλου. Επιβεβαίωσε τα τελικά χαρακτηριστικά και τον εξοπλισμό της παραγγελίας απευθείας με την Keraboss.'}
-            </p>
-            <div>
-              <a href={en ? 'https://keraboss.com/en/super-k-2/' : 'https://keraboss.com/super-k/'}>
-                {en ? 'Company model reference' : 'Εταιρική αναφορά μοντέλου'}
-              </a>
             </div>
+
+            <footer class="specs-dossier-footer">
+              <p class="type-caption reading text-secondary">
+                {en
+                  ? 'Values are from the company’s published model tables. Confirm final specifications and equipment for your order directly with Keraboss.'
+                  : 'Οι τιμές προέρχονται από τους δημοσιευμένους πίνακες του μοντέλου. Επιβεβαίωσε τα τελικά χαρακτηριστικά και τον εξοπλισμό της παραγγελίας απευθείας με την Keraboss.'}
+              </p>
+              <div class="specs-dossier-links cluster">
+                <a class="specs-ref-link type-micro" href={pageRoute('model', locale).path}>
+                  {names.model} →
+                </a>
+                <a class="specs-ref-link type-micro" href={pageRoute('contact', locale).path}>
+                  {names.contact} →
+                </a>
+              </div>
+            </footer>
           </section>
         )}
 
@@ -748,7 +778,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
               ))}
             </div>
           </section>
-        ) : key !== 'history' && key !== 'contact' ? (
+        ) : !['history', 'contact', 'specs', 'model', 'rentals'].includes(key) ? (
           sections.map((section, index) => (
             <section class="public-section stack" id={`section-${index + 1}`} data-reveal>
               <h2 class="type-h3">{section.heading}</h2>
@@ -943,7 +973,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
         )}
 
         <!-- Unified Minimal Subpage Closing CTA (Single Focused Action) -->
-        {key !== 'contact' && key !== 'configurator' && (
+        {!['contact', 'configurator', 'model', 'rentals'].includes(key) && (
           <section class="subpage-closing-cta" data-reveal>
             <div class="stack stack--tight">
               <h2 class="type-h3">

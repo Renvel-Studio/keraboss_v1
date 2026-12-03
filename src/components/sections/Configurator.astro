@@ -2,9 +2,9 @@
 import { getImage } from 'astro:assets';
 import { publicContent, type Locale } from '@/lib/content';
 import { EDITION_PRICING } from '@/data/brand-showcase';
-import gallerySummerFrontSrc from '@/assets/brand/gallery-summer-front.avif';
-import gallerySemiOpenSrc from '@/assets/brand/gallery-semi-open.avif';
-import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
+import gallerySummerFrontSrc from '@/assets/brand/atelier-summer.avif';
+import gallerySemiOpenSrc from '@/assets/brand/atelier-medium.avif';
+import gallery365FrontSrc from '@/assets/brand/atelier-long.avif';
 
 const { locale } = Astro.props as { locale: Locale };
 const { paints, company } = await publicContent();

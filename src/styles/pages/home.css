@@ -786,7 +786,7 @@
     padding-block-end: var(--space-xl);
   }
   .home-closing-media {
-    block-size: clamp(24rem, 68dvh, 48rem);
+    aspect-ratio: 16 / 9;
     inline-size: 100%;
     overflow-inline: clip;
     overflow-block: clip;
@@ -796,6 +796,7 @@
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
+    object-position: 56% 52%;
   }
   .home-closing-footnote {
     padding-block-start: var(--space-xs);
@@ -871,6 +872,10 @@
     }
     .home-story-intro-grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+    .home-closing-media {
+      aspect-ratio: auto;
+      block-size: clamp(24rem, 64dvh, 44rem);
     }
   }
 

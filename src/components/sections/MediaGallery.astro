@@ -1,18 +1,18 @@
 ---
 import { getImage } from 'astro:assets';
 import type { Locale } from '@/lib/content';
-import closingSeaSrc from '@/assets/brand/closing-summer-yellow.avif';
-import coastalBlackSrc from '@/assets/brand/coastal-black.avif';
-import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
-import detailHoodSeaSrc from '@/assets/brand/detail-hood-sea.avif';
 import gallerySummerFrontSrc from '@/assets/brand/gallery-summer-front.avif';
 import gallerySummerProfileSrc from '@/assets/brand/gallery-summer-profile.avif';
-import gallerySemiOpenSrc from '@/assets/brand/gallery-semi-open.avif';
-import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
+import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
 import gallery365ProfileSrc from '@/assets/brand/gallery-365-profile.avif';
-import gallery365SideSrc from '@/assets/brand/gallery-365-side.avif';
 import galleryRearDetailSrc from '@/assets/brand/gallery-rear-detail.avif';
-import superKBlack365Src from '@/assets/brand/super-k-black-365.avif';
+import archive01Src from '@/assets/brand/media-archive-01.avif';
+import archive02Src from '@/assets/brand/media-archive-02.avif';
+import archive03Src from '@/assets/brand/media-archive-03.avif';
+import archive04Src from '@/assets/brand/media-archive-04.avif';
+import archive08Src from '@/assets/brand/media-archive-08.avif';
+import archive09Src from '@/assets/brand/media-archive-09.avif';
+import archive13Src from '@/assets/brand/media-archive-13.avif';
 
 interface Props {
   locale: Locale;
@@ -23,33 +23,9 @@ const en = locale === 'en';
 
 const rawItems = [
   {
-    src: closingSeaSrc,
-    wide: true,
-    label: en ? 'Nafplio Waterfront · Highway Yellow' : 'Ναύπλιο · Highway Yellow',
-    alt: en
-      ? 'Highway Yellow Keraboss Super K parked beside the Nafplio seafront and Bourtzi fortress.'
-      : 'Κίτρινο Keraboss Super K στην παραλία του Ναυπλίου με φόντο το Μπούρτζι.',
-  },
-  {
-    src: coastalBlackSrc,
-    wide: false,
-    label: en ? 'Coastal Drive · Timeless Black' : 'Παραθαλάσσια Διαδρομή · Timeless Black',
-    alt: en
-      ? 'Timeless Black Keraboss Super K overlooking the deep-blue Greek sea.'
-      : 'Μαύρο Keraboss Super K με θέα τη θάλασσα.',
-  },
-  {
-    src: detailHoodSeaSrc,
-    wide: false,
-    label: en ? 'Front Grille & Keraboss Crest' : 'Καπό & Έμβλημα Keraboss',
-    alt: en
-      ? 'Close-up of the Keraboss Super K bonnet and grille facing Bourtzi across the sea.'
-      : 'Κοντινή λήψη καπό και μάσκας του Keraboss Super K με φόντο το Μπούρτζι.',
-  },
-  {
     src: gallerySummerFrontSrc,
-    wide: false,
-    label: en ? 'Summer Edition · Open-Air' : 'Summer Edition · Open-Air',
+    wide: true,
+    label: en ? 'Summer Edition · Open-Air Front' : 'Summer Edition · Ανοιχτή Εμπρός Όψη',
     alt: en
       ? 'Keraboss Super K Summer Edition front three-quarter view with Bikini Top.'
       : 'Keraboss Super K Summer Edition σε ανοιχτή διαμόρφωση.',
@@ -63,60 +39,84 @@ const rawItems = [
       : 'Πλαϊνό προφίλ του ανοιχτού Keraboss Super K Summer Edition.',
   },
   {
-    src: gallerySemiOpenSrc,
+    src: nafplioBourtziSrc,
+    wide: false,
+    label: en ? 'Front Grille & Keraboss Crest · Nafplio' : 'Καπό & Έμβλημα Keraboss · Ναύπλιο',
+    alt: en
+      ? 'Close-up of the Keraboss Super K bonnet and grille facing Bourtzi across the sea.'
+      : 'Κοντινή λήψη καπό και μάσκας του Keraboss Super K με φόντο το Μπούρτζι.',
+  },
+  {
+    src: archive01Src,
+    wide: false,
+    label: en ? 'Summer Edition · Rear Three-Quarter' : 'Summer Edition · Πίσω Όψη 3/4',
+    alt: en
+      ? 'Rear three-quarter view of the open-air Highway Yellow Keraboss Super K.'
+      : 'Πίσω λήψη τριών τετάρτων του ανοιχτού κίτρινου Keraboss Super K.',
+  },
+  {
+    src: archive02Src,
+    wide: false,
+    label: en ? 'Rear Architecture & Exposed Frame' : 'Πίσω Αρχιτεκτονική & Roll-Cage',
+    alt: en
+      ? 'Direct rear view of the Keraboss Super K showing rear seats and roll-cage.'
+      : 'Οπίσθια όψη του Keraboss Super K με καθίσματα και roll-cage.',
+  },
+  {
+    src: archive13Src,
     wide: true,
     label: en ? '365 Modular · Roof On, Doors Off' : '365 Modular · Με Οροφή Χωρίς Πόρτες',
     alt: en
-      ? 'Keraboss Super K 365 intermediate open-cabrio configuration without doors.'
-      : 'Ενδιάμεση διαμόρφωση Keraboss Super K 365 με οροφή και ανοιχτά πλαϊνά.',
+      ? 'Full side profile of the Highway Yellow Keraboss Super K 365 with roof on and doors removed.'
+      : 'Πλαϊνό προφίλ του Keraboss Super K 365 με οροφή και ανοιχτά πλαϊνά.',
   },
   {
-    src: gallery365FrontSrc,
+    src: archive03Src,
     wide: false,
-    label: en ? '365 Long Cabin · Full Doors' : '365 Long Cabin · Ολόκληρες Πόρτες',
+    label: en ? 'Open-Air Stance · Highway Yellow' : 'Ανοιχτή Διαμόρφωση · Highway Yellow',
     alt: en
-      ? 'Highway Yellow Keraboss Super K 365 Long Cabin with full doors installed.'
-      : 'Keraboss Super K 365 Long Cabin σε Highway Yellow με ολόκληρες πόρτες.',
+      ? 'Rear-right angle of the open Keraboss Super K Summer Edition.'
+      : 'Πίσω δεξιά γωνία του ανοιχτού Keraboss Super K Summer Edition.',
   },
   {
-    src: gallery365SideSrc,
+    src: archive04Src,
     wide: false,
-    label: en ? '365 Architectural Side Silhouette' : '365 Πλαϊνή Σιλουέτα',
+    label: en ? 'Bikini Top & Open Cabin Entry' : 'Bikini Top & Ανοιχτή Καμπίνα',
     alt: en
-      ? 'Clean side elevation of the enclosed Keraboss Super K 365 Long Cabin.'
-      : 'Καθαρό πλαϊνό προφίλ του κλειστού Keraboss Super K 365 Long Cabin.',
+      ? 'Side view of the Keraboss Super K Summer Edition showing open door cutouts.'
+      : 'Πλαϊνή όψη του Keraboss Super K Summer Edition με ανοιχτή πρόσβαση στην καμπίνα.',
   },
   {
-    src: superKBlack365Src,
+    src: archive08Src,
     wide: false,
-    label: en ? 'Timeless Black · 365 Edition' : 'Timeless Black · Έκδοση 365',
+    label: en ? '365 Semi-Enclosed Rear Angle' : '365 Ημίκλειστη Πίσω Όψη',
     alt: en
-      ? 'Timeless Black Keraboss Super K 365 three-quarter exterior view.'
-      : 'Timeless Black Keraboss Super K 365, εξωτερική λήψη τριών τετάρτων.',
+      ? 'Rear-left angle of the Highway Yellow Keraboss Super K 365 with hard top installed.'
+      : 'Πίσω αριστερή γωνία του Keraboss Super K 365 με τοποθετημένη οροφή.',
   },
   {
-    src: gallery365ProfileSrc,
+    src: archive09Src,
     wide: false,
-    label: en ? 'Every-Season Cabin Finish' : 'Καμπίνα Κάθε Εποχής',
+    label: en ? 'Modular Rear Cabin Windows' : 'Modular Παράθυρα Πίσω Καμπίνας',
     alt: en
-      ? 'Front-left three-quarter view of the enclosed Keraboss Super K 365.'
-      : 'Εμπρός-αριστερή λήψη του κλειστού Keraboss Super K 365.',
+      ? 'Rear-right view of the Keraboss Super K 365 highlighting side and rear glazing.'
+      : 'Πίσω δεξιά λήψη του Keraboss Super K 365 με πλαϊνά παράθυρα καμπίνας.',
   },
   {
     src: galleryRearDetailSrc,
     wide: false,
-    label: en ? 'Rear Tail & Modular Frame' : 'Πίσω Όψη & Modular Πλαίσιο',
+    label: en ? 'Full Doors & Tailgate Detail' : 'Ολόκληρες Πόρτες & Πίσω Όψη',
     alt: en
-      ? 'Rear three-quarter detail of the Keraboss Super K 365.'
-      : 'Πίσω όψη του Keraboss Super K 365.',
+      ? 'Rear three-quarter detail of the enclosed Keraboss Super K 365.'
+      : 'Πίσω όψη του κλειστού Keraboss Super K 365.',
   },
   {
-    src: nafplioBourtziSrc,
+    src: gallery365ProfileSrc,
     wide: true,
-    label: en ? 'Greek Coastline · Built in Athens' : 'Ελληνικές Ακτές · Κατασκευή στην Αθήνα',
+    label: en ? '365 Long Cabin · Every-Season Finish' : '365 Long Cabin · Κάθε Εποχή',
     alt: en
-      ? 'Highway Yellow Keraboss Super K facing the sea and fortress in Nafplio.'
-      : 'Κίτρινο Keraboss Super K μπροστά στη θάλασσα του Ναυπλίου.',
+      ? 'Front-left three-quarter view of the enclosed Highway Yellow Keraboss Super K 365.'
+      : 'Εμπρός-αριστερή λήψη του κλειστού Keraboss Super K 365.',
   },
 ];
 

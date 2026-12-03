@@ -13,8 +13,8 @@ import studioWhiteSrc from '@/assets/brand/studio-render-white.jpg';
 import editionSummerSrc from '@/assets/brand/edition-summer.jpg';
 import editionMediumSrc from '@/assets/brand/edition-365-medium.jpg';
 import editionLongSrc from '@/assets/brand/edition-365-long.jpg';
-import closingActionSrc from '@/assets/brand/closing-summer-yellow.avif';
-import nafplioBourtziSrc from '@/assets/brand/nafplio-bourtzi.avif';
+import closingActionSrc from '@/assets/brand/home-closing-mykonos.jpg';
+import nafplioBourtziSrc from '@/assets/brand/closing-summer-yellow.avif';
 import '@/styles/pages/home.css';
 
 interface Props {
@@ -43,7 +43,7 @@ const [
   getImage({ src: editionSummerSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionMediumSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionLongSrc, width: 960, format: 'webp', quality: 84 }),
-  getImage({ src: closingActionSrc, width: 1920, format: 'webp', quality: 84 }),
+  getImage({ src: closingActionSrc, width: 2400, format: 'webp', quality: 88 }),
   getImage({ src: nafplioBourtziSrc, width: 960, format: 'webp', quality: 84 }),
 ]);
 
@@ -667,8 +667,8 @@ const statementWords = [
           height={closingAction.attributes.height}
           alt={
             en
-              ? 'Highway Yellow Keraboss Super K parked beside the sea and Bourtzi fortress in Nafplio.'
-              : 'Κίτρινο Keraboss Super K δίπλα στη θάλασσα και το Μπούρτζι στο Ναύπλιο.'
+              ? 'Highway Yellow Keraboss Super K along the coastal road in Mykonos at sunset.'
+              : 'Κίτρινο Keraboss Super K στον παραλιακό δρόμο της Μυκόνου στο ηλιοβασίλεμα.'
           }
           loading="lazy"
           decoding="async"
