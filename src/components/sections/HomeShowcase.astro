@@ -15,6 +15,7 @@ import editionMediumSrc from '@/assets/brand/edition-365-medium.jpg';
 import editionLongSrc from '@/assets/brand/edition-365-long.jpg';
 import closingActionSrc from '@/assets/brand/home-closing-mykonos.jpg';
 import nafplioBourtziSrc from '@/assets/brand/closing-summer-yellow.avif';
+import heroPosterSrc from '@/assets/brand/home-hero-poster.jpg';
 import '@/styles/pages/home.css';
 
 interface Props {
@@ -184,12 +185,13 @@ const statementWords = [
         <div class="home-hero-poster">
           <CarMedia
             eager
+            src={heroPosterSrc}
             ratio="cinematic"
             sizes="100vw"
             alt={
               en
-                ? 'Yellow Keraboss Super K beside the sea in Varkiza, Greece.'
-                : 'Κίτρινο Keraboss Super K δίπλα στη θάλασσα στη Βάρκιζα.'
+                ? 'Yellow Keraboss Super K overlooking the Greek sea.'
+                : 'Κίτρινο Keraboss Super K με θέα την ελληνική θάλασσα.'
             }
           />
         </div>

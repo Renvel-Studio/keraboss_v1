@@ -273,10 +273,10 @@
     "id": "media-el",
     "key": "media",
     "locale": "el",
-    "title": "KERABOSS Super K | Φωτογραφίες, παρουσιάσεις και social",
-    "description": "Βρες την επίσημη φωτογραφική παρουσία του Super K και τα επαληθευμένα κοινωνικά δίκτυα της Keraboss Cars Manufacturing.",
+    "title": "KERABOSS Super K | Συλλογή, συνεντεύξεις & διακρίσεις",
+    "description": "Επίσημη φωτογραφική συλλογή του Keraboss Super K, πρόσφατες βίντεο-συνεντεύξεις, βραβεύσεις και επιλεγμένα δημοσιεύματα στον ελληνικό και διεθνή Τύπο.",
     "heading": "Ο κόσμος του Super K",
-    "intro": "Φωτογραφίες και σύνδεσμοι προς τα επίσημα κοινωνικά δίκτυα της Keraboss.",
+    "intro": "Η επίσημη φωτογραφική συλλογή του Super K, μαζί με τις σημαντικότερες διακρίσεις, βίντεο-συνεντεύξεις και δημοσιεύσεις της Keraboss.",
     "sections": [
       {
         "heading": "Επίσημα κοινωνικά δίκτυα",
@@ -285,17 +285,17 @@
         "paragraphs": []
       }
     ],
-    "reviewedAt": "2026-11-19",
+    "reviewedAt": "2026-12-03",
     "contentStatus": "verified-public-source"
   },
   {
     "id": "media-en",
     "key": "media",
     "locale": "en",
-    "title": "KERABOSS Super K | Photography, presentations and social",
-    "description": "Explore Super K photography and verified official social profiles from Keraboss Cars Manufacturing.",
+    "title": "KERABOSS Super K | Collection, interviews & honours",
+    "description": "Official Keraboss Super K photographic collection, recent video interviews, institutional honours, and selected Greek & international press features.",
     "heading": "The world of Super K",
-    "intro": "Photography and links to the official Keraboss social profiles.",
+    "intro": "The official photographic collection of the Super K, alongside Keraboss Cars Manufacturing’s key distinctions, video interviews and press features.",
     "sections": [
       {
         "heading": "Official social profiles",
@@ -304,7 +304,7 @@
         "paragraphs": []
       }
     ],
-    "reviewedAt": "2026-11-19",
+    "reviewedAt": "2026-12-03",
     "contentStatus": "verified-public-source"
   },
   {

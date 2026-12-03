@@ -284,6 +284,24 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
               >
                 {en ? 'Start building' : 'Ξεκίνα τη διαμόρφωση'}
               </a>
+            ) : key === 'media' ? (
+              <>
+                <a
+                  class="button subpage-pill-btn"
+                  href="#collection"
+                  data-cta="media-hero-collection"
+                  data-magnetic
+                >
+                  {en ? 'Explore collection' : 'Δες τη συλλογή'}
+                </a>
+                <a
+                  class="button button--outline subpage-pill-btn"
+                  href="#press-honors"
+                  data-cta="media-hero-press"
+                >
+                  {en ? 'Interviews & honours' : 'Συνεντεύξεις & διακρίσεις'}
+                </a>
+              </>
             ) : key === 'contact' ? (
               <a
                 class="button subpage-pill-btn"
@@ -778,7 +796,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
               ))}
             </div>
           </section>
-        ) : !['history', 'contact', 'specs', 'model', 'rentals'].includes(key) ? (
+        ) : !['history', 'contact', 'specs', 'model', 'rentals', 'media'].includes(key) ? (
           sections.map((section, index) => (
             <section class="public-section stack" id={`section-${index + 1}`} data-reveal>
               <h2 class="type-h3">{section.heading}</h2>
@@ -843,26 +861,6 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                 </article>
               ))}
             </div>
-          </section>
-        )}
-
-        <!-- Media Page: Official Social Profiles -->
-        {key === 'media' && (
-          <section class="stack">
-            <h2 class="type-h4">
-              {en
-                ? 'Follow the official Keraboss channels'
-                : 'Ακολούθησε τα επίσημα κανάλια Keraboss'}
-            </h2>
-            <ul class="public-link-list">
-              {data.company.social.map((profile) => (
-                <li>
-                  <a href={profile.url} target="_blank" rel="me noopener noreferrer">
-                    {profile.name} · {profile.handle}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </section>
         )}
 
@@ -973,7 +971,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
         )}
 
         <!-- Unified Minimal Subpage Closing CTA (Single Focused Action) -->
-        {!['contact', 'configurator', 'model', 'rentals'].includes(key) && (
+        {!['contact', 'configurator', 'model', 'rentals', 'media'].includes(key) && (
           <section class="subpage-closing-cta" data-reveal>
             <div class="stack stack--tight">
               <h2 class="type-h3">
