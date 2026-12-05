@@ -104,26 +104,8 @@
     "locale": "en",
     "path": "/en/media-en/",
     "indexable": true,
-    "updatedAt": "2026-11-19",
-    "indexReason": "First-party photography and verified official social profiles"
-  },
-  {
-    "id": "press-el",
-    "key": "press",
-    "locale": "el",
-    "path": "/category/δημοσιότητα/",
-    "indexable": true,
-    "updatedAt": "2026-11-19",
-    "indexReason": "Original publisher coverage and press contact"
-  },
-  {
-    "id": "press-en",
-    "key": "press",
-    "locale": "en",
-    "path": "/en/category/publicity/",
-    "indexable": true,
-    "updatedAt": "2026-11-19",
-    "indexReason": "Original publisher coverage and press contact"
+    "updatedAt": "2026-12-03",
+    "indexReason": "Super K lookbook, distinctions, interviews, and selected press"
   },
   {
     "id": "faq-el",

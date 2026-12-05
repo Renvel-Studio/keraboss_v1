@@ -35,7 +35,6 @@ const nav = en
       configurator: 'Configure',
       history: 'Our story',
       media: 'Media',
-      press: 'Press',
       faq: 'FAQ',
       contact: 'Contact',
       rentals: 'Professionals',
@@ -46,7 +45,6 @@ const nav = en
       configurator: 'Διαμόρφωση',
       history: 'Η ιστορία',
       media: 'Media',
-      press: 'Τύπος',
       faq: 'FAQ',
       contact: 'Επικοινωνία',
       rentals: 'Επαγγελματίες',
@@ -366,7 +364,7 @@ if (page.data.key !== 'home') crumbs.push({ name: page.data.heading, path: route
             {en ? 'Information' : 'Πληροφορίες'}
           </p>
           <ul class="site-footer-links">
-            {['faq', 'press', 'media', 'contact'].map((key) => (
+            {['faq', 'media', 'contact'].map((key) => (
               <li>
                 <a href={pageRoute(key, locale).path}>{nav[key as keyof typeof nav]}</a>
               </li>

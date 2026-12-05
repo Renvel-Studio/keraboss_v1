@@ -679,8 +679,71 @@ const photoFilters: Array<{ id: 'all' | PhotoCategory; label: string; count: num
                 ·
               </span>
               <span class="chronicle-source">
+                {entry.country === 'GR' && (
+                  <span class="chronicle-flag" aria-hidden="true">
+                    <svg viewBox="0 0 27 18" width="20" height="14">
+                      <rect width="27" height="18" fill="#0D5EAF" />
+                      <rect y="2" width="27" height="2" fill="#FFFFFF" />
+                      <rect y="6" width="27" height="2" fill="#FFFFFF" />
+                      <rect y="10" width="27" height="2" fill="#FFFFFF" />
+                      <rect y="14" width="27" height="2" fill="#FFFFFF" />
+                      <rect width="10" height="10" fill="#0D5EAF" />
+                      <rect x="4" width="2" height="10" fill="#FFFFFF" />
+                      <rect y="4" width="10" height="2" fill="#FFFFFF" />
+                    </svg>
+                  </span>
+                )}
+                {entry.country === 'DE' && (
+                  <span class="chronicle-flag" aria-hidden="true">
+                    <svg viewBox="0 0 27 18" width="20" height="14">
+                      <rect width="27" height="6" fill="#111111" />
+                      <rect y="6" width="27" height="6" fill="#DD0000" />
+                      <rect y="12" width="27" height="6" fill="#FFCE00" />
+                    </svg>
+                  </span>
+                )}
+                {entry.country === 'INTL' && (
+                  <span class="chronicle-flag chronicle-flag--intl" aria-hidden="true">
+                    <svg viewBox="0 0 27 18" width="20" height="14">
+                      <rect width="27" height="18" fill="#1A3A6B" />
+                      <circle
+                        cx="13.5"
+                        cy="9"
+                        r="5.6"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        stroke-width="1.25"
+                      />
+                      <ellipse
+                        cx="13.5"
+                        cy="9"
+                        rx="2.7"
+                        ry="5.6"
+                        fill="none"
+                        stroke="#FFFFFF"
+                        stroke-width="1.05"
+                      />
+                      <line x1="7.9" y1="9" x2="19.1" y2="9" stroke="#FFFFFF" stroke-width="1.05" />
+                      <line
+                        x1="8.7"
+                        y1="6.2"
+                        x2="18.3"
+                        y2="6.2"
+                        stroke="#FFFFFF"
+                        stroke-width="0.9"
+                      />
+                      <line
+                        x1="8.7"
+                        y1="11.8"
+                        x2="18.3"
+                        y2="11.8"
+                        stroke="#FFFFFF"
+                        stroke-width="0.9"
+                      />
+                    </svg>
+                  </span>
+                )}
                 <span>{entry.source[locale]}</span>
-                {entry.country && <span class="chronicle-country">{entry.country}</span>}
               </span>
             </div>
             <h3 class="chronicle-entry-title type-h5">{entry.title[locale]}</h3>

@@ -23,7 +23,6 @@ import nafplioFoundersSrc from '@/assets/brand/nafplio-founders.avif';
 import rentalsHeroSrc from '@/assets/brand/rentals-hero-sounion.jpg';
 import rentalsCardSrc from '@/assets/brand/rentals-card-tinos.jpg';
 import mediaHeroSrc from '@/assets/brand/media-hero-black-365.jpg';
-import gallery365FrontSrc from '@/assets/brand/gallery-365-front.avif';
 import faqHeroSrc from '@/assets/brand/faq-hero-desert-back.jpg';
 import contactDesertSrc from '@/assets/brand/contact-desert-storm.jpg';
 import foundersSuperKSrc from '@/assets/brand/founders-stella-super-k.jpg';
@@ -55,8 +54,8 @@ const heroMediaByKey: Record<
       en: 'Architectural side profile of the Keraboss Super K 365.',
     },
     caption: {
-      el: 'Super K 365 · Μήκος 3.375 mm · 4 θέσεις',
-      en: 'Super K 365 · 3,375 mm length · 4 seats',
+      el: 'Super K 365 · Μήκος 3.334 mm · 4 θέσεις',
+      en: 'Super K 365 · 3,334 mm length · 4 seats',
     },
   },
   configurator: {
@@ -101,17 +100,6 @@ const heroMediaByKey: Record<
     caption: {
       el: 'Φωτογραφικό αρχείο Keraboss Super K',
       en: 'Keraboss Super K official photo archive',
-    },
-  },
-  press: {
-    src: gallery365FrontSrc,
-    alt: {
-      el: 'Keraboss Super K 365 σε Highway Yellow, εμπρός λήψη τριών τετάρτων.',
-      en: 'Highway Yellow Keraboss Super K 365 front three-quarter view.',
-    },
-    caption: {
-      el: 'Δημοσιεύματα & ελληνικός ειδικός τύπος',
-      en: 'Editorial features & automotive press',
     },
   },
   faq: {
@@ -221,7 +209,6 @@ const names: Record<string, string> = en
       history: 'Construction and story',
       contact: 'Contact Keraboss',
       faq: 'Frequently asked questions',
-      press: 'Press coverage',
       media: 'Media',
       rentals: 'Rental professionals',
     }
@@ -232,7 +219,6 @@ const names: Record<string, string> = en
       history: 'Κατασκευή και ιστορία',
       contact: 'Επικοινωνία με την Keraboss',
       faq: 'Συχνές ερωτήσεις',
-      press: 'Δημοσιεύματα',
       media: 'Media',
       rentals: 'Επαγγελματίες ενοικιάσεων',
     };
@@ -820,49 +806,6 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
             </section>
           ))
         ) : null}
-
-        <!-- Press Page: Editorial Press Cards -->
-        {key === 'press' && (
-          <section class="stack">
-            <div class="subpage-section-head">
-              <p class="type-micro type-label-wide subpage-eyebrow">
-                <span class="subpage-dot" aria-hidden="true"></span>
-                <span>{en ? 'FEATURED COVERAGE' : 'ΔΗΜΟΣΙΕΥΣΕΙΣ ΤΥΠΟΥ'}</span>
-              </p>
-              <h2 class="type-h3">{en ? 'Original coverage' : 'Αρχικό δημοσίευμα'}</h2>
-            </div>
-            <div class="press-editorial-list">
-              {data.press.map(({ data: item }) => (
-                <article class="press-editorial-card" data-reveal>
-                  <p class="type-micro text-secondary">
-                    {item.publisher} ·{' '}
-                    <time datetime={item.publishedDate}>{item.publishedDate}</time>
-                  </p>
-                  <h3 class="type-h5">
-                    <a class="press-editorial-link" href={item.url} lang="el">
-                      <span>{item.title}</span>
-                      <svg
-                        class="btn-ext-arrow"
-                        viewBox="0 0 16 16"
-                        width="14"
-                        height="14"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
-                      </svg>
-                    </a>
-                  </h3>
-                  <p class="type-caption text-secondary">{item.author}</p>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
 
         <!-- Contact Page: Unified Factory Showroom & Viewing Card (zero duplicate phone/address) -->
         {key === 'contact' && (

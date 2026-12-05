@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { canonicalUrl } from '@/config/site';
+import { MEDIA_TIMELINE_ENTRIES } from '@/data/media-archive';
 import { publicContent, localizedValue, type PublicPage } from './content';
 import { pageRoute, markdownPath } from '../../config/route-policy.mjs';
 
@@ -44,11 +45,11 @@ export async function pageMarkdown(page: PublicPage): Promise<string> {
     paragraphs.push(...data.paints.map(({ data: paint }) => `- ${paint.label[locale]}`));
     paragraphs.push('Hard Top / Soft Top');
   }
-  if (key === 'press')
+  if (key === 'media')
     paragraphs.push(
-      ...data.press.map(
-        ({ data: item }) =>
-          `- [${item.title}](${item.url}) — ${item.publisher}, ${item.publishedDate}, ${item.author}`,
+      ...MEDIA_TIMELINE_ENTRIES.map(
+        (item) =>
+          `- [${item.title[locale]}](${item.url}) — ${item.source[locale]}, ${item.dateLabel}`,
       ),
     );
   paragraphs.push(`## ${locale === 'el' ? 'Επικοινωνία' : 'Contact'}`);

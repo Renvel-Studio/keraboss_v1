@@ -281,7 +281,7 @@
       {
         "heading": "Επίσημα κοινωνικά δίκτυα",
         "claimIds": [],
-        "links": ["press", "model"],
+        "links": ["model"],
         "paragraphs": []
       }
     ],
@@ -300,53 +300,11 @@
       {
         "heading": "Official social profiles",
         "claimIds": [],
-        "links": ["press", "model"],
+        "links": ["model"],
         "paragraphs": []
       }
     ],
     "reviewedAt": "2026-12-03",
-    "contentStatus": "verified-public-source"
-  },
-  {
-    "id": "press-el",
-    "key": "press",
-    "locale": "el",
-    "title": "KERABOSS Super K στον Τύπο | Δημοσιεύματα και επικοινωνία",
-    "description": "Πραγματικό δημοσίευμα και δοκιμή του Super K, με σύνδεσμο στην αρχική πηγή και στοιχεία επικοινωνίας για δημοσιογραφικά αιτήματα.",
-    "heading": "Το Super K στον Τύπο",
-    "intro": "Διάβασε τη δοκιμή στην αρχική δημοσιογραφική πηγή και επικοινώνησε με την Keraboss για υλικό παρουσίασης.",
-    "sections": [
-      {
-        "heading": "Δοκιμή από το NewsAuto",
-        "claimIds": [],
-        "links": ["media", "contact"],
-        "paragraphs": [
-          "Για δημοσιογραφικό υλικό, φωτογραφίες κατάλληλες για αναδημοσίευση και επιβεβαίωση στοιχείων, επικοινώνησε με την εταιρεία."
-        ]
-      }
-    ],
-    "reviewedAt": "2026-11-19",
-    "contentStatus": "verified-public-source"
-  },
-  {
-    "id": "press-en",
-    "key": "press",
-    "locale": "en",
-    "title": "KERABOSS Super K in the press | Coverage and media enquiries",
-    "description": "Read original Super K test-drive coverage and contact Keraboss for press enquiries and presentation material.",
-    "heading": "Super K in the press",
-    "intro": "Read the test drive at its original publisher and contact Keraboss for presentation material.",
-    "sections": [
-      {
-        "heading": "NewsAuto test drive",
-        "claimIds": [],
-        "links": ["media", "contact"],
-        "paragraphs": [
-          "For press material, photographs cleared for republication and fact checking, contact the company."
-        ]
-      }
-    ],
-    "reviewedAt": "2026-11-19",
     "contentStatus": "verified-public-source"
   },
   {

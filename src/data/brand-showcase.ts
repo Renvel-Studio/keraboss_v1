@@ -140,8 +140,8 @@ export const HERITAGE_TIMELINE: HeritageChapter[] = [
       en: 'Keraboss Design & Safari Hellas',
     },
     body: {
-      el: 'Από το 1975 σχεδιάζει και κατασκευάζει αυτοκίνητα στην Αθήνα. Το 1977 ιδρύει τη βιομηχανία Safari Hellas (τζιπ Safari με μηχανές VW), ενώ προηγουμένως έβαλε δυναμικά στην αγορά τα Citroën Pony και Fiat Ελλάδος εξελίσσοντας Hard Tops.',
-      en: 'Designing and manufacturing cars in Athens since 1975. In 1977 he founded Safari Hellas building VW-powered Safari jeeps, after driving market launches and Hard-Top developments for Citroën Pony and Fiat Hellas.',
+      el: 'Από το 1975 σχεδιάζει και κατασκευάζει αυτοκίνητα στην Αθήνα. Το 1977 ιδρύει τη βιομηχανία Safari Hellas (τζιπ Safari με μηχανές VW), ενώ προηγουμένως έβαλε δυναμικά στην αγορά τα Citroën Pony και Fiat Ελλάδος, με τα Hard Tops που εξέλιξε για αυτά.',
+      en: 'Designing and manufacturing cars in Athens since 1975. In 1977 he founded Safari Hellas building VW-powered Safari jeeps, after propelling Citroën Pony and Fiat Hellas into the market with the Hard Tops he developed for them.',
     },
     caption: {
       el: 'Αρχειακές λήψεις κατασκευής Safari Hellas (1976–1978)',

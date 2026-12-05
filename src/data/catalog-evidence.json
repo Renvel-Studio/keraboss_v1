@@ -207,7 +207,7 @@
         "el": "Κατασκευαστής κινητήρα",
         "en": "Engine manufacturer"
       },
-      "value": "Mitsubishi",
+      "value": "Mitsubishi Motors",
       "unit": null,
       "sourceRefs": ["model-el", "model-en"],
       "status": "verified-public-source",
@@ -309,7 +309,7 @@
         "el": "Μήκος",
         "en": "Length"
       },
-      "value": 3375,
+      "value": 3334,
       "unit": "mm",
       "sourceRefs": ["model-el", "model-en"],
       "status": "verified-public-source",

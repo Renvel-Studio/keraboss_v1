@@ -10,5 +10,29 @@
     "to": "/en/αρχική-σελίδα-english/",
     "status": 301,
     "reason": "Direct-to-final English-language directory entry alias."
+  },
+  {
+    "from": "/category/δημοσιότητα/",
+    "to": "/media/",
+    "status": 301,
+    "reason": "Press coverage is consolidated into the Media hub."
+  },
+  {
+    "from": "/category/δημοσιότητα",
+    "to": "/media/",
+    "status": 301,
+    "reason": "Direct-to-final redirect for legacy Greek press category URL."
+  },
+  {
+    "from": "/en/category/publicity/",
+    "to": "/en/media-en/",
+    "status": 301,
+    "reason": "English press coverage is consolidated into the English Media hub."
+  },
+  {
+    "from": "/en/category/publicity",
+    "to": "/en/media-en/",
+    "status": 301,
+    "reason": "Direct-to-final redirect for legacy English press category URL."
   }
 ]

@@ -3,13 +3,15 @@ import type { Locale } from '@/lib/content';
 export type LocalizedText = Record<Locale, string>;
 export type TimelineKind = 'honor' | 'video' | 'press';
 
+export type PressOrigin = 'GR' | 'DE' | 'INTL';
+
 export interface TimelineEntry {
   id: string;
   year: string;
   dateLabel: string;
   kind: TimelineKind;
   source: LocalizedText;
-  country?: string;
+  country?: PressOrigin;
   title: LocalizedText;
   summary?: LocalizedText;
   url: string;
@@ -196,12 +198,13 @@ export const MEDIA_TIMELINE_ENTRIES: readonly TimelineEntry[] = [
     url: 'https://www.youtube.com/watch?v=bzaA5LFD0n0',
   },
 
-  /* ─── Selected Greek & International Press (2026 → 2022) ─── */
+  /* ─── Selected Greek & International Press ─── */
   {
     id: 'newsauto-2026-story',
     year: '2026',
     dateLabel: '10 / 2026',
     kind: 'press',
+    country: 'GR',
     source: { el: 'NewsAuto.gr', en: 'NewsAuto.gr' },
     title: {
       el: '14 χρόνια για να βγάλει πινακίδες: Το ελληνικό αυτοκίνητο που νίκησε τη γραφειοκρατία',
@@ -210,35 +213,11 @@ export const MEDIA_TIMELINE_ENTRIES: readonly TimelineEntry[] = [
     url: 'https://www.newsauto.gr/stories/14-chronia-gia-na-vgali-pinakides-to-elliniko-aftokinito-pou-nikise-ti-grafiokratia/',
   },
   {
-    id: 'carandmotor-2026',
-    year: '2026',
-    dateLabel: '10 / 2026',
-    kind: 'press',
-    source: { el: 'Car and Motor', en: 'Car and Motor' },
-    title: {
-      el: 'Αυτό είναι το μοναδικό αυτοκίνητο που κατασκευάζεται στην Ελλάδα',
-      en: 'This is the only passenger car manufactured in Greece',
-    },
-    url: 'https://www.carandmotor.gr/nea/monadiko-elliniko-aytokinito',
-  },
-  {
-    id: 'greekreporter-2026',
-    year: '2026',
-    dateLabel: '06 / 2026',
-    kind: 'press',
-    source: { el: 'Greek Reporter', en: 'Greek Reporter' },
-    country: 'INTL',
-    title: {
-      el: 'Ελληνική αυτοκινητοβιομηχανία: Η ιστορία και η σύγχρονη παρουσία του Keraboss Super K',
-      en: 'Greek Car Industry: A History of Success, Failure, and the modern Keraboss Super K',
-    },
-    url: 'https://greekreporter.com/2026/06/03/greece-car-industry-history/',
-  },
-  {
     id: 'forbes-2025',
     year: '2025',
     dateLabel: '01 / 2025',
     kind: 'press',
+    country: 'GR',
     source: { el: 'Forbes Greece', en: 'Forbes Greece' },
     title: {
       el: 'Ποιοι και πόσα αυτοκίνητα πούλησαν το 2024 — Το ελληνικό “Keraboss”',
@@ -247,22 +226,63 @@ export const MEDIA_TIMELINE_ENTRIES: readonly TimelineEntry[] = [
     url: 'https://www.forbesgreece.gr/epixeiriseis/3897305/poioi-kai-posa-autokinita-poulisan-to-2024---to-elliniko-keraboss',
   },
   {
-    id: 'newsauto-cannes',
-    year: '2023',
-    dateLabel: '02 / 2023',
+    id: '4troxoi-drive',
+    year: '2022',
+    dateLabel: '07 / 2022',
     kind: 'press',
-    source: { el: 'NewsAuto.gr', en: 'NewsAuto.gr' },
+    country: 'GR',
+    source: { el: '4ΤΡΟΧΟΙ', en: '4TROXOI' },
     title: {
-      el: 'Ιδού το ελληνικό «τζιπ» που πάει Κάννες — η διεθνής απήχηση του Super K',
-      en: 'Here is the Greek car heading to Cannes — international traction for Super K',
+      el: 'Οδηγούμε το ελληνικό Keraboss Super K',
+      en: 'Driving the Greek Keraboss Super K',
     },
-    url: 'https://www.newsauto.gr/news/ena-keraboss-super-k-tha-voltari-stis-kannes/',
+    url: 'https://www.4troxoi.gr/dokimes/odigoyme-to-elliniko-keraboss-super-k/',
+  },
+  {
+    id: 'greekreporter-2026',
+    year: '2026',
+    dateLabel: '06 / 2026',
+    kind: 'press',
+    country: 'INTL',
+    source: { el: 'Greek Reporter', en: 'Greek Reporter' },
+    title: {
+      el: 'Ελληνική αυτοκινητοβιομηχανία: Η ιστορία και η σύγχρονη παρουσία του Keraboss Super K',
+      en: 'Greek Car Industry: A History of Success, Failure, and the modern Keraboss Super K',
+    },
+    url: 'https://greekreporter.com/2026/06/03/greece-car-industry-history/',
+  },
+  {
+    id: 'stern-de',
+    year: '2022',
+    dateLabel: '06 / 2022',
+    kind: 'press',
+    country: 'DE',
+    source: { el: 'Stern', en: 'Stern' },
+    title: {
+      el: 'Επιστροφή στην αυτοκινητοβιομηχανία: Η Ελλάδα βγάζει στον δρόμο ένα αυτοκίνητο “Made in Greece”',
+      en: 'Back to the Auto Industry: Greece puts a car “Made in Greece” on the road',
+    },
+    url: 'https://www.stern.de/auto/nach-langem-stillstand--griechenland-bringt-ein-auto--made-in-greece--auf-die-strasse-31974066.html',
+  },
+  {
+    id: 'welt-de',
+    year: '2022',
+    dateLabel: '06 / 2022',
+    kind: 'press',
+    country: 'DE',
+    source: { el: 'DIE WELT', en: 'DIE WELT' },
+    title: {
+      el: 'Μικρό, αλλά ελληνικό: Keraboss Super K',
+      en: 'Small, yet Greek: Keraboss Super K',
+    },
+    url: 'https://www.welt.de/motor/news/article239591835/Klein-aber-griechisch-Keraboss-Super-K.html',
   },
   {
     id: 'kathimerini',
     year: '2022',
     dateLabel: '08 / 2022',
     kind: 'press',
+    country: 'GR',
     source: { el: 'Η Καθημερινή', en: 'Kathimerini' },
     title: {
       el: 'Οδηγούμε το ελληνικό «τζιπάκι» Keraboss Super K, με την «Καθημερινή» της Κυριακής',
@@ -271,28 +291,30 @@ export const MEDIA_TIMELINE_ENTRIES: readonly TimelineEntry[] = [
     url: 'https://www.kathimerini.gr/k/sunday-edition/561983701/odigoyme-to-elliniko-tzipaki-keraboss-super-k-me-tin-kathimerini-tis-kyriakis/',
   },
   {
+    id: 'newsauto-cannes',
+    year: '2023',
+    dateLabel: '02 / 2023',
+    kind: 'press',
+    country: 'GR',
+    source: { el: 'NewsAuto.gr', en: 'NewsAuto.gr' },
+    title: {
+      el: 'Ιδού το ελληνικό «τζιπ» που πάει Κάννες — η διεθνής απήχηση του Super K',
+      en: 'Here is the Greek car heading to Cannes — international traction for Super K',
+    },
+    url: 'https://www.newsauto.gr/news/ena-keraboss-super-k-tha-voltari-stis-kannes/',
+  },
+  {
     id: 'athens-voice',
     year: '2022',
     dateLabel: '07 / 2022',
     kind: 'press',
+    country: 'GR',
     source: { el: 'Athens Voice', en: 'Athens Voice' },
     title: {
       el: 'Το love story μέσα από το οποίο γεννήθηκε το ελληνικό αυτοκίνητο Super K',
       en: 'The love story from which the Greek Keraboss Super K car was born',
     },
     url: 'https://www.athensvoice.gr/life/autokinisi/765958/to-love-story-mesa-apo-to-opoio-gennithike-to-elliniko-autokinito-super-k/',
-  },
-  {
-    id: '4troxoi-drive',
-    year: '2022',
-    dateLabel: '07 / 2022',
-    kind: 'press',
-    source: { el: '4ΤΡΟΧΟΙ', en: '4TROXOI' },
-    title: {
-      el: 'Οδηγούμε το ελληνικό Keraboss Super K',
-      en: 'Driving the Greek Keraboss Super K',
-    },
-    url: 'https://www.4troxoi.gr/dokimes/odigoyme-to-elliniko-keraboss-super-k/',
   },
 ];
 
