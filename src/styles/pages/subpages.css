@@ -312,14 +312,17 @@
 
   .atelier-panel-actions {
     padding-block-start: var(--space-sm);
-    justify-items: start;
+    align-items: center;
   }
   .atelier-primary-cta {
     justify-content: center;
     inline-size: 100%;
   }
   .atelier-call-link {
+    display: inline-block;
+    inline-size: fit-content;
     margin-block-start: 0.35rem;
+    text-align: center;
   }
 
   /* Hairline Build Summary Ledger (zero boxes, mirrors Super K pillars) */
