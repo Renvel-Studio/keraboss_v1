@@ -22,6 +22,7 @@ const colors = new Set([
   'highway-yellow',
   'desert-storm',
   'olympic-white',
+  'olive-command',
 ]);
 const roofs = new Set(['hard-top', 'soft-top', 'unsure']);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;

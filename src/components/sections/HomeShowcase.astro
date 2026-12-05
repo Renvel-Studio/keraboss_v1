@@ -10,6 +10,7 @@ import studioYellowSrc from '@/assets/brand/studio-render-yellow.jpg';
 import studioBlackSrc from '@/assets/brand/studio-render-black.jpg';
 import studioDesertSrc from '@/assets/brand/studio-render-desert.jpg';
 import studioWhiteSrc from '@/assets/brand/studio-render-white.jpg';
+import studioOliveSrc from '@/assets/brand/studio-render-olive.jpg';
 import editionSummerSrc from '@/assets/brand/edition-summer.jpg';
 import editionMediumSrc from '@/assets/brand/edition-365-medium.jpg';
 import editionLongSrc from '@/assets/brand/edition-365-long.jpg';
@@ -31,6 +32,7 @@ const [
   studioBlack,
   studioDesert,
   studioWhite,
+  studioOlive,
   editionSummer,
   editionMedium,
   editionLong,
@@ -41,6 +43,7 @@ const [
   getImage({ src: studioBlackSrc, width: 1024, format: 'webp', quality: 90 }),
   getImage({ src: studioDesertSrc, width: 1024, format: 'webp', quality: 90 }),
   getImage({ src: studioWhiteSrc, width: 1024, format: 'webp', quality: 90 }),
+  getImage({ src: studioOliveSrc, width: 1024, format: 'webp', quality: 90 }),
   getImage({ src: editionSummerSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionMediumSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionLongSrc, width: 960, format: 'webp', quality: 84 }),
@@ -105,6 +108,15 @@ const studioPaints = [
     alt: en
       ? 'Keraboss Super K in Olympic White studio three-quarter view.'
       : 'Keraboss Super K σε Olympic White, studio λήψη τριών τετάρτων.',
+  },
+  {
+    id: 'olive-command',
+    label: 'Olive Command',
+    token: 'olive',
+    image: studioOlive,
+    alt: en
+      ? 'Keraboss Super K in Olive Command studio three-quarter view.'
+      : 'Keraboss Super K σε Olive Command, studio λήψη τριών τετάρτων.',
   },
 ];
 

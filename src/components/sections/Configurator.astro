@@ -2,50 +2,100 @@
 import { getImage } from 'astro:assets';
 import { publicContent, type Locale } from '@/lib/content';
 import { EDITION_PRICING } from '@/data/brand-showcase';
-import gallerySummerFrontSrc from '@/assets/brand/atelier-summer.avif';
-import gallerySemiOpenSrc from '@/assets/brand/atelier-medium.avif';
-import gallery365FrontSrc from '@/assets/brand/atelier-long.avif';
+import summerYellowSrc from '@/assets/brand/studio-summer-yellow.jpg';
+import summerBlackSrc from '@/assets/brand/studio-summer-black.jpg';
+import summerDesertSrc from '@/assets/brand/studio-summer-desert.jpg';
+import summerWhiteSrc from '@/assets/brand/studio-summer-white.jpg';
+import summerOliveSrc from '@/assets/brand/studio-summer-olive.jpg';
+import mediumYellowSrc from '@/assets/brand/studio-render-yellow.jpg';
+import mediumBlackSrc from '@/assets/brand/studio-render-black.jpg';
+import mediumDesertSrc from '@/assets/brand/studio-render-desert.jpg';
+import mediumWhiteSrc from '@/assets/brand/studio-render-white.jpg';
+import mediumOliveSrc from '@/assets/brand/studio-render-olive.jpg';
+import longYellowSrc from '@/assets/brand/studio-long-yellow.jpg';
+import longBlackSrc from '@/assets/brand/studio-long-black.jpg';
+import longDesertSrc from '@/assets/brand/studio-long-desert.jpg';
+import longWhiteSrc from '@/assets/brand/studio-long-white.jpg';
+import longOliveSrc from '@/assets/brand/studio-long-olive.jpg';
 
 const { locale } = Astro.props as { locale: Locale };
 const { paints, company } = await publicContent();
 const en = locale === 'en';
 
-const [summerPhoto, mediumPhoto, longPhoto] = await Promise.all([
-  getImage({ src: gallerySummerFrontSrc, width: 1440, format: 'webp', quality: 86 }),
-  getImage({ src: gallerySemiOpenSrc, width: 1440, format: 'webp', quality: 86 }),
-  getImage({ src: gallery365FrontSrc, width: 1440, format: 'webp', quality: 86 }),
-]);
-
-const editionPhotos = {
+const rawMatrix = {
   'summer-edition': {
-    image: summerPhoto,
-    alt: en
-      ? 'Keraboss Super K Summer Edition in open-air Highway Yellow configuration.'
-      : 'Keraboss Super K Summer Edition σε ανοιχτή διαμόρφωση Highway Yellow.',
+    'highway-yellow': summerYellowSrc,
+    'timeless-black': summerBlackSrc,
+    'desert-storm': summerDesertSrc,
+    'olympic-white': summerWhiteSrc,
+    'olive-command': summerOliveSrc,
   },
   '365-medium-cabin': {
-    image: mediumPhoto,
-    alt: en
-      ? 'Keraboss Super K 365 Medium Cabin in modular open-cabrio stage.'
-      : 'Keraboss Super K 365 Medium Cabin σε ενδιάμεσο modular στάδιο.',
+    'highway-yellow': mediumYellowSrc,
+    'timeless-black': mediumBlackSrc,
+    'desert-storm': mediumDesertSrc,
+    'olympic-white': mediumWhiteSrc,
+    'olive-command': mediumOliveSrc,
   },
   '365-long-cabin': {
-    image: longPhoto,
-    alt: en
-      ? 'Keraboss Super K 365 Long Cabin with rigid roof and full doors.'
-      : 'Keraboss Super K 365 Long Cabin με σταθερή οροφή και ολόκληρες πόρτες.',
+    'highway-yellow': longYellowSrc,
+    'timeless-black': longBlackSrc,
+    'desert-storm': longDesertSrc,
+    'olympic-white': longWhiteSrc,
+    'olive-command': longOliveSrc,
+  },
+} as const;
+
+type EditionId = keyof typeof rawMatrix;
+type PaintId = keyof (typeof rawMatrix)['summer-edition'];
+
+const editionShortNotes: Record<EditionId, Record<Locale, string>> = {
+  'summer-edition': {
+    el: 'Ανοιχτή διαμόρφωση · Bikini Top',
+    en: 'Open-air architecture · Bikini Top',
+  },
+  '365-medium-cabin': {
+    el: 'Καμπίνα Medium · Αφαιρούμενο Soft Top',
+    en: 'Medium Cabin · Removable Soft Top',
+  },
+  '365-long-cabin': {
+    el: 'Καμπίνα Long · Σταθερό Hard Top',
+    en: 'Long Cabin · Rigid Hard Top',
   },
 };
+
+const stageImages = await Promise.all(
+  EDITION_PRICING.flatMap((edition) =>
+    paints.map(async (paint) => {
+      const editionId = edition.id as EditionId;
+      const paintId = paint.id as PaintId;
+      const src = rawMatrix[editionId][paintId] ?? rawMatrix[editionId]['highway-yellow'];
+      const image = await getImage({ src, width: 1024, format: 'webp', quality: 90 });
+      return {
+        key: `${editionId}:${paintId}`,
+        editionId,
+        paintId,
+        image,
+        alt: en
+          ? `${edition.name} in ${paint.data.label.en}, studio three-quarter view.`
+          : `${edition.name} σε ${paint.data.label.el}, studio λήψη τριών τετάρτων.`,
+      };
+    }),
+  ),
+);
 
 const swatchTokens: Record<string, string> = {
   'highway-yellow': 'yellow',
   'timeless-black': 'black',
   'desert-storm': 'desert',
   'olympic-white': 'white',
+  'olive-command': 'olive',
 };
 
 const initialEdition = EDITION_PRICING[0]!;
 const initialPaint = paints[0]!;
+const initialKey = `${initialEdition.id}:${initialPaint.id}`;
+
 const initialSubject = encodeURIComponent(
   en
     ? `Keraboss Super K Inquiry — ${initialEdition.name} (${initialPaint.data.label.en})`
@@ -64,78 +114,95 @@ const initialBody = encodeURIComponent(
   data-email={company.email}
   data-locale={locale}
 >
-  <!-- 1. Full-Width Editorial Visual Stage (Real Photography per Edition) -->
-  <div class="atelier-stage-wrap">
-    <div class="atelier-stage">
-      {EDITION_PRICING.map((edition, idx) => {
-        const media = editionPhotos[edition.id];
-        return (
+  <!-- Frameless Luxury Split-Screen Studio Workbench (Zero Boxes, Porsche/Polestar Aesthetic) -->
+  <div class="atelier-workbench">
+    <!-- Left: Pure Sharp Studio Photograph + Minimal Hairline Caption -->
+    <div class="atelier-visual-col">
+      <div class="atelier-stage">
+        {stageImages.map((entry) => (
           <img
-            class:list={['atelier-stage-photo', idx === 0 && 'is-active']}
-            data-atelier-photo={edition.id}
-            src={media.image.src}
-            width={media.image.attributes.width}
-            height={media.image.attributes.height}
-            alt={media.alt}
-            loading="lazy"
+            class:list={['atelier-stage-photo', entry.key === initialKey && 'is-active']}
+            data-atelier-photo={entry.key}
+            src={entry.image.src}
+            width={entry.image.attributes.width}
+            height={entry.image.attributes.height}
+            alt={entry.alt}
+            loading={entry.key === initialKey ? 'eager' : 'lazy'}
             decoding="async"
           />
-        );
-      })}
-      <div class="atelier-stage-overlay" aria-hidden="true"></div>
-      <div class="atelier-stage-tag">
-        <span class="type-micro atelier-stage-eyebrow" data-atelier-eyebrow>
-          {initialEdition.eyebrow[locale]}
-        </span>
-        <strong class="type-h5 atelier-stage-name" data-atelier-stage-name>
-          {initialEdition.name}
-        </strong>
-      </div>
-    </div>
-
-    <!-- 2. Sleek Architectural Edition & Colour Selector Bar -->
-    <div class="atelier-controls">
-      <div
-        class="atelier-editions-bar"
-        role="group"
-        aria-label={en ? 'Choose Super K edition' : 'Επιλογή έκδοσης Super K'}
-      >
-        {EDITION_PRICING.map((edition, idx) => (
-          <button
-            type="button"
-            class:list={['atelier-edition-tab', idx === 0 && 'is-active']}
-            data-atelier-edition={edition.id}
-            data-edition-name={edition.name}
-            data-edition-eyebrow={edition.eyebrow[locale]}
-            data-edition-price={edition.price[locale]}
-            data-edition-summary={edition.summary[locale]}
-            data-edition-includes={edition.includes[locale].join(' · ')}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            <span class="atelier-tab-name type-caption">
-              {edition.name.replace('KERABOSS ', '')}
-            </span>
-            <strong class="atelier-tab-price type-micro">{edition.price[locale]}</strong>
-          </button>
         ))}
       </div>
 
-      <div class="atelier-palette-bar">
-        <span class="type-micro text-secondary atelier-palette-label">
-          {en ? 'Exterior finish:' : 'Χρώμα:'}{' '}
-          <strong class="atelier-palette-current" data-atelier-color-label>
+      <div class="atelier-stage-meta">
+        <div class="atelier-stage-meta-title">
+          <span class="type-micro atelier-meta-eyebrow" data-atelier-eyebrow>
+            {initialEdition.eyebrow[locale]}
+          </span>
+          <strong class="type-h5" data-atelier-stage-name>
+            {initialEdition.name}
+          </strong>
+        </div>
+        <span class="atelier-stage-meta-price type-h5" data-atelier-stage-price>
+          {initialEdition.price[locale]}
+        </span>
+      </div>
+    </div>
+
+    <!-- Right: Open Architectural Spec Panel (Zero Boxes — Hairline Rows + Paint Medallions) -->
+    <div class="atelier-panel">
+      <div class="atelier-control-group">
+        <p class="type-micro type-label-wide atelier-group-label">
+          <span>{en ? 'EDITION' : 'ΕΚΔΟΣΗ'}</span>
+        </p>
+        <div
+          class="atelier-editions-list"
+          role="group"
+          aria-label={en ? 'Choose Super K edition' : 'Επιλογή έκδοσης Super K'}
+        >
+          {EDITION_PRICING.map((edition, idx) => (
+            <button
+              type="button"
+              class:list={['atelier-edition-row', idx === 0 && 'is-active']}
+              data-atelier-edition={edition.id}
+              data-edition-name={edition.name}
+              data-edition-eyebrow={edition.eyebrow[locale]}
+              data-edition-price={edition.price[locale]}
+              data-edition-summary={edition.summary[locale]}
+              data-edition-includes={edition.includes[locale].join(' · ')}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="atelier-row-text">
+                <span class="atelier-row-name type-body">
+                  {edition.name.replace('KERABOSS ', '')}
+                </span>
+                <span class="atelier-row-note type-micro">
+                  {editionShortNotes[edition.id as EditionId][locale]}
+                </span>
+              </span>
+              <strong class="atelier-row-price type-caption">{edition.price[locale]}</strong>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="atelier-control-group">
+        <div class="atelier-color-head">
+          <p class="type-micro type-label-wide atelier-group-label">
+            <span>{en ? 'EXTERIOR PAINT' : 'ΧΡΩΜΑ ΑΜΑΞΩΜΑΤΟΣ'}</span>
+          </p>
+          <strong class="type-caption atelier-palette-current" data-atelier-color-label>
             {initialPaint.data.label[locale]}
           </strong>
-        </span>
+        </div>
         <div
-          class="atelier-swatches"
+          class="atelier-medallions"
           role="group"
           aria-label={en ? 'Choose exterior colour' : 'Επιλογή χρώματος αμαξώματος'}
         >
           {paints.map(({ id, data }, idx) => (
             <button
               type="button"
-              class:list={['atelier-swatch-btn', idx === 0 && 'is-active']}
+              class:list={['atelier-medallion-btn', idx === 0 && 'is-active']}
               data-atelier-color={id}
               data-color-label={data.label[locale]}
               data-color-token={swatchTokens[id] ?? 'yellow'}
@@ -145,7 +212,7 @@ const initialBody = encodeURIComponent(
             >
               <span
                 class:list={[
-                  'config-swatch-dot',
+                  'atelier-medallion-disc',
                   `config-swatch-dot--${swatchTokens[id] ?? 'yellow'}`,
                 ]}
                 aria-hidden="true"
@@ -154,63 +221,8 @@ const initialBody = encodeURIComponent(
           ))}
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- 3. Dark Carbon Bespoke Build Specification Sheet (Direct Factory Commission) -->
-  <section class="atelier-build-sheet" aria-labelledby="atelier-sheet-heading" data-reveal>
-    <div class="atelier-sheet-spec stack">
-      <p class="type-micro type-label-wide booking-redirect-eyebrow">
-        {en ? 'BESPOKE BUILD SHEET · ATHENS FACTORY' : 'ΔΕΛΤΙΟ ΚΑΤΑΣΚΕΥΗΣ · ΕΡΓΟΣΤΑΣΙΟ ΑΘΗΝΑΣ'}
-      </p>
-      <div class="atelier-sheet-head">
-        <h2 id="atelier-sheet-heading" class="type-h3" data-atelier-sheet-title>
-          {initialEdition.name}
-        </h2>
-        <span class="atelier-sheet-price type-h4" data-atelier-sheet-price>
-          {initialEdition.price[locale]}
-        </span>
-      </div>
-      <p class="type-body booking-redirect-copy" data-atelier-sheet-summary>
-        {initialEdition.summary[locale]}
-      </p>
-
-      <dl class="atelier-spec-rows">
-        <div class="atelier-spec-row">
-          <dt class="type-micro atelier-spec-key">{en ? 'INCLUDED PACKAGE' : 'ΠΕΡΙΛΑΜΒΑΝΕΙ'}</dt>
-          <dd class="type-caption" data-atelier-sheet-includes>
-            {initialEdition.includes[locale].join(' · ')}
-          </dd>
-        </div>
-        <div class="atelier-spec-row">
-          <dt class="type-micro atelier-spec-key">{en ? 'EXTERIOR COLOUR' : 'ΧΡΩΜΑ ΑΜΑΞΩΜΑΤΟΣ'}</dt>
-          <dd class="type-caption atelier-spec-color-val">
-            <span
-              class="config-swatch-dot config-swatch-dot--yellow"
-              data-atelier-sheet-dot
-              aria-hidden="true"
-            ></span>
-            <span data-atelier-sheet-color>{initialPaint.data.label[locale]}</span>
-          </dd>
-        </div>
-        <div class="atelier-spec-row">
-          <dt class="type-micro atelier-spec-key">{en ? 'MODULARITY' : 'MODULAR ΣΥΜΒΑΤΟΤΗΤΑ'}</dt>
-          <dd class="type-caption">
-            {en
-              ? 'Every future roof, cabin & door accessory fits every Super K. Seat upholstery custom-confirmed with Keraboss.'
-              : 'Κάθε μελλοντικό αξεσουάρ (οροφή, καμπίνα, πόρτες) ταιριάζει σε όλα τα Super K. Επένδυση καθισμάτων κατόπιν επιλογής.'}
-          </dd>
-        </div>
-      </dl>
-    </div>
-
-    <div class="atelier-sheet-actions stack">
-      <p class="type-caption booking-redirect-copy">
-        {en
-          ? 'Every Keraboss Super K is hand-built to order in limited runs at our Athens workshop (19 Vrilissou St.). Send your specification directly or call us to arrange a private viewing.'
-          : 'Κάθε Keraboss Super K κατασκευάζεται χειροποίητα κατόπιν παραγγελίας σε μικρή σειρά στην Αθήνα (Βριλησσού 19). Στείλε μας την επιλογή σου ή κάλεσέ μας για προσωπική παρουσίαση.'}
-      </p>
-      <div class="atelier-cta-stack">
+      <div class="atelier-panel-actions stack stack--tight">
         <a
           class="button subpage-pill-btn atelier-primary-cta booking-btn-inline"
           href={`mailto:${company.email}?subject=${initialSubject}&body=${initialBody}`}
@@ -234,19 +246,62 @@ const initialBody = encodeURIComponent(
           </svg>
         </a>
         <a
-          class="button button--outline subpage-pill-btn atelier-secondary-cta"
+          class="specs-ref-link type-micro atelier-call-link"
           href={`tel:${company.telephone}`}
           data-cta="atelier-call-factory"
         >
           {en
-            ? `Call factory · ${company.telephone}`
-            : `Κάλεσε το εργοστάσιο · ${company.telephone}`}
+            ? `Or call Athens factory · ${company.telephone}`
+            : `Ή κάλεσε το εργοστάσιο στην Αθήνα · ${company.telephone}`}
         </a>
       </div>
-      <p class="type-micro atelier-vat-note">
+    </div>
+  </div>
+
+  <!-- Hairline Architectural Build Summary Ledger (Zero Boxes) -->
+  <section class="atelier-ledger" aria-labelledby="atelier-sheet-heading" data-reveal>
+    <div class="atelier-ledger-col">
+      <span class="specs-group-rule" aria-hidden="true"></span>
+      <p class="type-micro type-label-wide subpage-eyebrow">
+        <span>{en ? 'SELECTED BUILD' : 'ΕΠΙΛΕΓΜΕΝΗ ΔΙΑΜΟΡΦΩΣΗ'}</span>
+      </p>
+      <h2 id="atelier-sheet-heading" class="type-h4" data-atelier-sheet-title>
+        {initialEdition.name}
+      </h2>
+      <p class="type-caption text-secondary" data-atelier-sheet-summary>
+        {initialEdition.summary[locale]}
+      </p>
+      <p class="type-caption atelier-ledger-color">
+        <span
+          class="config-swatch-dot config-swatch-dot--yellow"
+          data-atelier-sheet-dot
+          aria-hidden="true"
+        ></span>
+        <strong data-atelier-sheet-color>{initialPaint.data.label[locale]}</strong>
+        <span class="text-secondary">·</span>
+        <strong data-atelier-sheet-price>{initialEdition.price[locale]}</strong>
+      </p>
+    </div>
+
+    <div class="atelier-ledger-col">
+      <span class="specs-group-rule" aria-hidden="true"></span>
+      <p class="type-micro type-label-wide subpage-eyebrow">
+        <span>{en ? 'INCLUDED PACKAGE' : 'ΠΕΡΙΛΑΜΒΑΝΕΙ'}</span>
+      </p>
+      <p class="type-body text-secondary" data-atelier-sheet-includes>
+        {initialEdition.includes[locale].join(' · ')}
+      </p>
+    </div>
+
+    <div class="atelier-ledger-col">
+      <span class="specs-group-rule" aria-hidden="true"></span>
+      <p class="type-micro type-label-wide subpage-eyebrow">
+        <span>{en ? 'MODULARITY & FACTORY TERMS' : 'MODULARITY & ΟΡΟΙ'}</span>
+      </p>
+      <p class="type-caption text-secondary">
         {en
-          ? 'Published prices exclude VAT. Final equipment and delivery schedule are confirmed directly with Keraboss Cars Manufacturing.'
-          : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Ο τελικός εξοπλισμός και ο χρόνος παράδοσης επιβεβαιώνονται απευθείας με την Keraboss.'}
+          ? 'Every roof, cabin and door accessory fits every Super K. Hand-built to order in Athens; published prices exclude VAT and final equipment is confirmed directly with Keraboss.'
+          : 'Κάθε αξεσουάρ (οροφή, καμπίνα, πόρτες) ταιριάζει σε όλα τα Super K. Χειροποίητη κατασκευή κατόπιν παραγγελίας στην Αθήνα — οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ.'}
       </p>
     </div>
   </section>
@@ -264,6 +319,7 @@ const initialBody = encodeURIComponent(
 
     const stageEyebrow = root.querySelector<HTMLElement>('[data-atelier-eyebrow]');
     const stageName = root.querySelector<HTMLElement>('[data-atelier-stage-name]');
+    const stagePrice = root.querySelector<HTMLElement>('[data-atelier-stage-price]');
     const colorLabel = root.querySelector<HTMLElement>('[data-atelier-color-label]');
     const sheetTitle = root.querySelector<HTMLElement>('[data-atelier-sheet-title]');
     const sheetPrice = root.querySelector<HTMLElement>('[data-atelier-sheet-price]');
@@ -282,6 +338,11 @@ const initialBody = encodeURIComponent(
       const match = editionBtns.find((b) => b.dataset.atelierEdition === presetEdition);
       if (match) activeEdition = match;
     }
+    const presetColor = params.get('color');
+    if (presetColor) {
+      const match = colorBtns.find((b) => b.dataset.atelierColor === presetColor);
+      if (match) activeColor = match;
+    }
 
     const sync = () => {
       const edId = activeEdition.dataset.atelierEdition ?? '';
@@ -291,8 +352,10 @@ const initialBody = encodeURIComponent(
       const edSummary = activeEdition.dataset.editionSummary ?? '';
       const edIncludes = activeEdition.dataset.editionIncludes ?? '';
 
+      const colId = activeColor.dataset.atelierColor ?? 'highway-yellow';
       const colLabel = activeColor.dataset.colorLabel ?? '';
       const colToken = activeColor.dataset.colorToken ?? 'yellow';
+      const activeKey = `${edId}:${colId}`;
 
       editionBtns.forEach((btn) => {
         const active = btn === activeEdition;
@@ -306,10 +369,13 @@ const initialBody = encodeURIComponent(
         btn.setAttribute('aria-pressed', String(active));
       });
 
-      photos.forEach((img) => img.classList.toggle('is-active', img.dataset.atelierPhoto === edId));
+      photos.forEach((img) =>
+        img.classList.toggle('is-active', img.dataset.atelierPhoto === activeKey),
+      );
 
       if (stageEyebrow) stageEyebrow.textContent = edEyebrow;
       if (stageName) stageName.textContent = edName;
+      if (stagePrice) stagePrice.textContent = edPrice;
       if (colorLabel) colorLabel.textContent = colLabel;
       if (sheetTitle) sheetTitle.textContent = edName;
       if (sheetPrice) sheetPrice.textContent = edPrice;

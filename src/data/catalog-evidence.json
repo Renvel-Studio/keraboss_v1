@@ -466,6 +466,17 @@
       "sourceRefs": ["configurator-el", "configurator-en"],
       "status": "verified-public-source",
       "availability": "confirm-with-company"
+    },
+    {
+      "id": "olive-command",
+      "label": {
+        "el": "Olive Command",
+        "en": "Olive Command"
+      },
+      "hex": null,
+      "sourceRefs": ["configurator-el", "configurator-en"],
+      "status": "verified-public-source",
+      "availability": "confirm-with-company"
     }
   ],
   "options": [
