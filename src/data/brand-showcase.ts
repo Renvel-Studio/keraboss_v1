@@ -206,8 +206,8 @@ export const HERITAGE_TIMELINE: HeritageChapter[] = [
       en: 'The Fiat Cinquecento Cabrio left Italian visitors speechless across the Greek islands, commanding waiting lists at double rental rates. Alongside it came Skoda Favorit/Workman Cabrio, luxury wooden dashboards for the entire Greek Skoda range, plus Seat Ibiza, Mazda 121 & Fiat Uno cabrios.',
     },
     caption: {
-      el: 'Ο Παύλος Κεραμπός ανάμεσα στα Mini Cooper, Cinquecento & Seat Ibiza Cabrio (1993–1996)',
-      en: 'Pavlos Keraboss beside his Mini Cooper, Cinquecento & Seat Ibiza Cabrios (1993–1996)',
+      el: 'Fiat Cinquecento Cabrio by Keraboss Design — τα 4 στάδια ανοίγματος της οροφής (1992–1996)',
+      en: 'Fiat Cinquecento Cabrio by Keraboss Design — the 4 stages of the convertible roof (1992–1996)',
     },
   },
   {
