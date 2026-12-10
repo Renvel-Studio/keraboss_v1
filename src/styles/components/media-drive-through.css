@@ -1,0 +1,321 @@
+@layer reset, tokens, primary, utilities, components, demos;
+
+@layer demos {
+  /* ─── Minimal Split Editorial Collection (Uncropped Photo Left + Story Right) ─── */
+  .drive {
+    position: relative;
+    background-color: var(--surface-inverse);
+    color: var(--text-inverse);
+  }
+
+  .drive-track {
+    position: relative;
+    block-size: 400dvh;
+  }
+
+  .drive-sticky {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(1rem, 2.4dvh, 2rem);
+    padding-block-start: clamp(4.75rem, 7.5dvh, 5.75rem);
+    padding-block-end: clamp(1.25rem, 3dvh, 2.5rem);
+    overflow: clip;
+  }
+
+  /* 1. Clean Top Header ("COLLECTION" larger, no dot + integrated progress hairline) */
+  .drive-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block-end: clamp(0.65rem, 1.4dvh, 1rem);
+    border-block-end: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 12%, transparent);
+  }
+
+  .drive-progress-line {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: calc(var(--border-width-subtle) * -1);
+    block-size: var(--border-width-subtle);
+    background-color: var(--action-primary);
+    transform-origin: 0% 50%;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  .drive-title-main {
+    color: var(--text-inverse);
+    font-size: clamp(1.25rem, calc(1rem + 1vw), 1.95rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  .drive-header-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .drive-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-wide);
+    color: color-mix(in srgb, var(--primitive-white) 42%, transparent);
+  }
+
+  .drive-counter-current {
+    color: var(--text-inverse);
+    font-weight: 700;
+  }
+
+  .drive-arrows {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .drive-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding-block: 0;
+    padding-inline: 0;
+    background-color: transparent;
+    color: color-mix(in srgb, var(--primitive-white) 64%, transparent);
+    border-block: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 14%, transparent);
+    border-inline: var(--border-width-subtle) solid
+      color-mix(in srgb, var(--primitive-white) 14%, transparent);
+    border-start-start-radius: var(--radius-pill);
+    border-start-end-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+    cursor: pointer;
+    transition-property: color, border-color, opacity;
+    transition-duration: 0.22s;
+  }
+
+  .drive-arrow:hover:not(:disabled) {
+    color: var(--action-primary);
+    border-block-color: var(--action-primary);
+    border-inline-color: var(--action-primary);
+  }
+
+  .drive-arrow:disabled {
+    opacity: 0.24;
+    cursor: default;
+  }
+
+  /* 2. Split Stage: Photo Left + Editorial Story Right */
+  .drive-split {
+    min-block-size: 0;
+    block-size: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(1rem, 2.4dvh, 2rem);
+    align-items: center;
+  }
+
+  /* Left: Uncropped Photographic Stage */
+  .drive-stage {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: clip;
+  }
+
+  .drive-plate {
+    position: absolute;
+    inset: 0;
+    margin-block: 0;
+    margin-inline: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  .drive-plate[data-drive-plate='0'] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .drive-plate.is-active {
+    pointer-events: auto;
+  }
+
+  .drive-plate-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+    padding-block: 0;
+    padding-inline: 0;
+    background-color: transparent;
+    border-block: none;
+    border-inline: none;
+    cursor: zoom-in;
+  }
+
+  .drive-plate-btn:focus-visible {
+    outline: var(--border-width-strong) solid var(--action-primary);
+    outline-offset: -0.25rem;
+  }
+
+  /* Strictly uncropped: full natural aspect ratio inside available box */
+  .drive-plate-img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    border-start-start-radius: var(--radius-control);
+    border-start-end-radius: var(--radius-control);
+    border-end-start-radius: var(--radius-control);
+    border-end-end-radius: var(--radius-control);
+  }
+
+  /* Right: Editorial Story Column */
+  .drive-stories {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .drive-story {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: clamp(0.45rem, 1.2dvh, 0.85rem);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  .drive-story[data-drive-story='0'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .drive-story.is-active {
+    pointer-events: auto;
+  }
+
+  .drive-story-tag {
+    color: var(--action-primary);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  .drive-story-heading {
+    color: var(--text-inverse);
+    font-size: clamp(1.35rem, calc(1rem + 1.35vw), 2.3rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: var(--tracking-tight);
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  .drive-story-body {
+    color: var(--text-inverse-secondary);
+    font-size: clamp(0.9rem, calc(0.84rem + 0.28vw), 1.06rem);
+    line-height: 1.6;
+    max-inline-size: 40ch;
+    margin-block: 0;
+    margin-inline: 0;
+  }
+
+  /* Desktop Split (>= 56rem): Photo Left, Story Right */
+  @media (width >= 56rem) {
+    .drive-track {
+      block-size: 440dvh;
+    }
+
+    .drive-split {
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+      grid-template-rows: minmax(0, 1fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+    }
+
+    .drive-plate-btn {
+      justify-content: flex-start;
+    }
+  }
+
+  /* Reduced motion: clean vertical list of photo + story pairs */
+  @media (prefers-reduced-motion: reduce) {
+    .drive-track {
+      block-size: auto;
+    }
+
+    .drive-sticky {
+      position: static;
+      block-size: auto;
+      padding-block: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .drive-split {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      gap: var(--space-lg);
+    }
+
+    .drive-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: var(--space-md);
+    }
+
+    .drive-plate {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .drive-plate-btn {
+      position: static;
+      justify-content: center;
+    }
+
+    .drive-plate-img {
+      inline-size: 100%;
+      block-size: auto;
+      max-block-size: 28rem;
+    }
+
+    .drive-stories {
+      display: none;
+    }
+
+    .drive-arrows,
+    .drive-progress-line {
+      display: none;
+    }
+  }
+}

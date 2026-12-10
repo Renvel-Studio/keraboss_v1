@@ -11,6 +11,7 @@ import Configurator from './Configurator.astro';
 import HeritageChronograph from './HeritageChronograph.astro';
 import HomeShowcase from './HomeShowcase.astro';
 import InquiryForm from './InquiryForm.astro';
+import MediaDriveThrough from './MediaDriveThrough.astro';
 import MediaGallery from './MediaGallery.astro';
 import '@/styles/pages/subpages.css';
 import editionSummerSrc from '@/assets/brand/edition-summer.jpg';
@@ -274,18 +275,18 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
               <>
                 <a
                   class="button subpage-pill-btn"
-                  href="#collection"
-                  data-cta="media-hero-collection"
+                  href="#press-honors"
+                  data-cta="media-hero-honors"
                   data-magnetic
                 >
-                  {en ? 'Explore collection' : 'Δες τη συλλογή'}
+                  {en ? 'Distinctions' : 'Διακρίσεις'}
                 </a>
                 <a
                   class="button button--outline subpage-pill-btn"
-                  href="#press-honors"
+                  href="#interviews"
                   data-cta="media-hero-press"
                 >
-                  {en ? 'Interviews & honours' : 'Συνεντεύξεις & διακρίσεις'}
+                  {en ? 'Interviews & films' : 'Συνεντεύξεις & βίντεο'}
                 </a>
               </>
             ) : key === 'contact' ? (
@@ -417,7 +418,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
           </section>
         )}
 
-        <!-- Media Page: 12-Photo Editorial Compressed Gallery + Lightbox -->
+        <!-- Media Page: Distinctions, Interviews & Press Chronicles -->
         {key === 'media' && <MediaGallery locale={locale} />}
 
         <!-- Rentals Page: Unified Booking Showcase + B2C/B2B Split -->
@@ -574,114 +575,59 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
 
         <!-- Model Page: 3 Editions & Official Pricing + 3-Pillar Architectural Story -->
         {key === 'model' && (
-          <>
-            <section id="model-editions" class="stack" aria-labelledby="model-editions-heading">
-              <div class="subpage-section-head">
-                <p class="type-micro type-label-wide subpage-eyebrow">
-                  <span class="subpage-dot" aria-hidden="true"></span>
-                  <span>{en ? 'MODULAR EDITIONS' : 'MODULAR ΕΚΔΟΣΕΙΣ'}</span>
-                </p>
-                <h2 id="model-editions-heading" class="type-h3">
-                  {en ? 'Editions & published pricing' : 'Εκδόσεις & δημοσιευμένες τιμές'}
-                </h2>
-              </div>
-              <div class="edition-pricing-grid">
-                {EDITION_PRICING.map((edition) => {
-                  const photo = editionPhotoMap[edition.id];
-                  return (
-                    <article class="edition-pricing-card" data-reveal>
-                      {photo && (
-                        <div class="edition-pricing-media" data-curtain-reveal>
-                          <img
-                            src={photo.src}
-                            width={photo.attributes.width}
-                            height={photo.attributes.height}
-                            alt={edition.name}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                      )}
-                      <div class="edition-pricing-body stack stack--tight">
-                        <span class="edition-price-tag type-caption">{edition.price[locale]}</span>
-                        <h3 class="type-h5">{edition.name}</h3>
-                        <p class="type-caption text-secondary">{edition.summary[locale]}</p>
-                        <ul class="edition-includes type-caption text-secondary">
-                          {edition.includes[locale].map((item) => (
-                            <li>{item}</li>
-                          ))}
-                        </ul>
-                        <a
-                          href={`${pageRoute('configurator', locale).path}?edition=${edition.id}`}
-                          data-cta={`model-edition-${edition.id}`}
-                        >
-                          {en ? 'Select this edition →' : 'Επιλογή έκδοσης →'}
-                        </a>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-              <p class="type-caption text-secondary">
-                {en
-                  ? 'Published prices exclude VAT. Confirm final equipment and quotation directly with Keraboss.'
-                  : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Επιβεβαίωσε τον τελικό εξοπλισμό και προσφορά με την Keraboss.'}
+          <section id="model-editions" class="stack" aria-labelledby="model-editions-heading">
+            <div class="subpage-section-head">
+              <p class="type-micro type-label-wide subpage-eyebrow">
+                <span class="subpage-dot" aria-hidden="true"></span>
+                <span>{en ? 'MODULAR EDITIONS' : 'MODULAR ΕΚΔΟΣΕΙΣ'}</span>
               </p>
-            </section>
-
-            <section
-              class="model-pillars"
-              aria-label={en ? 'About the Keraboss Super K' : 'Σχετικά με το Keraboss Super K'}
-            >
-              <article class="model-pillar" data-reveal>
-                <span class="specs-group-rule" aria-hidden="true"></span>
-                <h2 class="type-h4">
-                  {en ? 'Hand-built architecture' : 'Χειροποίητη αρχιτεκτονική'}
-                </h2>
-                <p class="type-body text-secondary">
-                  {data.claims.find((c) => c.id === 'identity')!.data.text[locale]}
-                </p>
-                <p class="type-caption text-secondary">
-                  {data.claims.find((c) => c.id === 'limited-production')!.data.text[locale]}
-                </p>
-                <a class="specs-ref-link type-micro" href={pageRoute('specs', locale).path}>
-                  {en ? 'Technical specifications →' : 'Τεχνικά χαρακτηριστικά →'}
-                </a>
-              </article>
-
-              <article class="model-pillar" data-reveal>
-                <span class="specs-group-rule" aria-hidden="true"></span>
-                <h2 class="type-h4">{en ? 'Made in Athens' : 'Κατασκευή στην Αθήνα'}</h2>
-                <p class="type-body text-secondary">
-                  {data.claims.find((c) => c.id === 'manufacture-country')!.data.text[locale]}
-                </p>
-                <p class="type-caption text-secondary">
-                  {data.claims.find((c) => c.id === 'athens-base')!.data.text[locale]}
-                </p>
-                <a class="specs-ref-link type-micro" href={pageRoute('history', locale).path}>
-                  {en ? 'Construction & story →' : 'Κατασκευή & ιστορία →'}
-                </a>
-              </article>
-
-              <article class="model-pillar" data-reveal>
-                <span class="specs-group-rule" aria-hidden="true"></span>
-                <h2 class="type-h4">{en ? 'Discover it in person' : 'Γνώρισέ το από κοντά'}</h2>
-                <p class="type-body text-secondary">
-                  {en
-                    ? 'Every Super K is built to order with your choice of cabin geometry, roof enclosure, exterior finish and upholstery.'
-                    : 'Κάθε Super K κατασκευάζεται κατόπιν παραγγελίας με την επιλογή σου σε καμπίνα, οροφή, χρώμα και επένδυση.'}
-                </p>
-                <p class="type-caption text-secondary">
-                  {en
-                    ? 'Arrange a private visit at our Athens workshop to inspect the Super K up close.'
-                    : 'Κλείσε προσωπικό ραντεβού στο εργοστάσιό μας στην Αθήνα για να δεις το Super K από κοντά.'}
-                </p>
-                <a class="specs-ref-link type-micro" href={pageRoute('contact', locale).path}>
-                  {en ? 'Contact Keraboss →' : 'Επικοινωνία & ραντεβού →'}
-                </a>
-              </article>
-            </section>
-          </>
+              <h2 id="model-editions-heading" class="type-h3">
+                {en ? 'Editions & published pricing' : 'Εκδόσεις & δημοσιευμένες τιμές'}
+              </h2>
+            </div>
+            <div class="edition-pricing-grid">
+              {EDITION_PRICING.map((edition) => {
+                const photo = editionPhotoMap[edition.id];
+                return (
+                  <article class="edition-pricing-card" data-reveal>
+                    {photo && (
+                      <div class="edition-pricing-media" data-curtain-reveal>
+                        <img
+                          src={photo.src}
+                          width={photo.attributes.width}
+                          height={photo.attributes.height}
+                          alt={edition.name}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
+                    <div class="edition-pricing-body stack stack--tight">
+                      <span class="edition-price-tag type-caption">{edition.price[locale]}</span>
+                      <h3 class="type-h5">{edition.name}</h3>
+                      <p class="type-caption text-secondary">{edition.summary[locale]}</p>
+                      <ul class="edition-includes type-caption text-secondary">
+                        {edition.includes[locale].map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                      <a
+                        href={`${pageRoute('configurator', locale).path}?edition=${edition.id}`}
+                        data-cta={`model-edition-${edition.id}`}
+                      >
+                        {en ? 'Select this edition →' : 'Επιλογή έκδοσης →'}
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            <p class="type-caption text-secondary">
+              {en
+                ? 'Published prices exclude VAT. Confirm final equipment and quotation directly with Keraboss.'
+                : 'Οι δημοσιευμένες τιμές δεν περιλαμβάνουν ΦΠΑ. Επιβεβαίωσε τον τελικό εξοπλισμό και προσφορά με την Keraboss.'}
+            </p>
+          </section>
         )}
 
         <!-- Specs Page: Luxury Architectural Technical Dossier (grouped hairline ledger, zero boxes) -->
@@ -828,10 +774,16 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                   <span class="type-micro contact-channel-label">
                     {en ? 'ADDRESS' : 'ΔΙΕΥΘΥΝΣΗ'}
                   </span>
-                  <span class="type-body">
+                  <a
+                    class="type-body"
+                    href="https://maps.app.goo.gl/EaZwzLQu3RK4PEAf7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="contact-address-maps"
+                  >
                     {data.company.streetAddress[locale]}, {data.company.postalCode}{' '}
                     {data.company.addressLocality[locale]}
-                  </span>
+                  </a>
                 </div>
                 <div class="contact-channel-row">
                   <span class="type-micro contact-channel-label">
@@ -885,7 +837,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                     </a>
                     <a
                       class="button button--outline subpage-pill-btn booking-btn-inline"
-                      href="https://www.google.com/maps/search/?api=1&query=Vrilissou+19,+11476+Athens,+Greece"
+                      href="https://maps.app.goo.gl/EaZwzLQu3RK4PEAf7"
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cta="contact-google-maps"
@@ -939,6 +891,68 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
           </section>
         )}
       </div>
+
+      {key === 'model' && (
+        <>
+          <!-- Super K Model Page: Full-Bleed Curated 5-Photo Collection -->
+          <MediaDriveThrough locale={locale} />
+
+          <div class="container-wide section">
+            <section
+              class="model-pillars"
+              aria-label={en ? 'About the Keraboss Super K' : 'Σχετικά με το Keraboss Super K'}
+            >
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <h2 class="type-h4">
+                  {en ? 'Hand-built architecture' : 'Χειροποίητη αρχιτεκτονική'}
+                </h2>
+                <p class="type-body text-secondary">
+                  {data.claims.find((c) => c.id === 'identity')!.data.text[locale]}
+                </p>
+                <p class="type-caption text-secondary">
+                  {data.claims.find((c) => c.id === 'limited-production')!.data.text[locale]}
+                </p>
+                <a class="specs-ref-link type-micro" href={pageRoute('specs', locale).path}>
+                  {en ? 'Technical specifications →' : 'Τεχνικά χαρακτηριστικά →'}
+                </a>
+              </article>
+
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <h2 class="type-h4">{en ? 'Made in Athens' : 'Κατασκευή στην Αθήνα'}</h2>
+                <p class="type-body text-secondary">
+                  {data.claims.find((c) => c.id === 'manufacture-country')!.data.text[locale]}
+                </p>
+                <p class="type-caption text-secondary">
+                  {data.claims.find((c) => c.id === 'athens-base')!.data.text[locale]}
+                </p>
+                <a class="specs-ref-link type-micro" href={pageRoute('history', locale).path}>
+                  {en ? 'Construction & story →' : 'Κατασκευή & ιστορία →'}
+                </a>
+              </article>
+
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <h2 class="type-h4">{en ? 'Discover it in person' : 'Γνώρισέ το από κοντά'}</h2>
+                <p class="type-body text-secondary">
+                  {en
+                    ? 'Every Super K is built to order with your choice of cabin geometry, roof enclosure, exterior finish and upholstery.'
+                    : 'Κάθε Super K κατασκευάζεται κατόπιν παραγγελίας με την επιλογή σου σε καμπίνα, οροφή, χρώμα και επένδυση.'}
+                </p>
+                <p class="type-caption text-secondary">
+                  {en
+                    ? 'Arrange a private visit at our Athens workshop to inspect the Super K up close.'
+                    : 'Κλείσε προσωπικό ραντεβού στο εργοστάσιό μας στην Αθήνα για να δεις το Super K από κοντά.'}
+                </p>
+                <a class="specs-ref-link type-micro" href={pageRoute('contact', locale).path}>
+                  {en ? 'Contact Keraboss →' : 'Επικοινωνία & ραντεβού →'}
+                </a>
+              </article>
+            </section>
+          </div>
+        </>
+      )}
     </main>
   </PublicLayout>
 )}

@@ -788,6 +788,10 @@
     padding-block-start: clamp(2.5rem, 5vw, 4.5rem);
     border-block-start: var(--border-subtle);
   }
+  .chronicle-section:first-child {
+    padding-block-start: 0;
+    border-block-start: none;
+  }
   .chronicle-timeline {
     position: relative;
     display: grid;

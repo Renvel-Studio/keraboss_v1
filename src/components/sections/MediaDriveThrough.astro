@@ -1,0 +1,301 @@
+---
+import { getImage } from 'astro:assets';
+import type { Locale } from '@/lib/content';
+import '@/styles/components/media-drive-through.css';
+
+// ── Curated Super K Collection Photos (5 shots from src/assets/media/) ──
+import photo01Src from '@/assets/media/IMG_20230806_121220.jpg';
+import photo02Src from '@/assets/media/IMG_20260801_214225.jpg';
+import photo03Src from '@/assets/media/IMG_20230806_141748.jpg';
+import photo04Src from '@/assets/media/FB_IMG_1698480409660.jpg';
+import photo05Src from '@/assets/media/IMG-20250630-WA0005.jpg';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const en = locale === 'en';
+
+interface CollectionPhoto {
+  src: typeof photo01Src;
+  tag: string;
+  heading: string;
+  body: string;
+  alt: string;
+}
+
+const rawPhotos: CollectionPhoto[] = [
+  {
+    src: photo01Src,
+    tag: en ? '01 · NAFPLIO' : '01 · ΝΑΥΠΛΙΟ',
+    heading: en ? 'Cruising by the sea.' : 'Περιήγηση δίπλα στη θάλασσα.',
+    body: en
+      ? 'Along Nafplio’s stone coastal road overlooking Bourtzi — built for unhurried Mediterranean drives.'
+      : 'Στον πέτρινο παραλιακό δρόμο του Ναυπλίου με φόντο το Μπούρτζι — φτιαγμένο για διαδρομές χωρίς βιασύνη.',
+    alt: en
+      ? 'Desert-sand Keraboss Super K driving along the stone coastal road of Nafplio overlooking Bourtzi.'
+      : 'Keraboss Super K σε απόχρωση άμμου στον παραλιακό δρόμο του Ναυπλίου με θέα το Μπούρτζι.',
+  },
+  {
+    src: photo02Src,
+    tag: en ? '02 · CAPE SOUNION' : '02 · ΣΟΥΝΙΟ',
+    heading: en ? 'Golden hour beneath the Temple.' : 'Ηλιοβασίλεμα κάτω από τον Ναό.',
+    body: en
+      ? 'Open-air Summer Edition at Cape Sounion, where Greek twilight meets hand-built design.'
+      : 'Ανοιχτό καλοκαιρινό Super K στο Σούνιο, τη στιγμή που το ελληνικό φως συναντά τον χειροποίητο σχεδιασμό.',
+    alt: en
+      ? 'Highway Yellow open-air Keraboss Super K at sunset beneath the Temple of Poseidon at Cape Sounion.'
+      : 'Κίτρινο ανοιχτό Keraboss Super K στο ηλιοβασίλεμα κάτω από τον Ναό του Ποσειδώνα στο Σούνιο.',
+  },
+  {
+    src: photo03Src,
+    tag: en ? '03 · OPEN ROAD' : '03 · ΕΛΛΗΝΙΚΟΣ ΔΡΟΜΟΣ',
+    heading: en ? 'Every road, every season.' : 'Κάθε διαδρομή, κάθε εποχή.',
+    body: en
+      ? 'With its modular cabin and galvanized chassis, the Super K moves effortlessly from city streets to coastal escapes.'
+      : 'Με modular καμπίνα και γαλβανισμένο πλαίσιο, το Super K κινείται με άνεση από την πόλη μέχρι τις παραθαλάσσιες εξορμήσεις.',
+    alt: en
+      ? 'Desert-sand Keraboss Super K cruising along a sunlit Greek coastal highway.'
+      : 'Keraboss Super K σε ηλιόλουστη ελληνική διαδρομή.',
+  },
+  {
+    src: photo04Src,
+    tag: en ? '04 · AEGEAN SPIRIT' : '04 · ΑΙΓΑΙΟ',
+    heading: en ? 'Born for the Greek islands.' : 'Γεννημένο για τα ελληνικά νησιά.',
+    body: en
+      ? 'Corrosion-resistant fiberglass bodywork and unmistakable island character, completely at home in the Aegean.'
+      : 'Πολυεστερικό αμάξωμα ανθεκτικό στην αλμύρα και αυθεντικός νησιώτικος χαρακτήρας, σε αρμονία με το ελληνικό τοπίο.',
+    alt: en
+      ? 'Keraboss Super K parked in front of a whitewashed Greek chapel with blue domes.'
+      : 'Keraboss Super K μπροστά από λευκό ελληνικό ξωκλήσι με γαλάζιους τρούλους.',
+  },
+  {
+    src: photo05Src,
+    tag: en ? '05 · 365 LINEUP' : '05 · ΕΚΔΟΣΕΙΣ 365',
+    heading: en ? 'Hand-built to your specification.' : 'Χειροποίητο, στα μέτρα σου.',
+    body: en
+      ? 'Every Keraboss Super K is built to order in Athens — from exterior colour to full cabin configuration.'
+      : 'Κάθε Keraboss Super K κατασκευάζεται κατόπιν παραγγελίας στην Αθήνα — από το χρώμα μέχρι τη διαμόρφωση της καμπίνας.',
+    alt: en
+      ? 'White and Highway Yellow Keraboss Super K 365 builds parked side by side on display.'
+      : 'Δύο Keraboss Super K 365 σε λευκό και κίτρινο χρώμα δίπλα-δίπλα σε έκθεση.',
+  },
+];
+
+const photos = await Promise.all(
+  rawPhotos.map(async (item, index) => {
+    const [stage, mini, full] = await Promise.all([
+      getImage({ src: item.src, width: 1440, format: 'webp', quality: 88 }),
+      getImage({ src: item.src, width: 200, format: 'webp', quality: 74 }),
+      getImage({ src: item.src, width: 1920, format: 'webp', quality: 90 }),
+    ]);
+    return { ...item, index, code: String(index + 1).padStart(2, '0'), stage, mini, full };
+  }),
+);
+
+const total = String(photos.length).padStart(2, '0');
+---
+
+<section id="collection" class="drive" data-drive aria-labelledby="media-gallery-heading">
+  <div class="drive-track" data-drive-track>
+    <div class="drive-sticky">
+      <!-- 1. Clean Top Header (Larger COLLECTION, no dot) -->
+      <header class="container-wide drive-header">
+        <h2 id="media-gallery-heading" class="drive-title-main">
+          COLLECTION
+        </h2>
+
+        <div class="drive-header-right">
+          <span class="drive-counter type-micro" aria-live="polite">
+            <span class="drive-counter-current" data-drive-current>
+              01
+            </span>
+            <span aria-hidden="true">—</span>
+            <span>{total}</span>
+          </span>
+
+          <div class="drive-arrows">
+            <button
+              type="button"
+              class="drive-arrow"
+              data-drive-prev
+              aria-label={en ? 'Previous photograph' : 'Προηγούμενη φωτογραφία'}
+              disabled
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M10 3.5 5.5 8 10 12.5"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="drive-arrow"
+              data-drive-next
+              aria-label={en ? 'Next photograph' : 'Επόμενη φωτογραφία'}
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 3.5 10.5 8 6 12.5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <span class="drive-progress-line" data-drive-progress aria-hidden="true"></span>
+      </header>
+
+      <!-- 2. Split Editorial Stage: Photo Left + Story Text Right -->
+      <div class="container-wide drive-split">
+        <div class="drive-stage" data-drive-stage>
+          {photos.map((p) => (
+            <figure
+              class:list={['drive-plate', p.index === 0 && 'is-active']}
+              data-drive-plate={p.index}
+            >
+              <button
+                type="button"
+                class="drive-plate-btn"
+                data-drive-open={p.index}
+                data-full-src={p.full.src}
+                data-mini-src={p.mini.src}
+                data-full-alt={p.alt}
+                data-full-label={`${p.code} · ${p.heading}`}
+                aria-label={`${en ? 'Open full-screen photo' : 'Προβολή πλήρους οθόνης'}: ${p.code} · ${p.heading}`}
+                tabindex={p.index === 0 ? 0 : -1}
+              >
+                <img
+                  class="drive-plate-img"
+                  src={p.stage.src}
+                  width={p.stage.attributes.width}
+                  height={p.stage.attributes.height}
+                  alt={p.alt}
+                  loading={p.index <= 1 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </button>
+            </figure>
+          ))}
+        </div>
+
+        <div class="drive-stories">
+          {photos.map((p) => (
+            <article
+              class:list={['drive-story', p.index === 0 && 'is-active']}
+              data-drive-story={p.index}
+              aria-hidden={p.index === 0 ? 'false' : 'true'}
+            >
+              <p class="drive-story-tag type-micro">{p.tag}</p>
+              <h3 class="drive-story-heading">{p.heading}</h3>
+              <p class="drive-story-body">{p.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen lightbox -->
+  <dialog
+    class="media-lightbox"
+    data-media-lightbox
+    aria-label={en ? 'Full-screen photo viewer' : 'Προβολή φωτογραφίας πλήρους οθόνης'}
+  >
+    <div class="media-lightbox-shell">
+      <div class="media-lightbox-bar">
+        <div class="media-lightbox-meta">
+          <span class="type-micro media-lightbox-counter" data-lightbox-counter></span>
+          <span class="type-caption media-lightbox-title" data-lightbox-caption></span>
+        </div>
+        <div class="media-lightbox-actions">
+          <button
+            type="button"
+            class="media-lightbox-nav"
+            data-lightbox-prev
+            aria-label={en ? 'Previous photo' : 'Προηγούμενη φωτογραφία'}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10.5 3.5 5.5 8l5 4.5"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="media-lightbox-nav"
+            data-lightbox-next
+            aria-label={en ? 'Next photo' : 'Επόμενη φωτογραφία'}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5.5 3.5 10.5 8l-5 4.5"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="media-lightbox-close"
+            data-lightbox-close
+            aria-label={en ? 'Close photo viewer' : 'Κλείσιμο προβολής'}
+          >
+            <svg
+              viewBox="0 0 16 16"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 3.5 12.5 12.5M12.5 3.5l-9 9"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="media-lightbox-stage">
+        <img class="media-lightbox-img" data-lightbox-img alt="" />
+      </div>
+      <div class="media-lightbox-thumbs" data-lightbox-thumbs></div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import { mountMediaDriveThrough } from '@/scripts/media-drive-through';
+  mountMediaDriveThrough();
+</script>
