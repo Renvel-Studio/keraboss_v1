@@ -15,14 +15,61 @@ export function mountHomeUi(): void {
     window.addEventListener('hashchange', syncHeader);
   }
 
-  // 2. Hero background video: always autoplay muted on entry, with minimal play/pause icon toggle
+  // 2. Hero background video: defer 12MB+ download until after initial paint for fast LCP
   const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
   const videoToggle = document.querySelector<HTMLButtonElement>('[data-hero-video-toggle]');
   if (video) {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    void video.play().catch(() => {});
+
+    let sourcesLoaded = false;
+    const attachSources = () => {
+      if (sourcesLoaded) return;
+      sourcesLoaded = true;
+      const webm = video.dataset.srcWebm;
+      const mp4 = video.dataset.srcMp4;
+      if (webm) {
+        const s = document.createElement('source');
+        s.src = webm;
+        s.type = 'video/webm';
+        video.appendChild(s);
+      }
+      if (mp4) {
+        const s = document.createElement('source');
+        s.src = mp4;
+        s.type = 'video/mp4';
+        video.appendChild(s);
+      }
+      video.load();
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData =
+      (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+      true;
+
+    if (!reducedMotion && !saveData) {
+      const startVideo = () => {
+        attachSources();
+        void video.play().catch(() => {});
+      };
+      const scheduleStart = () => {
+        const win = window as Window & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        };
+        if (typeof win.requestIdleCallback === 'function') {
+          win.requestIdleCallback(startVideo, { timeout: 1200 });
+        } else {
+          window.setTimeout(startVideo, 250);
+        }
+      };
+      if (document.readyState === 'complete') {
+        scheduleStart();
+      } else {
+        window.addEventListener('load', scheduleStart, { once: true });
+      }
+    }
 
     if (videoToggle) {
       const en = document.documentElement.lang === 'en';
@@ -48,6 +95,7 @@ export function mountHomeUi(): void {
 
       videoToggle.addEventListener('click', () => {
         if (video.paused) {
+          attachSources();
           video.muted = true;
           void video.play().catch(() => {});
         } else {

@@ -9,6 +9,8 @@ export function securityHeaders(indexable) {
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
   Content-Security-Policy: frame-ancestors 'none'
   Link: </llms.txt>; rel="describedby"; type="text/markdown"
 ${indexable ? '' : '  X-Robots-Tag: noindex, nofollow\n'}
@@ -27,6 +29,18 @@ ${indexable ? '' : '  X-Robots-Tag: noindex, nofollow\n'}
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=2592000
+
+/brand/*
+  Cache-Control: public, max-age=2592000
+
+/videos/*
+  Cache-Control: public, max-age=2592000
 `;
 }
 

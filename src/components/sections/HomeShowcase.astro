@@ -47,7 +47,7 @@ const [
   getImage({ src: editionSummerSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionMediumSrc, width: 960, format: 'webp', quality: 84 }),
   getImage({ src: editionLongSrc, width: 960, format: 'webp', quality: 84 }),
-  getImage({ src: closingActionSrc, width: 2400, format: 'webp', quality: 88 }),
+  getImage({ src: closingActionSrc, width: 1600, format: 'webp', quality: 82 }),
   getImage({ src: nafplioBourtziSrc, width: 960, format: 'webp', quality: 84 }),
 ]);
 
@@ -210,16 +210,14 @@ const statementWords = [
         <video
           class="home-hero-video"
           data-hero-video
-          autoplay
+          data-src-webm="/videos/super-k-hero.webm"
+          data-src-mp4="/videos/super-k-hero.mp4"
           muted
           loop
           playsinline
-          preload="auto"
+          preload="none"
           aria-hidden="true"
-        >
-          <source src="/videos/super-k-hero.webm" type="video/webm" />
-          <source src="/videos/super-k-hero.mp4" type="video/mp4" />
-        </video>
+        ></video>
         <div class="home-hero-scrim" aria-hidden="true"></div>
       </div>
 

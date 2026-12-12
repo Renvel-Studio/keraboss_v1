@@ -70,6 +70,24 @@ export function breadcrumbSchema(items: readonly Breadcrumb[]): JsonLd {
   };
 }
 
+export function faqSchema(
+  path: string,
+  items: readonly { question: string; answer: string }[],
+): JsonLd {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl(path)}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+}
+
 /** Use only where the actual video is displayed with matching factual metadata. */
 export function videoSchema(video: {
   name: string;

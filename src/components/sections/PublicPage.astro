@@ -5,6 +5,7 @@ import PublicLayout from '@/layouts/PublicLayout.astro';
 import { publicContent, localizedValue, type PublicPage } from '@/lib/content';
 import { BOOKING_URL, EDITION_PRICING, RIVIERA_STOPS } from '@/data/brand-showcase';
 import { carSchema } from '@/lib/seo/car';
+import { faqSchema } from '@/lib/seo/schema';
 import { pageRoute } from '../../../config/route-policy.mjs';
 import CarMedia from '@/components/ui/reusable/CarMedia.astro';
 import Configurator from './Configurator.astro';
@@ -34,7 +35,25 @@ const { key, locale, heading, intro, sections } = page.data;
 const en = locale === 'en';
 const data = await publicContent();
 const isModel = ['model', 'specs'].includes(key);
-const structuredData = isModel ? [await carSchema(locale, key === 'specs')] : [];
+const faqItems =
+  key === 'faq'
+    ? sections.map((section) => ({
+        question: section.heading,
+        answer: [
+          ...section.claimIds.map(
+            (id) => data.claims.find((claim) => claim.id === id)?.data.text[locale] ?? '',
+          ),
+          ...section.paragraphs,
+        ]
+          .filter(Boolean)
+          .join(' '),
+      }))
+    : [];
+const structuredData = isModel
+  ? [await carSchema(locale, key === 'specs')]
+  : key === 'faq' && faqItems.length
+    ? [faqSchema(pageRoute('faq', locale).path, faqItems)]
+    : [];
 
 const heroMediaByKey: Record<
   string,

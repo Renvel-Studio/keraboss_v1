@@ -85,12 +85,24 @@ const rawPhotos: CollectionPhoto[] = [
 
 const photos = await Promise.all(
   rawPhotos.map(async (item, index) => {
-    const [stage, mini, full] = await Promise.all([
-      getImage({ src: item.src, width: 1440, format: 'webp', quality: 88 }),
-      getImage({ src: item.src, width: 200, format: 'webp', quality: 74 }),
-      getImage({ src: item.src, width: 1920, format: 'webp', quality: 90 }),
+    const stageW = Math.min(1280, item.src.width);
+    const mobileW = Math.min(640, item.src.width);
+    const fullW = Math.min(1800, item.src.width);
+    const [stageMobile, stage, mini, full] = await Promise.all([
+      getImage({ src: item.src, width: mobileW, format: 'webp', quality: 80 }),
+      getImage({ src: item.src, width: stageW, format: 'webp', quality: 82 }),
+      getImage({ src: item.src, width: 200, format: 'webp', quality: 72 }),
+      getImage({ src: item.src, width: fullW, format: 'webp', quality: 86 }),
     ]);
-    return { ...item, index, code: String(index + 1).padStart(2, '0'), stage, mini, full };
+    return {
+      ...item,
+      index,
+      code: String(index + 1).padStart(2, '0'),
+      stageMobile,
+      stage,
+      mini,
+      full,
+    };
   }),
 );
 
@@ -185,10 +197,12 @@ const total = String(photos.length).padStart(2, '0');
                 <img
                   class="drive-plate-img"
                   src={p.stage.src}
+                  srcset={`${p.stageMobile.src} ${p.stageMobile.attributes.width}w, ${p.stage.src} ${p.stage.attributes.width}w`}
+                  sizes="(min-width: 56rem) 58vw, 94vw"
                   width={p.stage.attributes.width}
                   height={p.stage.attributes.height}
                   alt={p.alt}
-                  loading={p.index <= 1 ? 'eager' : 'lazy'}
+                  loading="lazy"
                   decoding="async"
                 />
               </button>
