@@ -207,7 +207,7 @@
         "el": "Κατασκευαστής κινητήρα",
         "en": "Engine manufacturer"
       },
-      "value": "Mitsubishi Motors",
+      "value": "Mitsubishi Motors (1.0L 3B21)",
       "unit": null,
       "sourceRefs": ["model-el", "model-en"],
       "status": "verified-public-source",
@@ -412,6 +412,22 @@
         "en": "Electronic systems"
       },
       "value": ["ESP", "ABS", "HAS", "ASC"],
+      "unit": null,
+      "sourceRefs": ["model-el", "model-en"],
+      "status": "verified-public-source",
+      "currentTechnicalSheetApproval": "pending",
+      "publicationQualifier": {
+        "el": "Σύμφωνα με τα δημοσιευμένα στοιχεία της εταιρείας. Επιβεβαιώστε την τελική διαμόρφωση με την Keraboss.",
+        "en": "According to the company’s published specifications. Confirm the final configuration with Keraboss."
+      }
+    },
+    {
+      "id": "tyres",
+      "label": {
+        "el": "Ελαστικά",
+        "en": "Tyres"
+      },
+      "value": "All Terrain M&S · 205/70 R15",
       "unit": null,
       "sourceRefs": ["model-el", "model-en"],
       "status": "verified-public-source",

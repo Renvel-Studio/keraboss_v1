@@ -95,7 +95,10 @@ for (const route of routes) {
   if (['model', 'specs'].includes(route.key)) {
     const car = nodes.find((node) => node['@type'] === 'Car');
     assert.equal(car['@id'], `${settings.origin}/#super-k`);
-    assert.equal(car.additionalProperty.length, route.key === 'model' ? 4 : 15);
+    assert.equal(
+      car.additionalProperty.length,
+      route.key === 'model' ? 4 : evidence.specifications.length,
+    );
     for (const property of car.additionalProperty) {
       assert.ok(
         decode(source).includes(property.name),

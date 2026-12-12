@@ -202,11 +202,11 @@ const specGroups = [
   },
   {
     id: 'safety',
-    title: en ? 'Braking & Electronic Systems' : 'Πέδηση & Συστήματα Ασφαλείας',
+    title: en ? 'Wheels, Braking & Safety Systems' : 'Τροχοί, Πέδηση & Συστήματα Ασφαλείας',
     subtitle: en
-      ? 'Active stability and braking architecture calibrated for all-season confidence.'
-      : 'Ενεργητικά συστήματα ευστάθειας και πέδησης για ασφάλεια κάθε εποχή.',
-    items: pickSpecs(['front-brakes', 'rear-brakes', 'electronic-systems']),
+      ? 'All-terrain traction, braking and active stability calibrated for all-season confidence.'
+      : 'Ελαστικά all-terrain, πέδηση και ενεργητικά συστήματα ευστάθειας για ασφάλεια κάθε εποχή.',
+    items: pickSpecs(['tyres', 'front-brakes', 'rear-brakes', 'electronic-systems']),
   },
 ];
 
@@ -691,6 +691,41 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                   </dl>
                 </div>
               ))}
+
+              <article
+                id="engine-service"
+                class="specs-group specs-philosophy"
+                aria-labelledby="specs-engine-service-heading"
+                data-reveal
+              >
+                <div class="specs-group-head">
+                  <span class="specs-group-rule" aria-hidden="true"></span>
+                  <p class="type-micro type-label-wide subpage-eyebrow">
+                    <span>{en ? 'ENGINE & SUPPORT' : 'ΚΙΝΗΤΗΡΑΣ & ΥΠΟΣΤΗΡΙΞΗ'}</span>
+                  </p>
+                  <h3 id="specs-engine-service-heading" class="type-h4">
+                    {en ? 'Engine, Maintenance & Warranty' : 'Κινητήρας, συντήρηση & εγγύηση'}
+                  </h3>
+                </div>
+
+                <div class="specs-philosophy-body stack">
+                  <p class="type-body text-primary">
+                    {en
+                      ? 'Proven technology without reliance on hard-to-find parts. The KERABOSS Super K uses the reliable Mitsubishi 1.0L (1,000 cc, 3B21) petrol engine and adapted electronics from the widely supported Smart 451 generation.'
+                      : 'Δοκιμασμένη τεχνολογία, χωρίς εξάρτηση από δυσεύρετα ανταλλακτικά. Το KERABOSS Super K εξοπλίζεται με τον δοκιμασμένο κινητήρα βενζίνης Mitsubishi 1.0L (1000 cc, κωδ. 3B21) και τα αντίστοιχα ηλεκτρονικά μέρη —με τις απαραίτητες προσαρμογές— από την ευρέως διαδεδομένη γενιά Smart 451.'}
+                  </p>
+                  <p class="type-body text-secondary">
+                    {en
+                      ? 'Beyond KERABOSS’s Athens base, the vehicle can be serviced and repaired anywhere in Greece or abroad by workshops familiar with this technology. OEM and aftermarket consumables are widely available across all price tiers, and the layout is engineered for straightforward mechanical access.'
+                      : 'Πέρα από τη βάση της KERABOSS στην Αθήνα, το όχημα μπορεί να συντηρηθεί και να επισκευαστεί σε οποιοδήποτε σημείο της Ελλάδας ή του εξωτερικού, σε συνεργεία εξοικειωμένα με τη συγκεκριμένη τεχνολογία. Τα αναλώσιμα και ανταλλακτικά είναι άμεσα διαθέσιμα στην αγορά, τόσο γνήσια όσο και aftermarket, ενώ η σχεδίαση του οχήματος εξασφαλίζει εύκολη πρόσβαση για γρήγορες και οικονομικές εργασίες συντήρησης.'}
+                  </p>
+                  <p class="type-body text-primary">
+                    {en
+                      ? 'KERABOSS vehicles are hand-built in limited annual numbers. In accordance with small-series manufacturing regulations, each Super K is fitted with a thoroughly inspected, lightly used engine accompanied by a 2-year warranty of good operation.'
+                      : 'Τα KERABOSS είναι χειροποίητα αυτοκίνητα περιορισμένης ετήσιας παραγωγής. Βάσει του ισχύοντος νομοθετικού πλαισίου για κατασκευαστές μικρής σειράς, εξοπλίζονται με ελαφρώς μεταχειρισμένους, πλήρως ελεγμένους κινητήρες, οι οποίοι συνοδεύονται από εγγύηση καλής λειτουργίας 2 ετών.'}
+                  </p>
+                </div>
+              </article>
 
               <article
                 class="specs-group specs-philosophy"

@@ -335,6 +335,16 @@
         "paragraphs": []
       },
       {
+        "heading": "Τι κινητήρα φοράει το Super K, πώς συντηρείται και τι εγγύηση έχει;",
+        "claimIds": [],
+        "links": ["specs", "contact"],
+        "paragraphs": [
+          "Το KERABOSS Super K εξοπλίζεται με τον δοκιμασμένο κινητήρα βενζίνης Mitsubishi 1.0L (1000 cc, κωδ. 3B21) και τα αντίστοιχα ηλεκτρονικά μέρη —με τις απαραίτητες προσαρμογές— από τη γενιά Smart 451, χωρίς εξάρτηση από δυσεύρετα ανταλλακτικά.",
+          "Πέρα από τη βάση της KERABOSS στην Αθήνα, μπορεί να συντηρηθεί και να επισκευαστεί σε οποιοδήποτε σημείο της Ελλάδας ή του εξωτερικού, σε συνεργεία εξοικειωμένα με τη συγκεκριμένη τεχνολογία. Τα αναλώσιμα διατίθενται παντού (γνήσια και aftermarket), ενώ η σχεδίαση εξασφαλίζει εύκολη πρόσβαση στους μηχανικούς.",
+          "Τα KERABOSS είναι χειροποίητα αυτοκίνητα περιορισμένης ετήσιας παραγωγής και, βάσει του νομοθετικού πλαισίου μικρής σειράς, φέρουν υποχρεωτικά ελαφρώς μεταχειρισμένους, πλήρως ελεγμένους κινητήρες με εγγύηση καλής λειτουργίας 2 ετών."
+        ]
+      },
+      {
         "heading": "Είναι ειδικά κατασκευασμένο off-road όχημα;",
         "claimIds": ["off-road-scope"],
         "links": ["specs"],
@@ -378,6 +388,16 @@
         "claimIds": ["construction"],
         "links": ["history"],
         "paragraphs": []
+      },
+      {
+        "heading": "What engine does the Super K use, how is it serviced, and what warranty applies?",
+        "claimIds": [],
+        "links": ["specs", "contact"],
+        "paragraphs": [
+          "The KERABOSS Super K is powered by the proven Mitsubishi 1.0L (1,000 cc, 3B21) petrol engine and adapted electronics from the Smart 451 generation, avoiding reliance on hard-to-find parts.",
+          "Beyond KERABOSS’s Athens base, the car can be serviced and repaired anywhere in Greece or abroad at workshops familiar with this technology. OEM and aftermarket consumables are widely available, and the layout provides easy mechanical access.",
+          "KERABOSS vehicles are hand-built in limited annual production. Under small-series manufacturing regulations, they are fitted with thoroughly inspected, lightly used engines accompanied by a 2-year warranty of good operation."
+        ]
       },
       {
         "heading": "Is it a purpose-built off-road vehicle?",
