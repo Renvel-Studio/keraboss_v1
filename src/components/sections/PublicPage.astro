@@ -691,6 +691,46 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                   </dl>
                 </div>
               ))}
+
+              <article
+                class="specs-group specs-philosophy"
+                aria-labelledby="specs-philosophy-heading"
+                data-reveal
+              >
+                <div class="specs-group-head">
+                  <span class="specs-group-rule" aria-hidden="true"></span>
+                  <p class="type-micro type-label-wide subpage-eyebrow">
+                    <span>{en ? 'ENGINEER’S NOTE' : 'ΣΗΜΕΙΩΜΑ ΚΑΤΑΣΚΕΥΑΣΤΗ'}</span>
+                  </p>
+                  <h3 id="specs-philosophy-heading" class="type-h4">
+                    {en ? 'Motorsport-Inspired Engineering' : 'Αγωνιστική φιλοσοφία κατασκευής'}
+                  </h3>
+                </div>
+
+                <div class="specs-philosophy-body stack">
+                  <p class="type-body text-primary">
+                    {en
+                      ? 'The KERABOSS has been designed and built to motorsport standards, embodying the decades-long racing experience and philosophy of its creator. The exceptionally high torsional rigidity of its chassis contributes directly to outstanding stability and precise road-holding.'
+                      : 'Το KERABOSS έχει σχεδιαστεί και κατασκευαστεί με αγωνιστικά πρότυπα, ενσωματώνοντας την πολυετή αγωνιστική εμπειρία και τη φιλοσοφία του ίδιου του κατασκευαστή. Η ιδιαίτερα υψηλή στρεπτική ακαμψία του πλαισίου συμβάλλει στην εξαιρετική ευστάθεια και την ακρίβεια της οδικής του συμπεριφοράς.'}
+                  </p>
+                  <p class="type-body text-secondary">
+                    {en
+                      ? 'In the world of motorsport, many competition cars begin with production models that are engineered and modified by specialized racing builders and tuners to meet the exacting demands of competition.'
+                      : 'Στον κόσμο του μηχανοκίνητου αθλητισμού, πολλά αγωνιστικά αυτοκίνητα έχουν ως βάση μοντέλα παραγωγής, τα οποία αναλαμβάνουν να εξελίξουν και να τροποποιήσουν εξειδικευμένοι οίκοι αγωνιστικών κατασκευών και βελτιώσεων, σύμφωνα με τις ιδιαίτερες απαιτήσεις των αγώνων.'}
+                  </p>
+                  <div>
+                    <a
+                      class="specs-ref-link type-micro"
+                      href={pageRoute('history', locale).path}
+                      data-cta="specs-philosophy-history"
+                    >
+                      {en
+                        ? 'Explore the motorsport heritage since 1966 →'
+                        : 'Η αγωνιστική ιστορία από το 1966 →'}
+                    </a>
+                  </div>
+                </div>
+              </article>
             </div>
 
             <footer class="specs-dossier-footer">

@@ -435,6 +435,15 @@
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
+  .specs-philosophy {
+    padding-block-start: var(--space-lg);
+    border-block-start: var(--border-subtle);
+  }
+  .specs-philosophy-body {
+    border-inline-start: 0.16rem solid var(--action-primary);
+    padding-inline-start: clamp(1rem, 2.2vw, 1.5rem);
+    max-inline-size: 62ch;
+  }
   .specs-dossier-footer {
     display: grid;
     gap: var(--space-md);
