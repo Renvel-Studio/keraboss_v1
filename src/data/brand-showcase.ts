@@ -94,7 +94,7 @@ export interface HeritageChapter {
   year: Record<Locale, string>;
   archiveCode: string;
   imageKey: HeritageImageKey;
-  contain?: boolean;
+  contain?: boolean | 'dark';
   models: string[];
   title: Record<Locale, string>;
   body: Record<Locale, string>;
@@ -133,7 +133,7 @@ export const HERITAGE_TIMELINE: HeritageChapter[] = [
     year: { el: '1975 – 1977', en: '1975 – 1977' },
     archiveCode: 'ARCHIVE · SAFARI HELLAS 1977',
     imageKey: 'safari1977',
-    contain: true,
+    contain: 'dark',
     models: ['Safari Hellas · VW Engine', 'Citroën Pony', 'Fiat Hellas Hard-Tops'],
     title: {
       el: 'Keraboss Design & Βιομηχανία Safari Hellas',
@@ -195,7 +195,7 @@ export const HERITAGE_TIMELINE: HeritageChapter[] = [
     year: { el: '1992 – 1996', en: '1992 – 1996' },
     archiveCode: 'ARCHIVE · ISLANDS 1992–1996',
     imageKey: 'cinquecento1992',
-    contain: true,
+    contain: 'dark',
     models: ['Fiat Cinquecento Cabrio', 'Skoda Favorit & Wood Dash', 'Seat Ibiza · Mazda 121'],
     title: {
       el: 'Cinquecento Cabrio, Skoda & Ελληνικά Νησιά',

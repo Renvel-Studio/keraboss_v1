@@ -99,11 +99,8 @@ const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
 >
   <div class="heritage-chrono-track" data-chrono-track>
     <div class="heritage-chrono-sticky">
-      <!-- Ambient Cockpit Lighting & Watermark Year -->
+      <!-- Ambient Cockpit Lighting -->
       <div class="heritage-chrono-glow" aria-hidden="true"></div>
-      <div class="heritage-chrono-watermark" data-chrono-watermark aria-hidden="true">
-        {HERITAGE_TIMELINE[0]!.dialYear}
-      </div>
 
       <!-- 1. Top Cockpit Header Bar -->
       <header class="container-wide heritage-chrono-topbar">
@@ -145,7 +142,8 @@ const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
                 <div
                   class:list={[
                     'heritage-chrono-frame',
-                    chapter.contain && 'heritage-chrono-frame--contain',
+                    chapter.contain === true && 'heritage-chrono-frame--contain',
+                    chapter.contain === 'dark' && 'heritage-chrono-frame--contain-dark',
                   ]}
                 >
                   <img
@@ -170,7 +168,10 @@ const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
             class="heritage-chrono-svg"
             viewBox="0 0 1000 268"
             preserveAspectRatio="xMidYMax meet"
-            aria-hidden="true"
+            role="group"
+            aria-label={
+              en ? 'Keraboss historical eras dial' : 'Χρονολογίες ιστορικής αναδρομής Keraboss'
+            }
           >
             <path class="chrono-arc-track" d={arcPathD} />
             <path
@@ -202,6 +203,11 @@ const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
               <g
                 class:list={['chrono-dial-stop', stop.idx === 0 && 'is-active']}
                 data-chrono-stop={stop.idx}
+                data-chrono-jump={stop.idx}
+                role="button"
+                tabindex="0"
+                aria-label={`${en ? 'Jump to era' : 'Μετάβαση στην εποχή'} ${stop.dialYear}`}
+                aria-pressed={stop.idx === 0 ? 'true' : 'false'}
               >
                 <text class="chrono-dial-year" x={stop.x} y={stop.y} text-anchor="middle">
                   {stop.dialYear}
@@ -237,9 +243,6 @@ const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
               <span class="heritage-chrono-year-big" data-chrono-year-big>
                 {HERITAGE_TIMELINE[0]!.dialYear}
               </span>
-              <span class="heritage-chrono-step-count type-micro">
-                <strong data-chrono-index-label>01</strong> / 06
-              </span>
             </div>
 
             <button
@@ -264,25 +267,6 @@ const dialStops = HERITAGE_TIMELINE.map((chapter, idx) => {
             </button>
           </div>
         </div>
-
-        <!-- Accessible Year Selector Strip (Synchronized with Semicircle Dial) -->
-        <nav
-          class="heritage-chrono-jumpbar"
-          aria-label={
-            en ? 'Jump to Keraboss historical era' : 'Μετάβαση σε ιστορική εποχή Keraboss'
-          }
-        >
-          {HERITAGE_TIMELINE.map((chapter, idx) => (
-            <button
-              type="button"
-              class:list={['chrono-jump-btn type-micro', idx === 0 && 'is-active']}
-              data-chrono-jump={idx}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-            >
-              {chapter.dialYear}
-            </button>
-          ))}
-        </nav>
       </div>
     </div>
   </div>

@@ -23,7 +23,7 @@
     overflow-block: clip;
   }
 
-  /* Ambient automotive cockpit studio lighting & faint watermark year */
+  /* Ambient automotive cockpit studio lighting */
   .heritage-chrono-glow {
     position: absolute;
     inset: 0;
@@ -40,24 +40,6 @@
         color-mix(in srgb, var(--primitive-white) 5%, transparent) 0%,
         transparent 52%
       );
-  }
-  .heritage-chrono-watermark {
-    position: absolute;
-    inset-block-start: 46%;
-    inset-inline-start: 50%;
-    transform: translate(-50%, -50%);
-    font-size: clamp(7rem, 26vw, 22rem);
-    font-weight: 900;
-    line-height: 0.85;
-    letter-spacing: -0.05em;
-    font-variant-numeric: tabular-nums;
-    color: color-mix(in srgb, var(--primitive-white) 4%, transparent);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-    transition-property: opacity, transform;
-    transition-duration: 0.55s;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* 1. Top Cockpit Header Bar */
@@ -184,6 +166,15 @@
     object-fit: contain;
     transform: scale(1.03);
   }
+  .heritage-chrono-frame--contain-dark {
+    background-color: var(--surface-inverse);
+    padding-block: 0;
+    padding-inline: 0;
+  }
+  .heritage-chrono-frame--contain-dark img {
+    object-fit: contain;
+    transform: scale(1);
+  }
 
   /* Editorial Story Column (Ultra-Clean — Direct on Cockpit Canvas) */
   .heritage-chrono-stories {
@@ -286,6 +277,12 @@
     stroke: var(--action-primary);
     stroke-width: 4.5;
     filter: drop-shadow(0 0 0.5rem var(--primitive-yellow));
+  }
+  .chrono-dial-stop {
+    cursor: pointer;
+  }
+  .chrono-dial-stop:hover .chrono-dial-year {
+    fill: var(--text-inverse);
   }
   .chrono-dial-year {
     font-family: var(--type-label-family);

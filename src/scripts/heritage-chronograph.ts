@@ -11,11 +11,9 @@ export function mountHeritageChronograph(): void {
     const plates = Array.from(root.querySelectorAll<HTMLElement>('[data-chrono-plate]'));
     const ticks = Array.from(root.querySelectorAll<SVGLineElement>('[data-chrono-tick]'));
     const dialStops = Array.from(root.querySelectorAll<SVGGElement>('[data-chrono-stop]'));
-    const jumpBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-chrono-jump]'));
+    const jumpBtns = Array.from(root.querySelectorAll<Element>('[data-chrono-jump]'));
     const arcFill = root.querySelector<SVGPathElement>('[data-chrono-arc-fill]');
     const yearBig = root.querySelector<HTMLElement>('[data-chrono-year-big]');
-    const watermark = root.querySelector<HTMLElement>('[data-chrono-watermark]');
-    const indexLabel = root.querySelector<HTMLElement>('[data-chrono-index-label]');
     const prevBtn = root.querySelector<HTMLButtonElement>('[data-chrono-prev]');
     const nextBtn = root.querySelector<HTMLButtonElement>('[data-chrono-next]');
 
@@ -24,7 +22,7 @@ export function mountHeritageChronograph(): void {
 
     const totalTicks = Math.max(1, ticks.length - 1);
     const arcLength = Number(arcFill?.dataset.arcLength ?? 726);
-    const dialYears = jumpBtns.map((btn) => btn.textContent?.trim() ?? '');
+    const dialYears = dialStops.map((stop) => stop.textContent?.trim() ?? '');
 
     let activeIndex = -1;
     let lastLitTick = -1;
@@ -59,11 +57,9 @@ export function mountHeritageChronograph(): void {
       });
 
       const yearText = dialYears[index];
-      if (yearText) {
-        if (yearBig) yearBig.textContent = yearText;
-        if (watermark) watermark.textContent = yearText;
+      if (yearText && yearBig) {
+        yearBig.textContent = yearText;
       }
-      if (indexLabel) indexLabel.textContent = String(index + 1).padStart(2, '0');
       if (prevBtn) prevBtn.disabled = index <= 0;
       if (nextBtn) nextBtn.disabled = index >= total - 1;
     };
@@ -113,6 +109,13 @@ export function mountHeritageChronograph(): void {
 
     jumpBtns.forEach((btn, idx) => {
       btn.addEventListener('click', () => scrollToChapter(idx));
+      btn.addEventListener('keydown', (event) => {
+        const key = (event as KeyboardEvent).key;
+        if (key === 'Enter' || key === ' ') {
+          event.preventDefault();
+          scrollToChapter(idx);
+        }
+      });
     });
     prevBtn?.addEventListener('click', () => scrollToChapter(activeIndex - 1));
     nextBtn?.addEventListener('click', () => scrollToChapter(activeIndex + 1));
