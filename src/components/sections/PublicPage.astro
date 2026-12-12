@@ -440,9 +440,69 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
         <!-- Media Page: Distinctions, Interviews & Press Chronicles -->
         {key === 'media' && <MediaGallery locale={locale} />}
 
-        <!-- Rentals Page: Unified Booking Showcase + B2C/B2B Split -->
+        <!-- Rentals Page: B2B Opportunity & Fleet Pillars First, then Private Online Booking -->
         {key === 'rentals' && nafplioBourtzi && (
           <>
+            <section
+              id="fleet-inquiry"
+              class="rentals-fleet-pillars"
+              aria-labelledby="rentals-fleet-heading"
+            >
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <p class="type-micro type-label-wide subpage-eyebrow">
+                  <span>
+                    {en
+                      ? 'A DISTINCTIVE BUSINESS OPPORTUNITY'
+                      : 'ΜΙΑ ΞΕΧΩΡΙΣΤΗ ΕΠΙΧΕΙΡΗΜΑΤΙΚΗ ΕΥΚΑΙΡΙΑ'}
+                  </span>
+                </p>
+                <h2 id="rentals-fleet-heading" class="type-h4">
+                  {en
+                    ? 'A dynamic tourism product of high commercial value.'
+                    : 'Δυναμικό τουριστικό προϊόν υψηλής εμπορικής αξίας.'}
+                </h2>
+                <p class="type-body text-secondary">
+                  {en
+                    ? 'The Greek automobile KERABOSS is a dynamic tourism product of high commercial value, with strong return-on-investment potential thanks to its uniqueness and unmistakable character.'
+                    : 'Το ελληνικό αυτοκίνητο KERABOSS αποτελεί ένα δυναμικό τουριστικό προϊόν υψηλής εμπορικής αξίας, με σημαντικές προοπτικές οικονομικής απόδοσης χάρη στη μοναδικότητα και τον ιδιαίτερο χαρακτήρα του.'}
+                </p>
+              </article>
+
+              <article class="model-pillar" data-reveal>
+                <span class="specs-group-rule" aria-hidden="true"></span>
+                <p class="type-micro type-label-wide subpage-eyebrow">
+                  <span>{en ? 'JOIN YOUR FLEET' : 'ΕΝΤΑΞΗ ΣΤΟΝ ΣΤΟΛΟ ΣΑΣ'}</span>
+                </p>
+                <h2 class="type-h4">
+                  {en
+                    ? 'Add to your fleet the experience that makes customers seek you out.'
+                    : 'Προσθέστε στον στόλο σας την εμπειρία που θα κάνει τον πελάτη να αναζητήσει εσάς.'}
+                </h2>
+                <p class="type-body text-secondary">
+                  {en
+                    ? 'Contact us to bring KERABOSS into your fleet. Configuration, delivery timeline and commercial terms are tailored directly to your business.'
+                    : 'Επικοινωνήστε μαζί μας για να εντάξετε το KERABOSS στον στόλο σας. Η διαμόρφωση, ο χρόνος παράδοσης και οι εμπορικοί όροι προσαρμόζονται στις ανάγκες της επιχείρησής σας.'}
+                </p>
+                <div class="specs-dossier-links cluster">
+                  <a
+                    class="specs-ref-link type-micro"
+                    href={pageRoute('contact', locale).path}
+                    data-cta="rentals-fleet-contact"
+                  >
+                    {en ? 'Contact Keraboss →' : 'Επικοινωνία με την Keraboss →'}
+                  </a>
+                  <a
+                    class="specs-ref-link type-micro"
+                    href={pageRoute('configurator', locale).path}
+                    data-cta="rentals-fleet-configurator"
+                  >
+                    {en ? 'Configure your Keraboss →' : 'Διαμόρφωση Keraboss →'}
+                  </a>
+                </div>
+              </article>
+            </section>
+
             <section
               class="booking-redirect-card"
               aria-labelledby="rentals-book-heading"
@@ -450,7 +510,9 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
             >
               <div class="stack">
                 <p class="type-label type-label-wide booking-redirect-eyebrow">
-                  {en ? 'ONLINE BOOKING · ATHENS & RIVIERA' : 'ONLINE ΚΡΑΤΗΣΕΙΣ · ΑΘΗΝΑ & ΡΙΒΙΕΡΑ'}
+                  {en
+                    ? 'FOR DRIVERS · ONLINE BOOKING · ATHENS & RIVIERA'
+                    : 'ΓΙΑ ΙΔΙΩΤΕΣ · ONLINE ΚΡΑΤΗΣΕΙΣ · ΑΘΗΝΑ & ΡΙΒΙΕΡΑ'}
                 </p>
                 <h2 id="rentals-book-heading" class="type-h3">
                   {en
@@ -510,66 +572,6 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
                   decoding="async"
                 />
               </div>
-            </section>
-
-            <section
-              id="fleet-inquiry"
-              class="rentals-fleet-pillars"
-              aria-labelledby="rentals-fleet-heading"
-            >
-              <article class="model-pillar" data-reveal>
-                <span class="specs-group-rule" aria-hidden="true"></span>
-                <p class="type-micro type-label-wide subpage-eyebrow">
-                  <span>{en ? 'RENT-A-CAR & ISLAND FLEETS' : 'ΕΠΑΓΓΕΛΜΑΤΙΕΣ & ΝΗΣΙΑ'}</span>
-                </p>
-                <h2 id="rentals-fleet-heading" class="type-h4">
-                  {en
-                    ? 'Engineered to stand out in rental fleets.'
-                    : 'Όχημα-μαγνήτης για στόλους Rent a Car.'}
-                </h2>
-                <p class="type-body text-secondary">
-                  {en
-                    ? 'Built with a galvanized chassis, corrosion-resistant fiberglass body, and modular 365 accessories engineered specifically for high-demand island destinations.'
-                    : 'Γαλβανισμένο πλαίσιο, πολυεστερικό αμάξωμα ανθεκτικό στη θάλασσα και modular εξοπλισμός 365 — σχεδιασμένο για νησιωτικούς προορισμούς υψηλής ζήτησης.'}
-                </p>
-                <p class="type-caption text-secondary">
-                  {data.claims.find((c) => c.id === 'identity')!.data.text[locale]}
-                </p>
-                <a class="specs-ref-link type-micro" href={pageRoute('specs', locale).path}>
-                  {en ? 'Technical specifications →' : 'Τεχνικά χαρακτηριστικά →'}
-                </a>
-              </article>
-
-              <article class="model-pillar" data-reveal>
-                <span class="specs-group-rule" aria-hidden="true"></span>
-                <p class="type-micro type-label-wide subpage-eyebrow">
-                  <span>{en ? 'COMMERCIAL PROPOSAL' : 'ΕΜΠΟΡΙΚΗ ΠΡΟΤΑΣΗ'}</span>
-                </p>
-                <h2 class="type-h4">
-                  {en ? 'Discuss your fleet requirements.' : 'Συζήτησε τις ανάγκες του στόλου σου.'}
-                </h2>
-                <p class="type-body text-secondary">
-                  {en
-                    ? 'Configuration, delivery timeline and commercial terms are tailored to each enquiry. Contact Keraboss directly to discuss fleet size, intended use and preferred equipment.'
-                    : 'Η διαμόρφωση, ο χρόνος παράδοσης και οι εμπορικοί όροι προσαρμόζονται σε κάθε αίτημα. Επικοινώνησε απευθείας με την Keraboss για αριθμό οχημάτων, χρήση και εξοπλισμό.'}
-                </p>
-                <div class="specs-dossier-links cluster">
-                  <a
-                    class="specs-ref-link type-micro"
-                    href={pageRoute('contact', locale).path}
-                    data-cta="rentals-fleet-contact"
-                  >
-                    {en ? 'Contact Keraboss →' : 'Επικοινωνία με την Keraboss →'}
-                  </a>
-                  <a
-                    class="specs-ref-link type-micro"
-                    href={pageRoute('configurator', locale).path}
-                    data-cta="rentals-fleet-configurator"
-                  >
-                    {en ? 'Configure Super K →' : 'Διαμόρφωση Super K →'}
-                  </a>
-                </div>
-              </article>
             </section>
           </>
         )}

@@ -468,6 +468,8 @@
     border-block-start: var(--border-subtle);
   }
   .rentals-fleet-pillars {
+    padding-block-start: 0;
+    border-block-start: none;
     scroll-margin-block-start: 6rem;
   }
   .model-pillar {

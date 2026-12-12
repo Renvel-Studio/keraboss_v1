@@ -5,7 +5,7 @@
     "locale": "el",
     "title": "KERABOSS Super K | Ελληνικό χειροποίητο αυτοκίνητο",
     "description": "Γνώρισε το KERABOSS Super K: ελληνική χειροποίητη κατασκευή, δημοσιευμένα χαρακτηριστικά, επιλογές διαμόρφωσης και επικοινωνία με την εταιρεία.",
-    "heading": "SUPER K",
+    "heading": "KERABOSS",
     "intro": "Το δικό σου ταξίδι. Με τον δικό σου χαρακτήρα.",
     "sections": [
       {
@@ -36,7 +36,7 @@
     "locale": "en",
     "title": "KERABOSS Super K | Hand-built Greek passenger car",
     "description": "Discover the KERABOSS Super K: hand-built in Greece, with published specifications, configuration options and direct contact with the manufacturer.",
-    "heading": "SUPER K",
+    "heading": "KERABOSS",
     "intro": "Your journey. Your own character.",
     "sections": [
       {
@@ -183,7 +183,7 @@
     "locale": "el",
     "title": "Διαμόρφωσε το KERABOSS Super K | Χρώμα και οροφή",
     "description": "Επίλεξε ενδιαφέρον για χρώμα και οροφή του Super K και επικοινώνησε με την Keraboss για επιβεβαίωση συνδυασμού και εξατομικευμένη προσφορά.",
-    "heading": "Το δικό σου Super K",
+    "heading": "Το δικό σου Keraboss",
     "intro": "Συγκέντρωσε τις προτιμήσεις σου για χρώμα και οροφή. Η Keraboss θα επιβεβαιώσει τον τελικό συνδυασμό και την προσφορά.",
     "sections": [
       {
@@ -204,7 +204,7 @@
     "locale": "en",
     "title": "Configure your KERABOSS Super K | Colour and roof",
     "description": "Choose a Super K colour and roof preference, then contact Keraboss to confirm the combination and request an individual quotation.",
-    "heading": "Your own Super K",
+    "heading": "Your own Keraboss",
     "intro": "Collect your colour and roof preferences. Keraboss will confirm the final combination and quotation.",
     "sections": [
       {
@@ -441,8 +441,8 @@
     "locale": "el",
     "title": "KERABOSS Super K για επαγγελματίες ενοικιάσεων",
     "description": "Πληροφορίες Super K για επιχειρήσεις ενοικίασης αυτοκινήτων. Συζήτησε με την Keraboss απαιτήσεις στόλου, διαμόρφωση και εμπορική πρόταση.",
-    "heading": "Super K για επαγγελματίες",
-    "intro": "Συζήτησε με την Keraboss τις ανάγκες της επιχείρησης ενοικιάσεων και ζήτησε εξατομικευμένη εμπορική πρόταση.",
+    "heading": "KERABOSS Super K για επαγγελματίες",
+    "intro": "Μια ξεχωριστή επιχειρηματική ευκαιρία. Συζητήστε με την Keraboss τις ανάγκες του στόλου σας και ζητήστε εξατομικευμένη εμπορική πρόταση.",
     "sections": [
       {
         "heading": "Συζήτησε τις ανάγκες του στόλου σου",
@@ -462,8 +462,8 @@
     "locale": "en",
     "title": "KERABOSS Super K for car rental professionals",
     "description": "Super K information for car rental businesses. Discuss fleet requirements, configuration and an individual commercial proposal with Keraboss.",
-    "heading": "Super K for professionals",
-    "intro": "Discuss the needs of your car rental business with Keraboss and request an individual commercial proposal.",
+    "heading": "KERABOSS Super K for professionals",
+    "intro": "A distinctive business opportunity. Discuss your fleet requirements with Keraboss and request an individual commercial proposal.",
     "sections": [
       {
         "heading": "Discuss your fleet requirements",
