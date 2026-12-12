@@ -319,7 +319,7 @@ const useWideBody = ['configurator', 'media', 'model', 'specs', 'rentals', 'cont
             <CarMedia
               eager
               src={heroMedia?.src}
-              ratio="landscape"
+              ratio={key === 'specs' ? 'cinematic' : 'landscape'}
               sizes="(min-width: 56rem) 48vw, 100vw"
               alt={
                 heroMedia

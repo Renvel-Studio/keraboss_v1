@@ -1123,22 +1123,26 @@
     border-end-end-radius: var(--radius-card);
   }
 
-  /* Unified Minimal Subpage Closing CTA */
+  /* Unified Minimal Subpage Closing CTA (Editorial Hairline — Zero Box) */
   .subpage-closing-cta {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-lg);
-    padding-block: clamp(2rem, 4vw, 3rem);
-    padding-inline: clamp(1.5rem, 4vw, 2.75rem);
-    background-color: var(--surface-soft);
-    border-block: var(--border-subtle);
-    border-inline: var(--border-subtle);
-    border-start-start-radius: var(--radius-card);
-    border-start-end-radius: var(--radius-card);
-    border-end-start-radius: var(--radius-card);
-    border-end-end-radius: var(--radius-card);
+    padding-block-start: clamp(3rem, 6vw, 5rem);
+    padding-block-end: clamp(0.75rem, 2vw, 1.5rem);
+    padding-inline: 0;
+    border-block-start: var(--border-subtle);
+  }
+  .subpage-closing-cta:first-child {
+    padding-block-start: clamp(0.75rem, 2vw, 1.5rem);
+    border-block-start: none;
+  }
+  .subpage-closing-cta h2 {
+    font-size: clamp(1.65rem, calc(1.15rem + 1.8vw), 2.75rem);
+    line-height: 1.08;
+    letter-spacing: var(--tracking-tight);
   }
   .subpage-pill-btn {
     border-start-start-radius: var(--radius-pill);
