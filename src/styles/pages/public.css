@@ -573,10 +573,10 @@
     align-items: center;
     gap: 0.2rem;
     font-weight: 700;
-    color: var(--text-inverse);
+    color: var(--action-primary);
     text-decoration: none;
     padding-block-end: 0.125rem;
-    transition-property: color;
+    transition-property: color, opacity;
     transition-duration: var(--motion-duration-reveal);
   }
   .site-renvel-link::after {
